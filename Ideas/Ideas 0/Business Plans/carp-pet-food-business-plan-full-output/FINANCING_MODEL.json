@@ -1,0 +1,1224 @@
+{
+  "analysis_id": "FINANCING-CARP-001",
+  "application_document_checklist": [
+    "business plan and source-indexed assumptions",
+    "three-year financial projections and debt-service schedule",
+    "historical financial statements and tax returns when applicable",
+    "personal financial statement and ownership documents when required",
+    "project budget, vendor quotes, equipment specifications, and site documents",
+    "collateral schedule, appraisals, insurance, permits, and environmental records",
+    "customer contracts, purchase orders, offtake agreements, and receivables aging when applicable",
+    "grant, incentive, tax-credit, and bridge-financing evidence",
+    "management resumes, organization chart, and hiring plan",
+    "legal, tax, covenant, intercreditor, and guarantee review items"
+  ],
+  "as_of_date": "2026-08-06",
+  "borrower_constraints": {
+    "base_annual_cfads": 115000.0,
+    "base_annual_ebitda": 145000.0,
+    "delayed_revenue_monthly_burn": 18000.0,
+    "delayed_revenue_months": 4.0,
+    "downside_annual_cfads": 70000.0,
+    "equity_cost_annual": 0.25,
+    "existing_annual_debt_service": 0.0,
+    "maximum_debt_to_ebitda": 2.5,
+    "maximum_guarantee_exposure": 180000.0,
+    "maximum_loan_to_cost": 0.7,
+    "maximum_loan_to_value": 1.35,
+    "maximum_refinancing_exposure": 50000.0,
+    "minimum_downside_dscr": 1.0,
+    "minimum_liquidity_after_closing": 75000.0,
+    "owner_equity_available": 375000.0,
+    "rate_stress_increment": 0.03,
+    "target_base_dscr": 1.25
+  },
+  "currency": "USD",
+  "fallback_financing_plan": [
+    {
+      "lender": "SBA participating lender to be selected",
+      "program": "SBA Manufacturers Access to Revolving Credit",
+      "reason": "Verified alternative not used in the recommended stack",
+      "source_id": "SRC-SBA-MARC"
+    },
+    {
+      "lender": "Certified Development Company and bank to be selected",
+      "program": "SBA 504 fixed-asset financing for later owned processing",
+      "reason": "Verified alternative not used in the recommended stack",
+      "source_id": "SRC-SBA504"
+    }
+  ],
+  "financing_sources": [
+    {
+      "advance_rate_percent": 0.9,
+      "amortization_months": 84.0,
+      "application_requirements": [
+        "Business plan",
+        "owner financial statement",
+        "three-year projections",
+        "sources and uses",
+        "vendor and co-packer quotes",
+        "regulatory plan"
+      ],
+      "approval_probability": 0.45,
+      "balloon_percent_at_term": 0.0,
+      "business_fit": "Specific fit for a startup U.S. pet-food manufacturer using co-packing, inventory, equipment, and working capital.",
+      "collateral": "First or shared lien on eligible business assets; appraisal and lien priority UNKNOWN until lender review.",
+      "collateral_group": "ALL-BUSINESS-ASSETS",
+      "commitment_status": "INDICATIVE",
+      "construction_draw_months": 0.0,
+      "covenant_min_dscr": 1.25,
+      "covenants": [
+        "Timely financial reporting",
+        "No material additional debt without consent",
+        "Maintain insurance and good standing"
+      ],
+      "debt_service_requirements": "Minimum DSCR and global cash-flow coverage set by lender; modeled at 1.25x base.",
+      "eligible_project_components": [
+        "COMP-INVENTORY",
+        "COMP-EQUIP",
+        "COMP-PACK",
+        "COMP-WC"
+      ],
+      "estimated_closing_time_months": 3.0,
+      "exclusive_lien": false,
+      "fees": 2000.0,
+      "geographic_eligibility": "ELIGIBLE",
+      "guarantee_coverage_percent": 0.2,
+      "guarantee_type": "State participation or guarantee structure, exact form UNKNOWN",
+      "id": "SRC-ADV-IL",
+      "intercreditor_status": "VERIFIED",
+      "interest_only_months": 0.0,
+      "interest_rate_annual": 0.0825,
+      "lender": "Advantage Illinois participating lender to be selected",
+      "lender_type": "PUBLIC_PRIVATE_PARTICIPATING_LENDER",
+      "location_id": "LOC-IL-PEORIA",
+      "maximum_amount": 2000000.0,
+      "minimum_amount": 25000.0,
+      "official_source": "https://dceo.illinois.gov/smallbizassistance/advantageillinois.html",
+      "payment_structure": "AMORTIZING",
+      "prepayment_terms": "UNKNOWN; confirm before commitment",
+      "pricing_method": "Indicative planning rate only; final lender pricing and base rate are UNKNOWN until underwriting.",
+      "primary_risks": [
+        "Startup underwriting",
+        "Collateral shortfall",
+        "Personal guarantee",
+        "Rate and covenant uncertainty"
+      ],
+      "program": "Advantage Illinois Participation or Loan Guarantee Program",
+      "program_status": "ACTIVE",
+      "ranking": 1.0,
+      "required_equity_injection_percent": 0.1,
+      "term_months": 84.0,
+      "variable_rate": true,
+      "verification_age_days": 0,
+      "verification_date": "2026-08-06"
+    },
+    {
+      "advance_rate_percent": 1.0,
+      "amortization_months": 120.0,
+      "application_requirements": [
+        "Business plan",
+        "owner financial statement",
+        "three-year projections",
+        "sources and uses",
+        "vendor and co-packer quotes",
+        "regulatory plan"
+      ],
+      "approval_probability": 0.55,
+      "balloon_percent_at_term": 0.0,
+      "business_fit": "Specific fit for a startup U.S. pet-food manufacturer using co-packing, inventory, equipment, and working capital.",
+      "collateral": "First or shared lien on eligible business assets; appraisal and lien priority UNKNOWN until lender review.",
+      "collateral_group": "ALL-BUSINESS-ASSETS",
+      "commitment_status": "VERIFIED_PROGRAM_FIT",
+      "construction_draw_months": 0.0,
+      "covenant_min_dscr": 1.25,
+      "covenants": [
+        "Timely financial reporting",
+        "No material additional debt without consent",
+        "Maintain insurance and good standing"
+      ],
+      "debt_service_requirements": "Minimum DSCR and global cash-flow coverage set by lender; modeled at 1.25x base.",
+      "eligible_project_components": [
+        "COMP-INVENTORY",
+        "COMP-PACK",
+        "COMP-EQUIP",
+        "COMP-WC"
+      ],
+      "estimated_closing_time_months": 3.0,
+      "exclusive_lien": false,
+      "fees": 0.0,
+      "geographic_eligibility": "ELIGIBLE",
+      "guarantee_coverage_percent": 0.75,
+      "guarantee_type": "SBA guarantee to lender plus personal guarantee/collateral as required",
+      "id": "SRC-SBA7A",
+      "intercreditor_status": "VERIFIED",
+      "interest_only_months": 0.0,
+      "interest_rate_annual": 0.0975,
+      "lender": "SBA participating lender to be selected",
+      "lender_type": "PUBLIC_PRIVATE_PARTICIPATING_LENDER",
+      "location_id": "LOC-IL-PEORIA",
+      "maximum_amount": 5000000.0,
+      "minimum_amount": 25000.0,
+      "official_source": "https://www.sba.gov/funding-programs/loans/7a-loans",
+      "payment_structure": "AMORTIZING",
+      "prepayment_terms": "UNKNOWN; confirm before commitment",
+      "pricing_method": "Indicative planning rate only; final lender pricing and base rate are UNKNOWN until underwriting.",
+      "primary_risks": [
+        "Startup underwriting",
+        "Collateral shortfall",
+        "Personal guarantee",
+        "Rate and covenant uncertainty"
+      ],
+      "program": "SBA 7(a) term loan for startup costs, equipment, inventory, and working capital",
+      "program_status": "ACTIVE",
+      "ranking": 2.0,
+      "required_equity_injection_percent": 0.15,
+      "term_months": 120.0,
+      "variable_rate": true,
+      "verification_age_days": 0,
+      "verification_date": "2026-08-06"
+    },
+    {
+      "advance_rate_percent": 0.85,
+      "amortization_months": 120.0,
+      "application_requirements": [
+        "Business plan",
+        "owner financial statement",
+        "three-year projections",
+        "sources and uses",
+        "vendor and co-packer quotes",
+        "regulatory plan"
+      ],
+      "approval_probability": 0.35,
+      "balloon_percent_at_term": 0.0,
+      "business_fit": "Specific fit for a startup U.S. pet-food manufacturer using co-packing, inventory, equipment, and working capital.",
+      "collateral": "First or shared lien on eligible business assets; appraisal and lien priority UNKNOWN until lender review.",
+      "collateral_group": "ALL-BUSINESS-ASSETS",
+      "commitment_status": "INDICATIVE",
+      "construction_draw_months": 0.0,
+      "covenant_min_dscr": 1.25,
+      "covenants": [
+        "Timely financial reporting",
+        "No material additional debt without consent",
+        "Maintain insurance and good standing"
+      ],
+      "debt_service_requirements": "Minimum DSCR and global cash-flow coverage set by lender; modeled at 1.25x base.",
+      "eligible_project_components": [
+        "COMP-INVENTORY",
+        "COMP-WC"
+      ],
+      "estimated_closing_time_months": 4.0,
+      "exclusive_lien": false,
+      "fees": 1500.0,
+      "geographic_eligibility": "ELIGIBLE",
+      "guarantee_coverage_percent": 0.75,
+      "guarantee_type": "SBA guarantee to lender plus lien on business assets",
+      "id": "SRC-SBA-MARC",
+      "intercreditor_status": "VERIFIED",
+      "interest_only_months": 0.0,
+      "interest_rate_annual": 0.1,
+      "lender": "SBA participating lender to be selected",
+      "lender_type": "PUBLIC_PRIVATE_PARTICIPATING_LENDER",
+      "location_id": "LOC-IL-PEORIA",
+      "maximum_amount": 5000000.0,
+      "minimum_amount": 25000.0,
+      "official_source": "https://www.sba.gov/partners/lenders/7a-loan-program/types-7a-loans",
+      "payment_structure": "REVOLVER",
+      "prepayment_terms": "UNKNOWN; confirm before commitment",
+      "pricing_method": "Indicative planning rate only; final lender pricing and base rate are UNKNOWN until underwriting.",
+      "primary_risks": [
+        "Startup underwriting",
+        "Collateral shortfall",
+        "Personal guarantee",
+        "Rate and covenant uncertainty"
+      ],
+      "program": "SBA Manufacturers Access to Revolving Credit",
+      "program_status": "ACTIVE",
+      "ranking": 3.0,
+      "required_equity_injection_percent": 0.15,
+      "term_months": 120.0,
+      "variable_rate": true,
+      "verification_age_days": 0,
+      "verification_date": "2026-08-06"
+    },
+    {
+      "advance_rate_percent": 0.8,
+      "amortization_months": 240.0,
+      "application_requirements": [
+        "Business plan",
+        "owner financial statement",
+        "three-year projections",
+        "sources and uses",
+        "vendor and co-packer quotes",
+        "regulatory plan"
+      ],
+      "approval_probability": 0.45,
+      "balloon_percent_at_term": 0.0,
+      "business_fit": "Specific fit for a startup U.S. pet-food manufacturer using co-packing, inventory, equipment, and working capital.",
+      "collateral": "First or shared lien on eligible business assets; appraisal and lien priority UNKNOWN until lender review.",
+      "collateral_group": "ALL-BUSINESS-ASSETS",
+      "commitment_status": "VERIFIED_PROGRAM_FIT",
+      "construction_draw_months": 0.0,
+      "covenant_min_dscr": 1.25,
+      "covenants": [
+        "Timely financial reporting",
+        "No material additional debt without consent",
+        "Maintain insurance and good standing"
+      ],
+      "debt_service_requirements": "Minimum DSCR and global cash-flow coverage set by lender; modeled at 1.25x base.",
+      "eligible_project_components": [
+        "COMP-EQUIP"
+      ],
+      "estimated_closing_time_months": 5.0,
+      "exclusive_lien": false,
+      "fees": 2500.0,
+      "geographic_eligibility": "ELIGIBLE",
+      "guarantee_coverage_percent": 0.4,
+      "guarantee_type": "SBA/CDC structure; owner guarantee and collateral as required",
+      "id": "SRC-SBA504",
+      "intercreditor_status": "VERIFIED",
+      "interest_only_months": 0.0,
+      "interest_rate_annual": 0.0725,
+      "lender": "Certified Development Company and bank to be selected",
+      "lender_type": "PUBLIC_PRIVATE_PARTICIPATING_LENDER",
+      "location_id": "LOC-IL-PEORIA",
+      "maximum_amount": 5500000.0,
+      "minimum_amount": 25000.0,
+      "official_source": "https://www.sba.gov/funding-programs/loans/504-loans",
+      "payment_structure": "AMORTIZING",
+      "prepayment_terms": "UNKNOWN; confirm before commitment",
+      "pricing_method": "Indicative planning rate only; final lender pricing and base rate are UNKNOWN until underwriting.",
+      "primary_risks": [
+        "Startup underwriting",
+        "Collateral shortfall",
+        "Personal guarantee",
+        "Rate and covenant uncertainty"
+      ],
+      "program": "SBA 504 fixed-asset financing for later owned processing",
+      "program_status": "ACTIVE",
+      "ranking": 4.0,
+      "required_equity_injection_percent": 0.1,
+      "term_months": 240.0,
+      "variable_rate": false,
+      "verification_age_days": 0,
+      "verification_date": "2026-08-06"
+    }
+  ],
+  "incentive_analysis_ref": "INCENTIVE-CARP-001",
+  "lender_contact_priority_order": [
+    {
+      "commitment_status": "INDICATIVE",
+      "lender": "Advantage Illinois participating lender to be selected",
+      "next_action": "Obtain written terms and confirm eligibility",
+      "program": "Advantage Illinois Participation or Loan Guarantee Program",
+      "ranking": 1,
+      "source_id": "SRC-ADV-IL",
+      "used_in_recommended_stack": true
+    },
+    {
+      "commitment_status": "VERIFIED_PROGRAM_FIT",
+      "lender": "SBA participating lender to be selected",
+      "next_action": "Obtain written terms and confirm eligibility",
+      "program": "SBA 7(a) term loan for startup costs, equipment, inventory, and working capital",
+      "ranking": 2,
+      "source_id": "SRC-SBA7A",
+      "used_in_recommended_stack": true
+    },
+    {
+      "commitment_status": "INDICATIVE",
+      "lender": "SBA participating lender to be selected",
+      "next_action": "Obtain written terms and confirm eligibility",
+      "program": "SBA Manufacturers Access to Revolving Credit",
+      "ranking": 3,
+      "source_id": "SRC-SBA-MARC",
+      "used_in_recommended_stack": false
+    },
+    {
+      "commitment_status": "VERIFIED_PROGRAM_FIT",
+      "lender": "Certified Development Company and bank to be selected",
+      "next_action": "Obtain written terms and confirm eligibility",
+      "program": "SBA 504 fixed-asset financing for later owned processing",
+      "ranking": 4,
+      "source_id": "SRC-SBA504",
+      "used_in_recommended_stack": false
+    }
+  ],
+  "non_dilutive_sources": [
+    {
+      "closing_available_amount": 0.0,
+      "component_allocations": {
+        "COMP-EQUIP": 3911.07
+      },
+      "countable": true,
+      "id": "IL-MFG-SALES-TAX",
+      "location_id": "LOC-IL-PEORIA",
+      "name": "Illinois manufacturing machinery and equipment sales-tax value",
+      "net_realizable_value": 3911.07,
+      "source_ref": "INCENTIVE-CARP-001",
+      "timing_months": 3.0
+    }
+  ],
+  "project_components": [
+    {
+      "asset_life_years": 1.0,
+      "category": "startup_and_pre_revenue_costs",
+      "collateral_value": 0.0,
+      "cost": 45000.0,
+      "id": "COMP-FORM",
+      "name": "Formulation, nutrition, regulatory and label review"
+    },
+    {
+      "asset_life_years": 1.0,
+      "category": "inventory",
+      "collateral_value": 100000.0,
+      "cost": 110000.0,
+      "id": "COMP-INVENTORY",
+      "name": "Pilot inventory and co-packer deposits"
+    },
+    {
+      "asset_life_years": 3.0,
+      "category": "technology_and_software",
+      "collateral_value": 35000.0,
+      "cost": 45000.0,
+      "id": "COMP-PACK",
+      "name": "Packaging, brand, ecommerce and launch tooling"
+    },
+    {
+      "asset_life_years": 3.0,
+      "category": "environmental_compliance",
+      "collateral_value": 0.0,
+      "cost": 35000.0,
+      "id": "COMP-QA",
+      "name": "Laboratory validation, QA and traceability setup"
+    },
+    {
+      "asset_life_years": 7.0,
+      "category": "machinery_and_equipment",
+      "collateral_value": 50000.0,
+      "cost": 55000.0,
+      "id": "COMP-EQUIP",
+      "name": "Light handling, cold-chain and warehouse equipment"
+    },
+    {
+      "asset_life_years": 1.0,
+      "category": "startup_and_pre_revenue_costs",
+      "collateral_value": 0.0,
+      "cost": 65000.0,
+      "id": "COMP-GTM",
+      "name": "Retail sell-in, sampling and launch marketing"
+    },
+    {
+      "asset_life_years": 1.0,
+      "category": "working_capital",
+      "collateral_value": 60000.0,
+      "cost": 70000.0,
+      "id": "COMP-WC",
+      "name": "Opening working capital and logistics reserve"
+    },
+    {
+      "asset_life_years": 1.0,
+      "category": "startup_and_pre_revenue_costs",
+      "collateral_value": 0.0,
+      "cost": 25000.0,
+      "id": "COMP-CONT",
+      "name": "Professional fees and contingency"
+    }
+  ],
+  "ranked_stacks": [
+    {
+      "component_financing_map": [
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-FORM",
+          "cost": 45000.0,
+          "debt": 0.0,
+          "equity_at_closing": 45000.0,
+          "equity_eventual": 45000.0,
+          "funding_gap": 0.0,
+          "name": "Formulation, nutrition, regulatory and label review",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "inventory",
+          "collateral_value": 100000.0,
+          "component_id": "COMP-INVENTORY",
+          "cost": 110000.0,
+          "debt": 110000.0,
+          "equity_at_closing": 0.0,
+          "equity_eventual": 0.0,
+          "funding_gap": 0.0,
+          "name": "Pilot inventory and co-packer deposits",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "technology_and_software",
+          "collateral_value": 35000.0,
+          "component_id": "COMP-PACK",
+          "cost": 45000.0,
+          "debt": 35000.0,
+          "equity_at_closing": 10000.0,
+          "equity_eventual": 10000.0,
+          "funding_gap": 0.0,
+          "name": "Packaging, brand, ecommerce and launch tooling",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "environmental_compliance",
+          "collateral_value": 0.0,
+          "component_id": "COMP-QA",
+          "cost": 35000.0,
+          "debt": 0.0,
+          "equity_at_closing": 35000.0,
+          "equity_eventual": 35000.0,
+          "funding_gap": 0.0,
+          "name": "Laboratory validation, QA and traceability setup",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "machinery_and_equipment",
+          "collateral_value": 50000.0,
+          "component_id": "COMP-EQUIP",
+          "cost": 55000.0,
+          "debt": 30000.0,
+          "equity_at_closing": 25000.0,
+          "equity_eventual": 21088.93,
+          "funding_gap": 0.0,
+          "name": "Light handling, cold-chain and warehouse equipment",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 3911.07
+        },
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-GTM",
+          "cost": 65000.0,
+          "debt": 0.0,
+          "equity_at_closing": 65000.0,
+          "equity_eventual": 65000.0,
+          "funding_gap": 0.0,
+          "name": "Retail sell-in, sampling and launch marketing",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "working_capital",
+          "collateral_value": 60000.0,
+          "component_id": "COMP-WC",
+          "cost": 70000.0,
+          "debt": 60000.0,
+          "equity_at_closing": 10000.0,
+          "equity_eventual": 10000.0,
+          "funding_gap": 0.0,
+          "name": "Opening working capital and logistics reserve",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-CONT",
+          "cost": 25000.0,
+          "debt": 0.0,
+          "equity_at_closing": 25000.0,
+          "equity_eventual": 25000.0,
+          "funding_gap": 0.0,
+          "name": "Professional fees and contingency",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        }
+      ],
+      "debt_by_source": [
+        {
+          "amount": 90000.0,
+          "annual_debt_service": 16967.94,
+          "collateral_group": "ALL-BUSINESS-ASSETS",
+          "commitment_status": "INDICATIVE",
+          "component_allocations": {
+            "COMP-EQUIP": 30000.0,
+            "COMP-INVENTORY": 60000.0
+          },
+          "fees": 2000.0,
+          "guarantee_exposure": 18000.0,
+          "interest_rate_annual": 0.0825,
+          "lender": "Advantage Illinois participating lender to be selected",
+          "program": "Advantage Illinois Participation or Loan Guarantee Program",
+          "source_id": "SRC-ADV-IL",
+          "stress_annual_debt_service": 18634.5
+        },
+        {
+          "amount": 145000.0,
+          "annual_debt_service": 22754.02,
+          "collateral_group": "ALL-BUSINESS-ASSETS",
+          "commitment_status": "VERIFIED_PROGRAM_FIT",
+          "component_allocations": {
+            "COMP-INVENTORY": 50000.0,
+            "COMP-PACK": 35000.0,
+            "COMP-WC": 60000.0
+          },
+          "fees": 0.0,
+          "guarantee_exposure": 108750.0,
+          "interest_rate_annual": 0.0975,
+          "lender": "SBA participating lender to be selected",
+          "program": "SBA 7(a) term loan for startup costs, equipment, inventory, and working capital",
+          "source_id": "SRC-SBA7A",
+          "stress_annual_debt_service": 25724.13
+        }
+      ],
+      "hard_failures": [],
+      "id": "STACK-REC",
+      "location_id": "LOC-IL-PEORIA",
+      "metrics": {
+        "annual_debt_service": 39721.97,
+        "average_closing_time_months": 3.0,
+        "base_dscr": 2.8951,
+        "blended_cost_of_capital": 0.167727,
+        "blended_interest_rate": 0.091755,
+        "closing_non_dilutive_capital": 0.0,
+        "construction_interest": 0.0,
+        "debt_to_ebitda": 1.6207,
+        "delayed_revenue_liquidity": 86000.0,
+        "downside_dscr": 1.7622,
+        "eventual_non_dilutive_capital": 3911.07,
+        "fees_and_closing_costs": 2000.0,
+        "guarantee_exposure": 126750.0,
+        "investor_equity_required_at_closing": 217000.0,
+        "investor_equity_required_eventual": 213088.93,
+        "liquidity_after_closing": 158000.0,
+        "loan_to_cost": 0.5222,
+        "loan_to_value": 0.9592,
+        "maximum_covenant_dscr": 1.25,
+        "monthly_debt_service": 3310.16,
+        "rate_stress_dscr": 1.578,
+        "refinancing_exposure": 0.0,
+        "stress_annual_debt_service": 44358.63,
+        "total_debt": 235000.0,
+        "total_project_cost": 450000.0,
+        "total_uses_at_closing": 452000.0
+      },
+      "name": "Recommended leverage",
+      "non_dilutive_sources": [
+        {
+          "closing_available_amount": 0.0,
+          "id": "IL-MFG-SALES-TAX",
+          "name": "Illinois manufacturing machinery and equipment sales-tax value",
+          "net_realizable_value": 3911.07,
+          "source_ref": "INCENTIVE-CARP-001",
+          "timing_months": 3.0
+        }
+      ],
+      "prudent": true,
+      "rank": 1,
+      "scenario_class": "recommended_leverage",
+      "secured": false,
+      "validation_gates": [
+        "uncommitted_or_indicative:SRC-ADV-IL"
+      ]
+    },
+    {
+      "component_financing_map": [
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-FORM",
+          "cost": 45000.0,
+          "debt": 0.0,
+          "equity_at_closing": 45000.0,
+          "equity_eventual": 45000.0,
+          "funding_gap": 0.0,
+          "name": "Formulation, nutrition, regulatory and label review",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "inventory",
+          "collateral_value": 100000.0,
+          "component_id": "COMP-INVENTORY",
+          "cost": 110000.0,
+          "debt": 90000.0,
+          "equity_at_closing": 20000.0,
+          "equity_eventual": 20000.0,
+          "funding_gap": 0.0,
+          "name": "Pilot inventory and co-packer deposits",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "technology_and_software",
+          "collateral_value": 35000.0,
+          "component_id": "COMP-PACK",
+          "cost": 45000.0,
+          "debt": 25000.0,
+          "equity_at_closing": 20000.0,
+          "equity_eventual": 20000.0,
+          "funding_gap": 0.0,
+          "name": "Packaging, brand, ecommerce and launch tooling",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "environmental_compliance",
+          "collateral_value": 0.0,
+          "component_id": "COMP-QA",
+          "cost": 35000.0,
+          "debt": 0.0,
+          "equity_at_closing": 35000.0,
+          "equity_eventual": 35000.0,
+          "funding_gap": 0.0,
+          "name": "Laboratory validation, QA and traceability setup",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "machinery_and_equipment",
+          "collateral_value": 50000.0,
+          "component_id": "COMP-EQUIP",
+          "cost": 55000.0,
+          "debt": 30000.0,
+          "equity_at_closing": 25000.0,
+          "equity_eventual": 21088.93,
+          "funding_gap": 0.0,
+          "name": "Light handling, cold-chain and warehouse equipment",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 3911.07
+        },
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-GTM",
+          "cost": 65000.0,
+          "debt": 0.0,
+          "equity_at_closing": 65000.0,
+          "equity_eventual": 65000.0,
+          "funding_gap": 0.0,
+          "name": "Retail sell-in, sampling and launch marketing",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "working_capital",
+          "collateral_value": 60000.0,
+          "component_id": "COMP-WC",
+          "cost": 70000.0,
+          "debt": 30000.0,
+          "equity_at_closing": 40000.0,
+          "equity_eventual": 40000.0,
+          "funding_gap": 0.0,
+          "name": "Opening working capital and logistics reserve",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-CONT",
+          "cost": 25000.0,
+          "debt": 0.0,
+          "equity_at_closing": 25000.0,
+          "equity_eventual": 25000.0,
+          "funding_gap": 0.0,
+          "name": "Professional fees and contingency",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        }
+      ],
+      "debt_by_source": [
+        {
+          "amount": 70000.0,
+          "annual_debt_service": 13197.29,
+          "collateral_group": "ALL-BUSINESS-ASSETS",
+          "commitment_status": "INDICATIVE",
+          "component_allocations": {
+            "COMP-EQUIP": 30000.0,
+            "COMP-INVENTORY": 40000.0
+          },
+          "fees": 2000.0,
+          "guarantee_exposure": 14000.0,
+          "interest_rate_annual": 0.0825,
+          "lender": "Advantage Illinois participating lender to be selected",
+          "program": "Advantage Illinois Participation or Loan Guarantee Program",
+          "source_id": "SRC-ADV-IL",
+          "stress_annual_debt_service": 14493.5
+        },
+        {
+          "amount": 105000.0,
+          "annual_debt_service": 16477.05,
+          "collateral_group": "ALL-BUSINESS-ASSETS",
+          "commitment_status": "VERIFIED_PROGRAM_FIT",
+          "component_allocations": {
+            "COMP-INVENTORY": 50000.0,
+            "COMP-PACK": 25000.0,
+            "COMP-WC": 30000.0
+          },
+          "fees": 0.0,
+          "guarantee_exposure": 78750.0,
+          "interest_rate_annual": 0.0975,
+          "lender": "SBA participating lender to be selected",
+          "program": "SBA 7(a) term loan for startup costs, equipment, inventory, and working capital",
+          "source_id": "SRC-SBA7A",
+          "stress_annual_debt_service": 18627.82
+        }
+      ],
+      "hard_failures": [],
+      "id": "STACK-LOW",
+      "location_id": "LOC-IL-PEORIA",
+      "metrics": {
+        "annual_debt_service": 29674.34,
+        "average_closing_time_months": 3.0,
+        "base_dscr": 3.8754,
+        "blended_cost_of_capital": 0.188634,
+        "blended_interest_rate": 0.0915,
+        "closing_non_dilutive_capital": 0.0,
+        "construction_interest": 0.0,
+        "debt_to_ebitda": 1.2069,
+        "delayed_revenue_liquidity": 26000.0,
+        "downside_dscr": 2.3589,
+        "eventual_non_dilutive_capital": 3911.07,
+        "fees_and_closing_costs": 2000.0,
+        "guarantee_exposure": 92750.0,
+        "investor_equity_required_at_closing": 277000.0,
+        "investor_equity_required_eventual": 273088.93,
+        "liquidity_after_closing": 98000.0,
+        "loan_to_cost": 0.3889,
+        "loan_to_value": 0.7143,
+        "maximum_covenant_dscr": 1.25,
+        "monthly_debt_service": 2472.86,
+        "rate_stress_dscr": 2.1134,
+        "refinancing_exposure": 0.0,
+        "stress_annual_debt_service": 33121.32,
+        "total_debt": 175000.0,
+        "total_project_cost": 450000.0,
+        "total_uses_at_closing": 452000.0
+      },
+      "name": "Low leverage",
+      "non_dilutive_sources": [
+        {
+          "closing_available_amount": 0.0,
+          "id": "IL-MFG-SALES-TAX",
+          "name": "Illinois manufacturing machinery and equipment sales-tax value",
+          "net_realizable_value": 3911.07,
+          "source_ref": "INCENTIVE-CARP-001",
+          "timing_months": 3.0
+        }
+      ],
+      "prudent": true,
+      "rank": 2,
+      "scenario_class": "low_leverage",
+      "secured": false,
+      "validation_gates": [
+        "uncommitted_or_indicative:SRC-ADV-IL"
+      ]
+    },
+    {
+      "component_financing_map": [
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-FORM",
+          "cost": 45000.0,
+          "debt": 0.0,
+          "equity_at_closing": 45000.0,
+          "equity_eventual": 45000.0,
+          "funding_gap": 0.0,
+          "name": "Formulation, nutrition, regulatory and label review",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "inventory",
+          "collateral_value": 100000.0,
+          "component_id": "COMP-INVENTORY",
+          "cost": 110000.0,
+          "debt": 135000.0,
+          "equity_at_closing": 0.0,
+          "equity_eventual": 0.0,
+          "funding_gap": 0.0,
+          "name": "Pilot inventory and co-packer deposits",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "technology_and_software",
+          "collateral_value": 35000.0,
+          "component_id": "COMP-PACK",
+          "cost": 45000.0,
+          "debt": 35000.0,
+          "equity_at_closing": 10000.0,
+          "equity_eventual": 10000.0,
+          "funding_gap": 0.0,
+          "name": "Packaging, brand, ecommerce and launch tooling",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "environmental_compliance",
+          "collateral_value": 0.0,
+          "component_id": "COMP-QA",
+          "cost": 35000.0,
+          "debt": 0.0,
+          "equity_at_closing": 35000.0,
+          "equity_eventual": 35000.0,
+          "funding_gap": 0.0,
+          "name": "Laboratory validation, QA and traceability setup",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "machinery_and_equipment",
+          "collateral_value": 50000.0,
+          "component_id": "COMP-EQUIP",
+          "cost": 55000.0,
+          "debt": 90000.0,
+          "equity_at_closing": 0.0,
+          "equity_eventual": 0.0,
+          "funding_gap": 0.0,
+          "name": "Light handling, cold-chain and warehouse equipment",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 3911.07
+        },
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-GTM",
+          "cost": 65000.0,
+          "debt": 0.0,
+          "equity_at_closing": 65000.0,
+          "equity_eventual": 65000.0,
+          "funding_gap": 0.0,
+          "name": "Retail sell-in, sampling and launch marketing",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "working_capital",
+          "collateral_value": 60000.0,
+          "component_id": "COMP-WC",
+          "cost": 70000.0,
+          "debt": 60000.0,
+          "equity_at_closing": 10000.0,
+          "equity_eventual": 10000.0,
+          "funding_gap": 0.0,
+          "name": "Opening working capital and logistics reserve",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        },
+        {
+          "category": "startup_and_pre_revenue_costs",
+          "collateral_value": 0.0,
+          "component_id": "COMP-CONT",
+          "cost": 25000.0,
+          "debt": 0.0,
+          "equity_at_closing": 25000.0,
+          "equity_eventual": 25000.0,
+          "funding_gap": 0.0,
+          "name": "Professional fees and contingency",
+          "non_dilutive_at_closing": 0.0,
+          "non_dilutive_eventual": 0.0
+        }
+      ],
+      "debt_by_source": [
+        {
+          "amount": 100000.0,
+          "annual_debt_service": 18853.27,
+          "collateral_group": "ALL-BUSINESS-ASSETS",
+          "commitment_status": "INDICATIVE",
+          "component_allocations": {
+            "COMP-EQUIP": 40000.0,
+            "COMP-INVENTORY": 60000.0
+          },
+          "fees": 2000.0,
+          "guarantee_exposure": 20000.0,
+          "interest_rate_annual": 0.0825,
+          "lender": "Advantage Illinois participating lender to be selected",
+          "program": "Advantage Illinois Participation or Loan Guarantee Program",
+          "source_id": "SRC-ADV-IL",
+          "stress_annual_debt_service": 20705.0
+        },
+        {
+          "amount": 220000.0,
+          "annual_debt_service": 34523.34,
+          "collateral_group": "ALL-BUSINESS-ASSETS",
+          "commitment_status": "VERIFIED_PROGRAM_FIT",
+          "component_allocations": {
+            "COMP-EQUIP": 50000.0,
+            "COMP-INVENTORY": 75000.0,
+            "COMP-PACK": 35000.0,
+            "COMP-WC": 60000.0
+          },
+          "fees": 0.0,
+          "guarantee_exposure": 165000.0,
+          "interest_rate_annual": 0.0975,
+          "lender": "SBA participating lender to be selected",
+          "program": "SBA 7(a) term loan for startup costs, equipment, inventory, and working capital",
+          "source_id": "SRC-SBA7A",
+          "stress_annual_debt_service": 39029.71
+        }
+      ],
+      "hard_failures": [
+        "component_overfunded:COMP-EQUIP",
+        "component_overfunded:COMP-INVENTORY",
+        "guarantee_exposure_exceeded",
+        "loan_to_cost_exceeded"
+      ],
+      "id": "STACK-MAX",
+      "location_id": "LOC-IL-PEORIA",
+      "metrics": {
+        "annual_debt_service": 53376.61,
+        "average_closing_time_months": 3.0,
+        "base_dscr": 2.1545,
+        "blended_cost_of_capital": 0.138717,
+        "blended_interest_rate": 0.092813,
+        "closing_non_dilutive_capital": 0.0,
+        "construction_interest": 0.0,
+        "debt_to_ebitda": 2.2069,
+        "delayed_revenue_liquidity": 171000.0,
+        "downside_dscr": 1.3114,
+        "eventual_non_dilutive_capital": 3911.07,
+        "fees_and_closing_costs": 2000.0,
+        "guarantee_exposure": 185000.0,
+        "investor_equity_required_at_closing": 132000.0,
+        "investor_equity_required_eventual": 128088.93,
+        "liquidity_after_closing": 243000.0,
+        "loan_to_cost": 0.7111,
+        "loan_to_value": 1.3061,
+        "maximum_covenant_dscr": 1.25,
+        "monthly_debt_service": 4448.05,
+        "rate_stress_dscr": 1.1718,
+        "refinancing_exposure": 0.0,
+        "stress_annual_debt_service": 59734.71,
+        "total_debt": 320000.0,
+        "total_project_cost": 450000.0,
+        "total_uses_at_closing": 452000.0
+      },
+      "name": "Maximum prudent leverage test",
+      "non_dilutive_sources": [
+        {
+          "closing_available_amount": 0.0,
+          "id": "IL-MFG-SALES-TAX",
+          "name": "Illinois manufacturing machinery and equipment sales-tax value",
+          "net_realizable_value": 3911.07,
+          "source_ref": "INCENTIVE-CARP-001",
+          "timing_months": 3.0
+        }
+      ],
+      "prudent": false,
+      "rank": 3,
+      "scenario_class": "maximum_prudent_leverage",
+      "secured": false,
+      "validation_gates": [
+        "uncommitted_or_indicative:SRC-ADV-IL"
+      ]
+    }
+  ],
+  "recommended_location_id": "LOC-IL-PEORIA",
+  "recommended_stack": {
+    "component_financing_map": [
+      {
+        "category": "startup_and_pre_revenue_costs",
+        "collateral_value": 0.0,
+        "component_id": "COMP-FORM",
+        "cost": 45000.0,
+        "debt": 0.0,
+        "equity_at_closing": 45000.0,
+        "equity_eventual": 45000.0,
+        "funding_gap": 0.0,
+        "name": "Formulation, nutrition, regulatory and label review",
+        "non_dilutive_at_closing": 0.0,
+        "non_dilutive_eventual": 0.0
+      },
+      {
+        "category": "inventory",
+        "collateral_value": 100000.0,
+        "component_id": "COMP-INVENTORY",
+        "cost": 110000.0,
+        "debt": 110000.0,
+        "equity_at_closing": 0.0,
+        "equity_eventual": 0.0,
+        "funding_gap": 0.0,
+        "name": "Pilot inventory and co-packer deposits",
+        "non_dilutive_at_closing": 0.0,
+        "non_dilutive_eventual": 0.0
+      },
+      {
+        "category": "technology_and_software",
+        "collateral_value": 35000.0,
+        "component_id": "COMP-PACK",
+        "cost": 45000.0,
+        "debt": 35000.0,
+        "equity_at_closing": 10000.0,
+        "equity_eventual": 10000.0,
+        "funding_gap": 0.0,
+        "name": "Packaging, brand, ecommerce and launch tooling",
+        "non_dilutive_at_closing": 0.0,
+        "non_dilutive_eventual": 0.0
+      },
+      {
+        "category": "environmental_compliance",
+        "collateral_value": 0.0,
+        "component_id": "COMP-QA",
+        "cost": 35000.0,
+        "debt": 0.0,
+        "equity_at_closing": 35000.0,
+        "equity_eventual": 35000.0,
+        "funding_gap": 0.0,
+        "name": "Laboratory validation, QA and traceability setup",
+        "non_dilutive_at_closing": 0.0,
+        "non_dilutive_eventual": 0.0
+      },
+      {
+        "category": "machinery_and_equipment",
+        "collateral_value": 50000.0,
+        "component_id": "COMP-EQUIP",
+        "cost": 55000.0,
+        "debt": 30000.0,
+        "equity_at_closing": 25000.0,
+        "equity_eventual": 21088.93,
+        "funding_gap": 0.0,
+        "name": "Light handling, cold-chain and warehouse equipment",
+        "non_dilutive_at_closing": 0.0,
+        "non_dilutive_eventual": 3911.07
+      },
+      {
+        "category": "startup_and_pre_revenue_costs",
+        "collateral_value": 0.0,
+        "component_id": "COMP-GTM",
+        "cost": 65000.0,
+        "debt": 0.0,
+        "equity_at_closing": 65000.0,
+        "equity_eventual": 65000.0,
+        "funding_gap": 0.0,
+        "name": "Retail sell-in, sampling and launch marketing",
+        "non_dilutive_at_closing": 0.0,
+        "non_dilutive_eventual": 0.0
+      },
+      {
+        "category": "working_capital",
+        "collateral_value": 60000.0,
+        "component_id": "COMP-WC",
+        "cost": 70000.0,
+        "debt": 60000.0,
+        "equity_at_closing": 10000.0,
+        "equity_eventual": 10000.0,
+        "funding_gap": 0.0,
+        "name": "Opening working capital and logistics reserve",
+        "non_dilutive_at_closing": 0.0,
+        "non_dilutive_eventual": 0.0
+      },
+      {
+        "category": "startup_and_pre_revenue_costs",
+        "collateral_value": 0.0,
+        "component_id": "COMP-CONT",
+        "cost": 25000.0,
+        "debt": 0.0,
+        "equity_at_closing": 25000.0,
+        "equity_eventual": 25000.0,
+        "funding_gap": 0.0,
+        "name": "Professional fees and contingency",
+        "non_dilutive_at_closing": 0.0,
+        "non_dilutive_eventual": 0.0
+      }
+    ],
+    "debt_by_source": [
+      {
+        "amount": 90000.0,
+        "annual_debt_service": 16967.94,
+        "collateral_group": "ALL-BUSINESS-ASSETS",
+        "commitment_status": "INDICATIVE",
+        "component_allocations": {
+          "COMP-EQUIP": 30000.0,
+          "COMP-INVENTORY": 60000.0
+        },
+        "fees": 2000.0,
+        "guarantee_exposure": 18000.0,
+        "interest_rate_annual": 0.0825,
+        "lender": "Advantage Illinois participating lender to be selected",
+        "program": "Advantage Illinois Participation or Loan Guarantee Program",
+        "source_id": "SRC-ADV-IL",
+        "stress_annual_debt_service": 18634.5
+      },
+      {
+        "amount": 145000.0,
+        "annual_debt_service": 22754.02,
+        "collateral_group": "ALL-BUSINESS-ASSETS",
+        "commitment_status": "VERIFIED_PROGRAM_FIT",
+        "component_allocations": {
+          "COMP-INVENTORY": 50000.0,
+          "COMP-PACK": 35000.0,
+          "COMP-WC": 60000.0
+        },
+        "fees": 0.0,
+        "guarantee_exposure": 108750.0,
+        "interest_rate_annual": 0.0975,
+        "lender": "SBA participating lender to be selected",
+        "program": "SBA 7(a) term loan for startup costs, equipment, inventory, and working capital",
+        "source_id": "SRC-SBA7A",
+        "stress_annual_debt_service": 25724.13
+      }
+    ],
+    "hard_failures": [],
+    "id": "STACK-REC",
+    "location_id": "LOC-IL-PEORIA",
+    "metrics": {
+      "annual_debt_service": 39721.97,
+      "average_closing_time_months": 3.0,
+      "base_dscr": 2.8951,
+      "blended_cost_of_capital": 0.167727,
+      "blended_interest_rate": 0.091755,
+      "closing_non_dilutive_capital": 0.0,
+      "construction_interest": 0.0,
+      "debt_to_ebitda": 1.6207,
+      "delayed_revenue_liquidity": 86000.0,
+      "downside_dscr": 1.7622,
+      "eventual_non_dilutive_capital": 3911.07,
+      "fees_and_closing_costs": 2000.0,
+      "guarantee_exposure": 126750.0,
+      "investor_equity_required_at_closing": 217000.0,
+      "investor_equity_required_eventual": 213088.93,
+      "liquidity_after_closing": 158000.0,
+      "loan_to_cost": 0.5222,
+      "loan_to_value": 0.9592,
+      "maximum_covenant_dscr": 1.25,
+      "monthly_debt_service": 3310.16,
+      "rate_stress_dscr": 1.578,
+      "refinancing_exposure": 0.0,
+      "stress_annual_debt_service": 44358.63,
+      "total_debt": 235000.0,
+      "total_project_cost": 450000.0,
+      "total_uses_at_closing": 452000.0
+    },
+    "name": "Recommended leverage",
+    "non_dilutive_sources": [
+      {
+        "closing_available_amount": 0.0,
+        "id": "IL-MFG-SALES-TAX",
+        "name": "Illinois manufacturing machinery and equipment sales-tax value",
+        "net_realizable_value": 3911.07,
+        "source_ref": "INCENTIVE-CARP-001",
+        "timing_months": 3.0
+      }
+    ],
+    "prudent": true,
+    "rank": 1,
+    "scenario_class": "recommended_leverage",
+    "secured": false,
+    "validation_gates": [
+      "uncommitted_or_indicative:SRC-ADV-IL"
+    ]
+  },
+  "recommended_stack_id": "STACK-REC",
+  "schema": "business-plan.financing-model.v1",
+  "selection_reason": "The recommended stack is economically prudent but one or more sources remain uncommitted or require closing gates.",
+  "selection_rule": [
+    "pass_all_resilience_gates",
+    "lowest_investor_equity_at_closing",
+    "lowest_blended_cost_of_capital",
+    "highest_downside_dscr",
+    "highest_post_closing_liquidity",
+    "lowest_guarantee_and_refinancing_exposure"
+  ],
+  "status": "SELECTED_WITH_GATES"
+}

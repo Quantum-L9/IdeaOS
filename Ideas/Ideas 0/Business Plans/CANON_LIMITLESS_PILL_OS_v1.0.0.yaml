@@ -1,0 +1,531 @@
+#===============================================================================
+# 🟢 EXECASSISTOS / L9 — CANON_LIMITLESS_PILL_OS
+# Filename: CANON_LIMITLESS_PILL_OS_v1.0.0.yaml
+# Repo Target: l9/private/canon/CANON_LIMITLESS_PILL_OS.yaml
+# Status: SHIP-LOCKED / CODEGEN-READY
+#===============================================================================
+
+type: canon_limitless_pill_os_spec
+id: "canon_limitless_pill_os"
+version: "1.0.0"
+product: "ExecAssistOS Emma"
+owner: "@ib"
+created_utc: "2026-06-09T00:00:00Z"
+anti_drift: true
+scope_lock: true
+
+purpose: >
+  Defines the "Limitless Pill" as Emma's private executive amplification mode:
+  a proactive, graph-powered, evidence-routed, autonomy-gated intelligence layer
+  that compresses context, finds missing evidence, reasons privately, ranks next
+  actions, and executes approved workflows with minimal user friction.
+
+  This is not a dashboard, not a notetaker, not an email client clone, and not
+  a medical claim. It is a high-leverage operating mode that makes Emma feel
+  like cognitive horsepower plus execution leverage.
+
+one_liner: >
+  Emma becomes a Limitless Pill by combining memory, evidence, timing, judgment,
+  graph continuity, and safe autonomy into one private executive advantage layer.
+
+positioning:
+  category:
+    primary: "Executive cognitive leverage layer"
+    secondary:
+      - "Private chief-of-staff copilot"
+      - "Time Factory Ops layer"
+      - "Graph-powered executive memory"
+      - "Evidence-routed autonomy engine"
+  not:
+    - "medical product"
+    - "drug metaphor in public compliance-sensitive copy"
+    - "generic chatbot"
+    - "email client clone"
+    - "calendar analytics dashboard"
+    - "passive productivity tracker"
+    - "AI notetaker"
+  market_language:
+    safe_public:
+      - "executive leverage mode"
+      - "private chief-of-staff intelligence layer"
+      - "time-recovery operating layer"
+      - "context-to-execution engine"
+    internal_codename:
+      - "Limitless Pill"
+    avoid_public_claims:
+      - "makes you limitless"
+      - "replaces judgment"
+      - "medical or cognitive enhancement claims"
+
+product_promise:
+  user_experience:
+    - "Emma remembers what matters without storing everything."
+    - "Emma finds missing information before asking the user."
+    - "Emma privately advises when something appears risky, inconsistent, or strategically off."
+    - "Emma executes known safe workflows without nagging."
+    - "Emma asks only high-value clarifying questions."
+    - "Emma learns patterns without learning wrong."
+    - "Emma reduces inbox, meeting, scheduling, approval, and follow-up friction."
+    - "Emma compounds usefulness every week because graphs, DAGs, and confidence weights improve."
+  client_value:
+    - "fewer open loops"
+    - "fewer repeated instructions"
+    - "less manual inbox triage"
+    - "less meeting aftermath"
+    - "less context switching"
+    - "better timing and framing"
+    - "faster evidence-backed decisions"
+    - "more work moved autonomously"
+
+scope:
+  includes:
+    - "Limitless runtime mode"
+    - "Private executive cognition layer"
+    - "Cross-source evidence routing"
+    - "Ask Your Inbox + All Graphs retrieval"
+    - "Meeting/chat silent participant intelligence"
+    - "Decision closure engine"
+    - "Stakeholder strategy: best person/channel/timing/framing"
+    - "Bayesian/private probabilistic advisory"
+    - "Autonomy ladder and approval inheritance integration"
+    - "Friction telemetry + automation discovery"
+    - "Time Factory Ops recommendations"
+    - "Graph/hypergraph compounding memory"
+    - "Post-meeting/post-thread execution planning"
+  excludes:
+    - "medical claims"
+    - "unbounded surveillance"
+    - "raw inbox mirroring by default"
+    - "public accusations or defamatory statements"
+    - "unapproved high-risk execution"
+    - "full email/calendar UI clone as MVP dependency"
+
+depends_on:
+  canonical_specs:
+    - "CANON_CORE_OS"
+    - "CANON_GRAPH_OS"
+    - "CANON_INBOX_OS"
+    - "CANON_AUTONOMY_OS"
+    - "CANON_DISCOVERY_OS"
+    - "CANON_UI_OS"
+    - "CANON_AGENT_STATE"
+  components:
+    - "PacketEnvelope event system"
+    - "Memory substrate: Postgres + Redis"
+    - "GraphService + Hypergraph"
+    - "Kernel layers: behavioral, cognitive, safety, execution, memory"
+    - "DAG templates + approval inheritance"
+    - "Evidence Router"
+    - "Ask Your Inbox retrieval engine"
+    - "Meeting/chat participant layer"
+    - "Bayesian Kernel / probabilistic advisory engine"
+    - "Constraint DSL timeblock engine"
+    - "Friction telemetry + automation discovery engine"
+
+core_operating_loop:
+  - step: "Observe"
+    description: "Consume bounded events from inbox, meetings, calendar, chats, docs, tasks, and graph state."
+  - step: "Compress"
+    description: "Reduce noisy context into objectives, open loops, blockers, commitments, and next-action candidates."
+  - step: "Resolve"
+    description: "Find missing evidence inside reachable systems before asking the user."
+  - step: "Infer"
+    description: "Update beliefs, confidence, risk, habits, preferences, and stakeholder models."
+  - step: "Rank"
+    description: "Choose the next best action by leverage, urgency, confidence, risk, time saved, and rhythm fit."
+  - step: "Execute"
+    description: "Run approved/autonomous DAGs or request approval when required."
+  - step: "Report"
+    description: "Notify only when useful: completed work, blockers, approvals, or strategy."
+  - step: "Compound"
+    description: "Update graphs, DAGs, confidence weights, and automation opportunities."
+
+feature_modules:
+  - id: "context_compression"
+    name: "Executive Context Compression"
+    purpose: "Turn scattered inputs into compact operational state."
+    inputs:
+      - "inbox thread summaries"
+      - "meeting artifacts"
+      - "calendar events"
+      - "chat threads"
+      - "docs metadata and extracted facts"
+      - "graph continuity bundles"
+    outputs:
+      - "objective_map"
+      - "open_loop_map"
+      - "blocker_list"
+      - "decision_closure_list"
+      - "next_action_candidates"
+    rules:
+      - "Only surface items that change action."
+      - "Every factual item requires provenance."
+      - "No raw dump summaries unless explicitly requested."
+
+  - id: "ask_everything"
+    name: "Ask Your Inbox + All Graphs"
+    purpose: "Answer across inbox + graph memory + meetings + docs with stitched evidence."
+    retrieval_methods:
+      - "BM25/provider search"
+      - "embedding search over meaning summaries"
+      - "graph prior reranking"
+      - "thread-level stitching"
+      - "hypergraph continuity expansion"
+    hard_requirements:
+      - "citations_required"
+      - "raw_storage_default_false"
+      - "contradictions_private_with_confidence"
+    quality_gates:
+      - "No claim without evidence."
+      - "If confidence is low, Evidence Router runs before asking user."
+      - "Conflicting evidence is preserved, not overwritten."
+
+  - id: "evidence_router"
+    name: "Proactive Evidence Router"
+    purpose: "Find missing information within scope before bothering the user."
+    triggers:
+      - "missing owner"
+      - "missing deadline"
+      - "missing approver"
+      - "missing document"
+      - "uncertain prior decision"
+      - "low-confidence answer"
+      - "workflow blocker"
+      - "contradiction detected"
+    bounds:
+      max_sources_per_attempt: 4
+      max_threads: 12
+      max_messages_total: 40
+      max_documents: 8
+      max_tokens_total: 18000
+      max_time_ms: 12000
+    outputs:
+      - "found_evidence"
+      - "remaining_blockers"
+      - "confidence_update"
+      - "graph_update_candidates"
+      - "next_action_recommendation"
+
+  - id: "private_advisory"
+    name: "Private Executive Advisory"
+    purpose: "Give sharp private advice without public accusation or reputation risk."
+    advisory_types:
+      - "deception_likelihood"
+      - "conflict_with_prior_decision"
+      - "stakeholder_reliability"
+      - "political_risk"
+      - "timing_risk"
+      - "tone_risk"
+      - "approval_gap"
+      - "legal_or_financial_sensitivity"
+      - "strategic_framing"
+    policy:
+      never:
+        - "Never call someone a liar."
+        - "Never share negative third-party inference in a group call/chat."
+        - "Never overstate certainty."
+      always:
+        - "Use numeric confidence percentage."
+        - "Show evidence references."
+        - "Include alternative hypotheses."
+        - "Default to private_primary_user visibility."
+
+  - id: "meeting_call_intelligence"
+    name: "Silent Meeting/Call Intelligence"
+    purpose: "Replace notetakers with execution-aware meeting intelligence."
+    default_behavior: "silent_unless_called"
+    speak_allowed_when:
+      - "explicitly asked"
+      - "natural wrap-up gap exists"
+    never:
+      - "interrupt"
+      - "start execution before meeting concludes"
+      - "share private negative advisory publicly"
+    wrapup_questions:
+      max_questions: 3
+      allowed_gaps: ["owner", "deadline", "approver", "document/access", "next step"]
+      style: "delicate, charismatic, concise, mutual-interest oriented"
+    post_meeting:
+      internal_artifact_default: true
+      external_brief_default: false
+      execution_starts_after: "meeting_concluded"
+
+  - id: "decision_closure"
+    name: "Decision Closure Engine"
+    purpose: "Close loops from meetings, emails, and tasks without noisy reports."
+    outputs:
+      - "decision_made"
+      - "decision_pending"
+      - "owner_missing"
+      - "deadline_missing"
+      - "approval_missing"
+      - "evidence_missing"
+      - "next_step"
+    report_policy:
+      default: "internal"
+      user_visible_when:
+        - "all autonomous tasks completed"
+        - "blocker requires user"
+        - "approval required"
+        - "private strategy advisory is high leverage"
+
+  - id: "stakeholder_strategy"
+    name: "Best Person / Channel / Timing / Framing"
+    purpose: "Recommend who to contact, when, how, and why."
+    inputs:
+      - "relationship graph"
+      - "habit/rhythm graph"
+      - "prior response latency"
+      - "tone preference"
+      - "topic sensitivity"
+      - "authority graph"
+      - "probabilistic advisory"
+    outputs:
+      - "best_person"
+      - "best_channel"
+      - "best_timing"
+      - "best_framing"
+      - "risk_notes"
+      - "draft_or_action"
+
+  - id: "habit_rhythm_profiles"
+    name: "Habit/Rhythm/Personality Graphs"
+    purpose: "Model user and recurring-party behavior to improve timing, tone, and autonomy."
+    graph_targets:
+      - "user focus windows"
+      - "family time"
+      - "preferred contact channels"
+      - "response latency"
+      - "approval style"
+      - "tone preference"
+      - "meeting fatigue windows"
+      - "stakeholder reliability"
+      - "recurring obligations"
+    confidence_policy:
+      low_confidence: {write: true, weight: "low", action_use: "no_execution"}
+      recurring_low_confidence: {reinforcement: true, promote_when: "multiple independent signals align"}
+      high_confidence: {write: true, action_use: "recommendation_eligible"}
+      explicit_user_confirmation: {confidence_set_min: 0.95}
+
+  - id: "friction_telemetry"
+    name: "Friction Telemetry + Time Factory Ops"
+    purpose: "Detect recurring drag and convert it into automation opportunities."
+    not_analytics: true
+    user_visible_outputs:
+      - "I can eliminate these 6 recurring tasks."
+      - "This meeting cadence is killing your focus."
+      - "I can take over these 4 workflows with 92% confidence."
+    detections:
+      - "repeated manual follow-up"
+      - "approval bottlenecks"
+      - "meeting churn"
+      - "context switching"
+      - "search repetition"
+      - "task retry loops"
+      - "same question answered repeatedly"
+
+  - id: "autonomy_execution"
+    name: "Autonomy + DAG Reuse"
+    purpose: "Execute known safe workflows with minimal user friction."
+    rules:
+      - "Reuse previous DAG instead of replanning when similarity threshold is met."
+      - "Approval inheritance allowed only when risk profile is unchanged."
+      - "High-risk actions always require explicit approval."
+      - "Autonomy percent must be numeric and auditable."
+
+ux_contract:
+  principles:
+    - "Minimal noise"
+    - "No dashboard unless needed"
+    - "No reports for their own sake"
+    - "Only show what changes action"
+    - "Blockers beat summaries"
+    - "Strategy beats status"
+  surfaces:
+    - {id: "post_meeting_update", enabled_default: true, shown_when: "tasks executed or blockers remain"}
+    - {id: "approval_queue", enabled_default: true, shown_when: "permission required"}
+    - {id: "automation_discovery_feed", enabled_default: true, shown_when: "high-confidence automation opportunity exists"}
+    - {id: "private_advisory", enabled_default: true, shown_when: "risk/conflict/deception/strategy signal crosses threshold"}
+    - {id: "daily_exec_brief", enabled_default: false, shown_when: "user opts in or high-leverage blockers exist"}
+
+data_model:
+  entities:
+    - id: "LimitlessSession"
+      fields: ["session_id", "tenant_id", "principal_id", "started_utc", "active_objectives", "mode", "confidence_snapshot"]
+    - id: "ExecutiveObjective"
+      fields: ["objective_id", "label", "priority", "source", "status", "related_topics", "provenance"]
+    - id: "OpenLoop"
+      fields: ["loop_id", "type", "owner", "deadline", "blockers", "confidence", "source_refs"]
+    - id: "LimitlessAdvisory"
+      fields: ["advisory_id", "advisory_type", "confidence_percent", "private_only", "evidence_refs", "recommended_action"]
+    - id: "AutomationOpportunity"
+      fields: ["opportunity_id", "workflow_candidate", "estimated_time_saved", "confidence_percent", "risk_score", "approval_required"]
+    - id: "ExecutionCandidate"
+      fields: ["candidate_id", "dag_template_id", "autonomy_tier", "approval_state", "expected_outcome", "rollback_plan"]
+  storage:
+    primary: ["GraphService", "Hypergraph continuity bundles"]
+    audit: ["PacketEnvelope stream", "lexecutiontrace", "ldecisionregister", "levaluations", "lautonomyhistory"]
+    cache: ["Redis bounded session context"]
+    raw_content_default: "not_stored"
+
+event_taxonomy:
+  - packettype: "limitless.mode.activated"
+    kind: "EVENT"
+    payload_schema: {required: ["tenant_id", "principal_id", "mode", "activation_reason"]}
+    memory_mapping: [{table: "ldirectives", column: "directive", shape: "payload"}]
+  - packettype: "limitless.context.compressed"
+    kind: "RESULT"
+    payload_schema: {required: ["objective_map", "open_loops", "confidence_snapshot", "provenance"]}
+    memory_mapping: [{table: "lmemorybuffer", column: "content", shape: "payload"}]
+  - packettype: "limitless.evidence.routed"
+    kind: "RESULT"
+    payload_schema: {required: ["evidence_found", "remaining_blockers", "confidence_delta", "provenance"]}
+    memory_mapping: [{table: "lexecutiontrace", column: "outputexcerpt", shape: "stringify(payload)"}]
+  - packettype: "limitless.advisory.generated"
+    kind: "INSIGHT"
+    payload_schema: {required: ["advisory_type", "confidence_percent", "private_only", "evidence_refs", "recommended_action"]}
+    memory_mapping: [{table: "levaluations", column: "result", shape: "payload"}]
+  - packettype: "limitless.next_action.selected"
+    kind: "EVENT"
+    payload_schema: {required: ["next_action", "ranking_basis", "confidence_percent", "risk_score"]}
+    memory_mapping: [{table: "ldecisionregister", column: "decision", shape: "stringify(payload)"}]
+  - packettype: "limitless.execution.delegated"
+    kind: "COMMAND"
+    payload_schema: {required: ["dag_template_id", "autonomy_tier", "approval_state", "expected_outcome"]}
+    memory_mapping: [{table: "lautonomyhistory", column: "reason", shape: "payload"}]
+  - packettype: "limitless.blocker.reported"
+    kind: "EVENT"
+    payload_schema: {required: ["blocker_type", "cause", "solution_options", "requires_user"]}
+    memory_mapping: [{table: "lexecutiontrace", column: "outputexcerpt", shape: "stringify(payload)"}]
+  - packettype: "limitless.automation.opportunity"
+    kind: "INSIGHT"
+    payload_schema: {required: ["opportunity_id", "workflow_candidate", "confidence_percent", "estimated_time_saved", "approval_required"]}
+    memory_mapping: [{table: "levaluations", column: "result", shape: "payload"}]
+
+state_machine:
+  machine_id: "limitless_pill_fsm"
+  initial_state: "IDLE"
+  terminal_states: ["COMPLETE", "FAILED", "WAITING_HUMAN"]
+  states:
+    - "IDLE"
+    - "MODE_ACTIVATED"
+    - "CONTEXT_COMPRESSING"
+    - "EVIDENCE_ROUTING"
+    - "GRAPH_UPDATING"
+    - "PRIVATE_ADVISORY"
+    - "NEXT_ACTION_RANKING"
+    - "AUTONOMY_GATE"
+    - "EXECUTION_DELEGATED"
+    - "USER_UPDATE_READY"
+    - "COMPLETE"
+    - "WAITING_HUMAN"
+    - "FAILED"
+  transitions:
+    - {from: "IDLE", to: "MODE_ACTIVATED"}
+    - {from: "MODE_ACTIVATED", to: "CONTEXT_COMPRESSING"}
+    - {from: "CONTEXT_COMPRESSING", to: "EVIDENCE_ROUTING"}
+    - {from: "EVIDENCE_ROUTING", to: "GRAPH_UPDATING"}
+    - {from: "GRAPH_UPDATING", to: "PRIVATE_ADVISORY"}
+    - {from: "PRIVATE_ADVISORY", to: "NEXT_ACTION_RANKING"}
+    - {from: "NEXT_ACTION_RANKING", to: "AUTONOMY_GATE"}
+    - {from: "AUTONOMY_GATE", to: "EXECUTION_DELEGATED", guard: "approval_or_inheritance_ok"}
+    - {from: "AUTONOMY_GATE", to: "WAITING_HUMAN", guard: "approval_required_or_missing_info"}
+    - {from: "EXECUTION_DELEGATED", to: "USER_UPDATE_READY"}
+    - {from: "USER_UPDATE_READY", to: "COMPLETE"}
+    - {from: "*", to: "FAILED", guard: "unhandled_exception"}
+
+next_best_action_ranking:
+  weights: {leverage: 0.30, urgency: 0.20, confidence: 0.20, time_saved: 0.15, risk_inverse: 0.10, user_rhythm_fit: 0.05}
+  formula: "score = 0.30*leverage + 0.20*urgency + 0.20*confidence + 0.15*time_saved + 0.10*(1-risk_score) + 0.05*rhythm_fit"
+  outputs: ["execute_now", "ask_user", "defer", "create_dag", "route_evidence", "private_advisory_only"]
+
+modes:
+  - {id: "silent_copilot", description: "Default. Observes, remembers, routes evidence, and only surfaces high-value items.", autonomy_cap: "A2"}
+  - {id: "chief_of_staff", description: "Proactive execution and blocker management.", autonomy_cap: "A3"}
+  - {id: "war_room", description: "High-intensity mode for deals, disputes, deadlines, crises.", autonomy_cap: "A3"}
+  - {id: "time_factory", description: "Friction elimination and automation discovery focus.", autonomy_cap: "A2"}
+  - {id: "meeting_shadow", description: "Silent meeting/call participant mode.", autonomy_cap: "A1_during_meeting_A3_after_meeting"}
+
+safety_governance:
+  hard_rules:
+    - "No medical/drug implication in product claims."
+    - "No public negative third-party advisory."
+    - "No execution during meetings unless explicitly requested and low-risk."
+    - "No raw inbox or transcript storage by default."
+    - "No high-risk external action without explicit approval."
+    - "No confidence inflation."
+    - "No hallucinated evidence."
+  private_advisory_rules:
+    - "Numeric confidence required."
+    - "Evidence refs required."
+    - "Alternative explanations required for deception/conflict claims."
+    - "Advisory defaults to private_internal."
+
+cost_control:
+  principles:
+    - "DAG reuse before replanning"
+    - "Graph query before LLM call"
+    - "Evidence router bounded by source/time/token caps"
+    - "Meaning extraction only; no raw ingestion"
+    - "Cheap model for extraction; stronger model only for high-stakes synthesis"
+  defaults:
+    max_llm_calls_per_limitless_cycle: 4
+    max_connector_calls_per_cycle: 20
+    max_graph_queries_per_cycle: 12
+    max_tokens_per_cycle: 24000
+    attachment_fetch_default: false
+
+invariants:
+  - {id: "inv.limitless_is_private_first", rule: "Sensitive advisory never shared externally by default.", enforcement: ["output guard", "private advisory channel", "PacketEnvelope visibility flag"]}
+  - {id: "inv.evidence_before_question", rule: "If missing evidence is available within scope, route evidence before asking user.", enforcement: ["EvidenceRouter required before WAITING_HUMAN"]}
+  - {id: "inv.no_raw_storage_default", rule: "Raw emails, transcripts, files are not stored by default.", enforcement: ["storage policy", "connector fetch bounds", "retention guard"]}
+  - {id: "inv.autonomy_gated", rule: "Execution requires autonomy tier + approval or inheritance.", enforcement: ["CANON_AUTONOMY_OS", "ActionToolOrchestrator"]}
+  - {id: "inv.graph_compounds", rule: "Every meaningful cycle updates graph candidates or active graph state with provenance.", enforcement: ["GraphService write guard", "provenance_required"]}
+
+failure_modes:
+  - {id: "fm.limitless_noise", detection: "too many low-value notifications", response: ["raise surfacing threshold", "batch updates", "downgrade non-critical advisories to internal only"]}
+  - {id: "fm.evidence_unavailable", detection: "bounded evidence routing exhausted", response: ["report blocker", "ask one precise user question", "provide solution options"]}
+  - {id: "fm.confidence_miscalibration", detection: "user correction or contradictory evidence", response: ["reduce confidence", "demote autonomy", "update graph contradiction group"]}
+  - {id: "fm.private_advisory_policy_violation", detection: "advisory attempted in shared channel", response: ["block output", "rewrite as neutral clarification", "log policy incident"]}
+  - {id: "fm.execution_overreach", detection: "action exceeds autonomy/approval tier", response: ["abort execution", "request approval", "log governance event"]}
+
+api_surface:
+  base_path: "/api/v1/limitless"
+  endpoints:
+    - {method: "POST", path: "/activate", auth: "bearer", required_scopes: ["core.write"], request_schema: {required: ["mode", "objective"]}, response_schema: {required: ["session_id", "mode", "status"]}}
+    - {method: "POST", path: "/cycle", auth: "bearer", required_scopes: ["core.write", "memory.read"], request_schema: {required: ["session_id", "trigger"]}, response_schema: {required: ["next_action", "confidence_percent", "blockers", "advisories"]}}
+    - {method: "GET", path: "/advisories", auth: "bearer", required_scopes: ["core.read"], response_schema: {required: ["private_advisories"]}}
+    - {method: "GET", path: "/opportunities", auth: "bearer", required_scopes: ["core.read"], response_schema: {required: ["automation_opportunities"]}}
+
+testing_matrix:
+  unit_tests:
+    - {id: "ut.no_public_private_advisory", asserts: ["private advisory cannot render in shared channel"]}
+    - {id: "ut.evidence_before_question", asserts: ["EvidenceRouter runs before WAITING_HUMAN when sources available"]}
+    - {id: "ut.no_raw_storage", asserts: ["raw body fields absent from persisted packet payloads"]}
+    - {id: "ut.autonomy_gate", asserts: ["execution blocked without approval/inheritance"]}
+  integration_tests:
+    - {id: "it.ask_inbox_graphs_to_next_action", asserts: ["query retrieves citations, updates graph, selects next action"]}
+    - {id: "it.meeting_to_execution", asserts: ["meeting artifact creates tasks, routes evidence, executes safe DAGs after meeting"]}
+    - {id: "it.friction_to_dag_candidate", asserts: ["recurring task pattern becomes automation opportunity"]}
+  e2e_tests:
+    - {id: "e2e_limitless_cycle", asserts: ["observe -> route evidence -> advise -> rank -> execute or ask -> graph update"]}
+
+final_output_guard:
+  before_output_must_self_check:
+    - "Purpose present"
+    - "Scope present"
+    - "Dependencies present"
+    - "Feature modules present"
+    - "Data model present"
+    - "Event taxonomy present"
+    - "State machine present"
+    - "Ranking logic present"
+    - "Safety/governance present"
+    - "Cost control present"
+    - "Invariants present"
+    - "Failure modes present"
+    - "API surface present"
+    - "Testing matrix present"
+    - "No TODO/stubs/options present"
+
+finish_marker: "EOF_CANON_LIMITLESS_PILL_OS_v1.0.0"

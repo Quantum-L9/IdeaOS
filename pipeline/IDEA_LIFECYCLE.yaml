@@ -3,6 +3,7 @@ version: 11.4.0
 canonical_flow:
   - stage: create
     owner: IdeaOS core
+    corpus: Ideas/
     output: DevelopedIdeaDossier
     next: expand
   - stage: expand
@@ -37,10 +38,11 @@ canonical_flow:
     decisions: [GO, CONDITIONAL_GO, HOLD, NO_GO]
     next_when_authorized: execute
   - stage: execute
-    owner: IdeaOS execution boundary
+    owner: skills/l9-idea-execute
     input: IdeaDecisionPacket
     output: IdeaExecutionPacket
-    downstream: l9-idea-execute
+    downstream: skills/l9-idea-execute
+    foundry: skills/l9-idea-foundry
 
 canonical_shorthand: create -> expand -> decide -> execute
 

@@ -1,0 +1,583 @@
+{
+  "analysis_id": "ANALYSIS-CARP-001",
+  "budgets": {
+    "default_max_nodes": 20,
+    "hard_max_nodes": 30,
+    "max_depth": 4,
+    "maximum_repeated_mode_per_parent": 2,
+    "nodes_used": 9,
+    "research_budget_exhausted": false
+  },
+  "controller_version": "1.0.0",
+  "final": {
+    "budget_stop_reason": "",
+    "confidence": 0.82,
+    "decision_risk": "guarded",
+    "recommendation": "Proceed with PATH-001 at LOC-IL-PEORIA using STACK-REC, subject to paid-demand, co-packer, food-safety, supply, financing, and pre-commitment gates.",
+    "remaining_unknowns": [
+      "Paid repeat purchase and acceptable CAC",
+      "Final co-packer quote and food-safety responsibilities",
+      "Signed fish-supply agreements",
+      "Final lender approval and covenants",
+      "Regulatory and label acceptance"
+    ],
+    "status": "CONVERGED"
+  },
+  "nodes": [
+    {
+      "assumptions": [],
+      "confidence": {
+        "band": "HIGH",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.93,
+          "model_consistency": 0.93,
+          "source_agreement": 0.93,
+          "source_quality": 0.93,
+          "source_recency": 0.93,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.93
+      },
+      "contradictions": [],
+      "decision_effect": "Activates deep analysis and specialist review.",
+      "evidence_refs": [
+        "USER-IDEA-001",
+        "FDA-ANIMAL-FOOD-2026"
+      ],
+      "materiality": 5,
+      "mode": "task_recognition",
+      "next_mode_candidates": [
+        "decomposition"
+      ],
+      "node_id": "N-001",
+      "parent_node_id": "ROOT-CARP-001",
+      "question": "Classify the venture and its decision requirements.",
+      "routing_signals": [],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Activates deep analysis and specialist review.",
+          "finding_id": "F-001",
+          "kind": "FACT",
+          "statement": "The venture is a pre-revenue, regulated, capital-aware consumer-products business using invasive silver carp as a novel protein. It requires MULTI_MODE analysis because food safety, location, supply, financing, incentives, and adoption can each change viability."
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "assumptions": [],
+      "confidence": {
+        "band": "HIGH",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.9,
+          "model_consistency": 0.9,
+          "source_agreement": 0.9,
+          "source_quality": 0.9,
+          "source_recency": 0.9,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.9
+      },
+      "contradictions": [],
+      "decision_effect": "Prevents a sustainability narrative from masking commercial or compliance gaps.",
+      "evidence_refs": [
+        "USER-IDEA-001"
+      ],
+      "materiality": 5,
+      "mode": "decomposition",
+      "next_mode_candidates": [
+        "comparison",
+        "association",
+        "inference",
+        "importance"
+      ],
+      "node_id": "N-002",
+      "parent_node_id": "ROOT-CARP-001",
+      "question": "Which independent subquestions determine the recommendation?",
+      "routing_signals": [],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Prevents a sustainability narrative from masking commercial or compliance gaps.",
+          "finding_id": "F-002",
+          "kind": "FACT",
+          "statement": "Separate demand, product proof, regulatory compliance, supply logistics, co-packer fit, location, incentives, financing, unit economics, stakeholder adoption, and downside resilience."
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "assumptions": [
+        "Planning assumptions require the validation actions named in the output pack."
+      ],
+      "confidence": {
+        "band": "HIGH",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.84,
+          "model_consistency": 0.84,
+          "source_agreement": 0.84,
+          "source_quality": 0.84,
+          "source_recency": 0.84,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.84
+      },
+      "contradictions": [],
+      "decision_effect": "Selects LOC-IL-PEORIA while proving incentives are not the deciding crutch.",
+      "evidence_refs": [
+        "INCENTIVE-CARP-001",
+        "ICRCC-2025"
+      ],
+      "materiality": 5,
+      "mode": "comparison",
+      "next_mode_candidates": [
+        "inference",
+        "synthesis"
+      ],
+      "node_id": "N-003",
+      "parent_node_id": "N-002",
+      "question": "Which shortlisted location has the strongest combined operating and incentive economics?",
+      "routing_signals": [
+        "causal_or_downside_question"
+      ],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Selects LOC-IL-PEORIA while proving incentives are not the deciding crutch.",
+          "finding_id": "F-003",
+          "kind": "CALCULATION",
+          "statement": "LOC-IL-PEORIA ranks first before and after incentives. Kentucky shows a larger modeled incentive value but does not overcome Illinois operating and supply advantages."
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "assumptions": [
+        "Planning assumptions require the validation actions named in the output pack."
+      ],
+      "confidence": {
+        "band": "MEDIUM",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.78,
+          "model_consistency": 0.78,
+          "source_agreement": 0.78,
+          "source_quality": 0.78,
+          "source_recency": 0.78,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.78
+      },
+      "contradictions": [],
+      "decision_effect": "Maps capital by component and avoids premature fixed-asset debt.",
+      "evidence_refs": [
+        "SBA-7A-2026",
+        "ADVANTAGE-IL-2026",
+        "SBA-MARC-2026"
+      ],
+      "materiality": 4,
+      "mode": "association",
+      "next_mode_candidates": [
+        "comparison",
+        "inference"
+      ],
+      "node_id": "N-004",
+      "parent_node_id": "N-002",
+      "question": "Which specialized financing structures fit the project components?",
+      "routing_signals": [],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Maps capital by component and avoids premature fixed-asset debt.",
+          "finding_id": "F-004",
+          "kind": "INFERENCE",
+          "statement": "Working capital and launch costs fit a staged SBA 7(a)/Advantage Illinois structure better than an owned-plant facility. SBA 504 and manufacturing programs become relevant only after asset ownership and volume proof."
+        }
+      ],
+      "unknowns": [
+        "Final signed commercial evidence remains UNKNOWN."
+      ]
+    },
+    {
+      "assumptions": [
+        "Planning assumptions require the validation actions named in the output pack."
+      ],
+      "confidence": {
+        "band": "HIGH",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.82,
+          "model_consistency": 0.82,
+          "source_agreement": 0.82,
+          "source_quality": 0.82,
+          "source_recency": 0.82,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.82
+      },
+      "contradictions": [],
+      "decision_effect": "Selects STACK-REC with underwriting and closing gates.",
+      "evidence_refs": [
+        "FINANCING-CARP-001"
+      ],
+      "materiality": 5,
+      "mode": "comparison",
+      "next_mode_candidates": [
+        "inference",
+        "synthesis"
+      ],
+      "node_id": "N-005",
+      "parent_node_id": "N-004",
+      "question": "Which capital stack minimizes investor equity while remaining resilient?",
+      "routing_signals": [
+        "causal_or_downside_question"
+      ],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Selects STACK-REC with underwriting and closing gates.",
+          "finding_id": "F-005",
+          "kind": "CALCULATION",
+          "statement": "STACK-REC funds the $452,000 launch with $235,000 debt and $217,000 investor equity, while preserving modeled downside DSCR of 1.76 and delayed-revenue liquidity of $86,000."
+        }
+      ],
+      "unknowns": [
+        "Final signed commercial evidence remains UNKNOWN."
+      ]
+    },
+    {
+      "assumptions": [
+        "Planning assumptions require the validation actions named in the output pack."
+      ],
+      "confidence": {
+        "band": "HIGH",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.81,
+          "model_consistency": 0.81,
+          "source_agreement": 0.81,
+          "source_quality": 0.81,
+          "source_recency": 0.81,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.81
+      },
+      "contradictions": [],
+      "decision_effect": "Makes incentives additive and turns proof gates into the actual launch sequence.",
+      "evidence_refs": [
+        "INCENTIVE-CARP-001",
+        "FINANCING-CARP-001",
+        "USER-IDEA-001"
+      ],
+      "materiality": 5,
+      "mode": "inference",
+      "next_mode_candidates": [
+        "importance",
+        "synthesis"
+      ],
+      "node_id": "N-006",
+      "parent_node_id": "N-003",
+      "question": "Would the location and launch path remain viable without incentives and under slower demand?",
+      "routing_signals": [
+        "parent_node_has_new_material_child_information"
+      ],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Makes incentives additive and turns proof gates into the actual launch sequence.",
+          "finding_id": "F-006",
+          "kind": "INFERENCE",
+          "statement": "Illinois remains the preferred operating base when incentives are excluded. The launch remains viable only if customer proof, co-packer economics, and supply/quality controls are validated before fixed-cost expansion."
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "assumptions": [
+        "Planning assumptions require the validation actions named in the output pack."
+      ],
+      "confidence": {
+        "band": "HIGH",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.88,
+          "model_consistency": 0.88,
+          "source_agreement": 0.88,
+          "source_quality": 0.88,
+          "source_recency": 0.88,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.88
+      },
+      "contradictions": [],
+      "decision_effect": "Prioritizes evidence that can reverse the decision and deactivates low-value expansion research.",
+      "evidence_refs": [
+        "ASSUMPTION-REGISTER-001"
+      ],
+      "materiality": 5,
+      "mode": "importance",
+      "next_mode_candidates": [
+        "synthesis"
+      ],
+      "node_id": "N-007",
+      "parent_node_id": "ROOT-CARP-001",
+      "question": "Which unresolved items can still change the decision?",
+      "routing_signals": [
+        "decision_ready"
+      ],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Prioritizes evidence that can reverse the decision and deactivates low-value expansion research.",
+          "finding_id": "F-007",
+          "kind": "RECOMMENDATION",
+          "statement": "The highest-impact unknowns are paid repeat purchase, final co-packer landed cost and minimum run, FDA/state label and food-safety compliance, two-source fish supply, lender terms, and contaminant testing."
+        }
+      ],
+      "unknowns": [
+        "Final signed commercial evidence remains UNKNOWN."
+      ]
+    },
+    {
+      "assumptions": [
+        "Planning assumptions require the validation actions named in the output pack."
+      ],
+      "confidence": {
+        "band": "HIGH",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.86,
+          "model_consistency": 0.86,
+          "source_agreement": 0.86,
+          "source_quality": 0.86,
+          "source_recency": 0.86,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.86
+      },
+      "contradictions": [],
+      "decision_effect": "Creates the provisional selected path and its gates.",
+      "evidence_refs": [
+        "PATH-001",
+        "SWOT-CARP-001",
+        "TOM-CARP-001"
+      ],
+      "generated_from_node_ids": [
+        "N-003",
+        "N-005",
+        "N-006",
+        "N-007"
+      ],
+      "materiality": 5,
+      "mode": "synthesis",
+      "next_mode_candidates": [
+        "synthesis"
+      ],
+      "node_id": "N-008",
+      "parent_node_id": "ROOT-CARP-001",
+      "question": "Synthesis pass one: what strategy is best supported?",
+      "routing_signals": [
+        "decision_ready"
+      ],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Creates the provisional selected path and its gates.",
+          "finding_id": "F-008",
+          "kind": "RECOMMENDATION",
+          "statement": "Use a treats-first launch to obtain paid proof, then add one complete-and-balanced dog kibble SKU through a qualified co-packer. Base the operating hub in the Illinois River corridor and defer cats and owned extrusion."
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "assumptions": [
+        "Planning assumptions require the validation actions named in the output pack."
+      ],
+      "confidence": {
+        "band": "MEDIUM",
+        "dimensions": {
+          "assumption_count": 1,
+          "calculation_validation": 0.6,
+          "model_consistency": 0.6,
+          "source_agreement": 0.6,
+          "source_quality": 0.6,
+          "source_recency": 0.6,
+          "unresolved_unknowns": 0
+        },
+        "score": 0.6
+      },
+      "contradictions": [],
+      "deactivation_reason": "Irrelevant to the material business decision.",
+      "decision_effect": "Confirms SELECTED_WITH_GATES rather than unconditional commitment.",
+      "evidence_refs": [
+        "PATH-001",
+        "TOM-CARP-001",
+        "FINANCING-CARP-001"
+      ],
+      "materiality": 1,
+      "mode": "synthesis",
+      "next_mode_candidates": [
+        "importance"
+      ],
+      "node_id": "N-009",
+      "parent_node_id": "ROOT-CARP-001",
+      "question": "Synthesis pass two: is the recommendation stable after contradiction and stakeholder review?",
+      "routing_signals": [],
+      "status": "SATISFIED",
+      "structured_findings": [
+        {
+          "decision_effect": "Confirms SELECTED_WITH_GATES rather than unconditional commitment.",
+          "finding_id": "F-009",
+          "kind": "RECOMMENDATION",
+          "statement": "The recommendation remains unchanged. The sustainability story is not sufficient by itself, so the plan requires batch testing, explicit regulatory review, paid-cohort proof, and written financing/supply commitments."
+        }
+      ],
+      "unknowns": []
+    }
+  ],
+  "plan_mode": "exemplary",
+  "root_node": {
+    "business_plan_sections_affected": [
+      "Market",
+      "Operations",
+      "Location",
+      "Public funding",
+      "Financing",
+      "Stakeholders",
+      "Financial model",
+      "Risk",
+      "Implementation"
+    ],
+    "confidence": {
+      "band": "MEDIUM",
+      "dimensions": {
+        "assumption_count": 3,
+        "calculation_validation": 0.9,
+        "model_consistency": 0.84,
+        "source_agreement": 0.78,
+        "source_quality": 0.86,
+        "source_recency": 0.9,
+        "unresolved_unknowns": 5
+      },
+      "score": 0.82
+    },
+    "decision_owner": "Founder / Board",
+    "evidence_requirements": [
+      "Current pet-food demand evidence",
+      "Regulatory requirements",
+      "Harvest and logistics evidence",
+      "Co-packer economics",
+      "Location incentives",
+      "Financing terms",
+      "Paid customer proof"
+    ],
+    "materiality": 5,
+    "node_id": "ROOT-CARP-001",
+    "question": "What is the shortest resilient path to profitability for a silver-carp pet-food venture, and which location and capital stack minimize risk?",
+    "status": "ACTIVE"
+  },
+  "route_type": "MULTI_MODE",
+  "routing_log": [
+    {
+      "condition": "missing_task_recognition",
+      "next_mode": "task_recognition",
+      "node_id": "ROOT-CARP-001",
+      "reason": "Root decision requires classification.",
+      "selection_method": "deterministic_priority",
+      "step": 1
+    },
+    {
+      "condition": "missing_decomposition",
+      "next_mode": "decomposition",
+      "node_id": "ROOT-CARP-001",
+      "reason": "Material domains must be separated.",
+      "selection_method": "deterministic_priority",
+      "step": 2
+    },
+    {
+      "condition": "causal_or_downside_question",
+      "next_mode": "inference",
+      "node_id": "N-003",
+      "reason": "Location recommendation requires incentives-excluded counterfactual.",
+      "selection_method": "deterministic_priority",
+      "step": 3
+    },
+    {
+      "condition": "causal_or_downside_question",
+      "next_mode": "inference",
+      "node_id": "N-005",
+      "reason": "Capital stack requires downside and rate-stress analysis.",
+      "selection_method": "deterministic_priority",
+      "step": 4
+    },
+    {
+      "condition": "decision_ready",
+      "next_mode": "synthesis",
+      "node_id": "N-007",
+      "reason": "Material nodes are resolved or explicitly gated.",
+      "selection_method": "deterministic_priority",
+      "step": 5
+    }
+  ],
+  "schema": "business-plan.multi-mode-analysis.v1",
+  "synthesis_passes": [
+    {
+      "confidence": 0.86,
+      "financial_outputs": {
+        "downside_dscr": 1.7622,
+        "time_to_breakeven_months": 18,
+        "year_3_revenue": 3430000
+      },
+      "financing_stack": "STACK-REC",
+      "investor_equity_requirement": 217000,
+      "location_ranking": [
+        "LOC-IL-PEORIA",
+        "LOC-KY-PADUCAH",
+        "LOC-IN-EVANSVILLE"
+      ],
+      "major_risks": [
+        "Paid demand",
+        "Food safety and label compliance",
+        "Co-packer and supply continuity",
+        "Financing close"
+      ],
+      "new_high_materiality_node_ids": [],
+      "pass_id": 1,
+      "recommendation": "PATH-001: treats first, then one dog kibble SKU through a co-packer in the Illinois River corridor.",
+      "unresolved_unknowns": [
+        "Final commercial and regulatory commitments"
+      ]
+    },
+    {
+      "confidence": 0.86,
+      "financial_outputs": {
+        "downside_dscr": 1.7622,
+        "time_to_breakeven_months": 18,
+        "year_3_revenue": 3430000
+      },
+      "financing_stack": "STACK-REC",
+      "investor_equity_requirement": 217000,
+      "location_ranking": [
+        "LOC-IL-PEORIA",
+        "LOC-KY-PADUCAH",
+        "LOC-IN-EVANSVILLE"
+      ],
+      "major_risks": [
+        "Paid demand",
+        "Food safety and label compliance",
+        "Co-packer and supply continuity",
+        "Financing close"
+      ],
+      "new_high_materiality_node_ids": [],
+      "pass_id": 2,
+      "recommendation": "PATH-001: treats first, then one dog kibble SKU through a co-packer in the Illinois River corridor.",
+      "unresolved_unknowns": [
+        "Final commercial and regulatory commitments"
+      ]
+    }
+  ]
+}
