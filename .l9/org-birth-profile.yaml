@@ -1,0 +1,21 @@
+# Organization birth profile marker + immutable birth record.
+#
+# This repository declares its own class; Quantum-L9/.github decides what that
+# class receives (INHERIT / MATERIALIZE / REMOTE APPLY / FORBID), per
+# policies/repo-classes.yml over there.
+#
+# The `birth:` block below is IMMUTABLE. It records the exact pair of commits
+# this repository was born from and must still describe them years from now.
+# What the repository is expected to conform to TODAY is a different question,
+# answered by .l9/template-state.yaml — reconciliation moves that file and never
+# this one.
+schema: l9.org-birth-profile-marker/v1
+profile: non_constellation_python
+authority: Quantum-L9/.github
+repository: Quantum-L9/IdeaOS
+birth:
+  template_repository: Quantum-L9/l9-repo-template
+  template_sha: 839715cb4d0f8e35ba0369df111227cdaeb38aca
+  template_version: 2.1.0
+  org_policy_sha: 77587b7421b2e7cfad391e5036f531d8b5833e2b
+  born_at: 2026-09-08T00:53:27+00:00

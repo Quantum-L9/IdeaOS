@@ -1,0 +1,18 @@
+{
+  "born_at": "2026-09-08T00:53:27+00:00",
+  "digest": "398a93f8782f186fd656c8e37bc0e83bf3bed1ad2961d2fae63ca9621f30d2f7",
+  "manifest_sha256": "12653af7ae337876807d2739f6b0b56c8a096eaa065aadf7014e7d933eebd0f3",
+  "org_policy": {
+    "repository": "Quantum-L9/.github",
+    "sha": "77587b7421b2e7cfad391e5036f531d8b5833e2b"
+  },
+  "payload_mode": "authoritative",
+  "repo_class": "non_constellation_python",
+  "repository": "Quantum-L9/IdeaOS",
+  "schema": "l9.birth-receipt/v1",
+  "template": {
+    "repository": "Quantum-L9/l9-repo-template",
+    "sha": "839715cb4d0f8e35ba0369df111227cdaeb38aca",
+    "version": "2.1.0"
+  }
+}

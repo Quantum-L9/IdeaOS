@@ -1,0 +1,95 @@
+{
+  "[javascript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": false
+  },
+  "[python]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "explicit"
+    },
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "cursorpyright.analysis.autoSearchPaths": false,
+  "cursorpyright.analysis.diagnosticMode": "openFilesOnly",
+  "cursorpyright.analysis.exclude": [
+    "**/WIP",
+    "**/current_work",
+    "**/C_GOV_FILES",
+    "**/.cursor-commands",
+    "**/.cursor",
+    "**/.claude",
+    "**/.venv",
+    "**/_archived",
+    "**/_archive",
+    "**/generated",
+    "**/node_modules",
+    "**/__pycache__"
+  ],
+  "cursorpyright.analysis.include": [
+    "conftest.py",
+    "ops",
+    "environment",
+    "skills",
+    "tools",
+    "workflows"
+  ],
+  "cursorpyright.analysis.typeCheckingMode": "basic",
+  "cursorpyright.shouldImportPylanceSettings": "never",
+  "editor.formatOnSave": true,
+  "files.exclude": {
+    "**/*.pyc": true,
+    "**/.mypy_cache": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/__pycache__": true
+  },
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "files.watcherExclude": {
+    "**/.cursor-commands/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.venv/**": true,
+    "**/WIP/**": true,
+    "**/__pycache__/**": true,
+    "**/current_work/**": true,
+    "**/node_modules/**": true
+  },
+  "python.analysis.diagnosticMode": "openFilesOnly",
+  "python.analysis.typeCheckingMode": "off",
+  "python.defaultInterpreterPath": ".venv/bin/python",
+  "python.terminal.useEnvFile": true,
+  "python.testing.pytestArgs": [
+    "tests"
+  ],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "ruff.importStrategy": "fromEnvironment",
+  "ruff.nativeServer": "on",
+  "search.exclude": {
+    "**/.cursor-commands": true,
+    "**/.ruff_cache": true,
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/node_modules": true
+  }
+}

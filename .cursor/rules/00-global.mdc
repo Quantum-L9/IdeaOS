@@ -1,0 +1,58 @@
+<!-- L9_RENDERED
+template: .cursor/rules/templates/00-global.mdc.template
+template_sha256: d2d7516dc8afaacc58264108e72221f74ebc6139e948c55a8eaf7b49097c9eb8
+config: plugin-config.yaml
+config_sha256: 4edffe450bc3e1c80a1bbf9ad9d93129248fbb23c62cecca8064b30cdb37bb42
+render_id: 79fc0a0e54ff52e75f23aca11f84d2408f7ced6fba380ea6380445339f62f41c
+/L9_RENDERED -->
+---
+description: "IdeaOS global conventions — generated from domain cartridge"
+globs: ["**/*"]
+alwaysApply: true
+---
+<!-- L9_META role: cursor_rule tags: [global, generated, ideaos-lifecycle-runtime] version: 1.2.0 /L9_META -->
+
+# IdeaOS Global Agent Conventions
+
+> This file is generated from .cursor/rules/templates/*.mdc.template. Do not edit directly; edit the template or plugin-config.yaml.
+
+## Execution Discipline
+
+- Read every target file completely before modifying.
+- Produce complete files — no stubs, no TODO placeholders.
+- Do not silently alter behavior. State the change and why.
+- If scope touches protected paths, stop and ask for approval.
+
+## Protected Paths
+
+- `uv.lock`
+- `pyproject.toml`
+- `.l9/runtime-provenance.yaml`
+- `scripts/bootstrap_rename.py`
+- `scripts/inventory_check.py`
+- `scripts/repo_hygiene_audit.py`
+- `Makefile`
+- `tools/l9_repo/**`
+
+## High-Risk Commands
+
+- `git push --force`
+- `rm -rf .venv`
+
+## CI Gates
+
+Run in this order:
+
+- `make verify`
+- `make check-config`
+- `make check-rules`
+- `make hygiene-check`
+
+## Repo Cartridge
+
+- Repo: `IdeaOS`
+- Domain: `ideaos-lifecycle-runtime`
+- Package: `ideaos`
+- App entrypoint: `ideaos.app:app`
+- Python: `3.12`
+- Venv: `.venv/bin/python`

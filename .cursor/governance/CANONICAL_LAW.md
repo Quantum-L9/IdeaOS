@@ -1,0 +1,1 @@
+/Users/ib-mac/.cursor-governance/CANONICAL_LAW.md

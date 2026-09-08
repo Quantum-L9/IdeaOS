@@ -1,0 +1,45 @@
+{
+  "config": "plugin-config.yaml",
+  "config_sha256": "4edffe450bc3e1c80a1bbf9ad9d93129248fbb23c62cecca8064b30cdb37bb42",
+  "rendered_at": "2026-09-08T00:53:31.163107+00:00",
+  "renderer": "scripts/render_cursor_rules.py",
+  "rules": [
+    {
+      "output": ".cursor/rules/00-global.mdc",
+      "output_sha256": "d0e723119cca40f080ee273c73f757480613a163ea36ac3171c880ad1adad70f",
+      "render_id": "79fc0a0e54ff52e75f23aca11f84d2408f7ced6fba380ea6380445339f62f41c",
+      "template": ".cursor/rules/templates/00-global.mdc.template",
+      "template_sha256": "d2d7516dc8afaacc58264108e72221f74ebc6139e948c55a8eaf7b49097c9eb8"
+    },
+    {
+      "output": ".cursor/rules/10-domain-cartridge.mdc",
+      "output_sha256": "5db7ee643528e4d6029418fa5bcb187ef2162f99a79d022219c9dc6e35a51bbc",
+      "render_id": "705268f78431ddb075b46295d939587e33eae57f073c7cb16b30d85a7c12070a",
+      "template": ".cursor/rules/templates/10-domain-cartridge.mdc.template",
+      "template_sha256": "9eb1c85dbfa2d44905e1b0cc73c5ab54bb2e0df2b2f4dd386a7e491944406a52"
+    },
+    {
+      "output": ".cursor/rules/fastapi.mdc",
+      "output_sha256": "b70d952c580230446539a45028c66c3863a1532e30b05d5f98f5bb9dbb4e966a",
+      "render_id": "009b0eda3178383ade93a9f87c79dcc0a9de41eb5787f4c70a29e39412106739",
+      "template": ".cursor/rules/templates/fastapi.mdc.template",
+      "template_sha256": "6d2836a1c221ecf61b54dccc757ec204ce58800e2460dd267eba5c3b7b19e0be"
+    },
+    {
+      "output": ".cursor/rules/l9-agents.mdc",
+      "output_sha256": "88b9b2c9bc848153bfaee36393785d83e1d91a20678aee73f9617bd965fbe16a",
+      "render_id": "3907534bb77d4323dca5923be06306b56d10a1beab8d8d9eda4eb3c208a56822",
+      "template": ".cursor/rules/templates/l9-agents.mdc.template",
+      "template_sha256": "e7354122352ae6fd05ca2071664edf9dbe87c55352ba91b6d485001e5f67dd03"
+    },
+    {
+      "output": ".cursor/rules/l9-python-repo.mdc",
+      "output_sha256": "14998cfc7458d706d050585aa74cc06fac2a86160eed3f67a7fd1994430eb08d",
+      "render_id": "2c3d49fa1f80a1b9ec38c32cd9e10db3b2315b25d7574db0470f0173b4fe4f96",
+      "template": ".cursor/rules/templates/l9-python-repo.mdc.template",
+      "template_sha256": "a7cf6dc2973684b1f718e9926bd38c895a91e552be4ece627f12fde1f5262a82"
+    }
+  ],
+  "schema": "l9.cursor_rules.render_manifest.v1",
+  "skipped": []
+}

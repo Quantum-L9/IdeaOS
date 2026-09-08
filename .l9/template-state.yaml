@@ -1,0 +1,16 @@
+# Current template / organization conformance state. MUTABLE.
+#
+# This is not provenance. It is the baseline this repository is expected to
+# match today, and a reconciliation PR is what moves it. For where this
+# repository came from, read the immutable `birth:` block in
+# .l9/org-birth-profile.yaml — that one never changes.
+schema: l9.template-state/v1
+template:
+  repository: Quantum-L9/l9-repo-template
+  current_sha: 839715cb4d0f8e35ba0369df111227cdaeb38aca
+  current_version: 2.1.0
+policy:
+  repository: Quantum-L9/.github
+  current_sha: 77587b7421b2e7cfad391e5036f531d8b5833e2b
+last_reconciled_at: 2026-09-08T00:53:27+00:00
+reconciled_by: birth

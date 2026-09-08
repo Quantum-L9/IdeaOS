@@ -1,0 +1,34 @@
+<!-- L9_RENDERED
+template: .cursor/rules/templates/fastapi.mdc.template
+template_sha256: 6d2836a1c221ecf61b54dccc757ec204ce58800e2460dd267eba5c3b7b19e0be
+config: plugin-config.yaml
+config_sha256: 4edffe450bc3e1c80a1bbf9ad9d93129248fbb23c62cecca8064b30cdb37bb42
+render_id: 009b0eda3178383ade93a9f87c79dcc0a9de41eb5787f4c70a29e39412106739
+/L9_RENDERED -->
+---
+description: "IdeaOS FastAPI conventions — generated from museum cartridge"
+globs: ["src/**/*.py"]
+alwaysApply: false
+---
+<!-- L9_META role: cursor_rule tags: [fastapi, generated, ideaos-lifecycle-runtime] version: 1.2.0 /L9_META -->
+
+# FastAPI Conventions — IdeaOS
+
+> This file is generated from .cursor/rules/templates/*.mdc.template. Do not edit directly; edit the template or plugin-config.yaml.
+
+## Route layer
+
+- Prefer `APIRouter` with explicit `prefix` and `tags` as the app grows.
+- Keep business logic out of route handlers; delegate to modules.
+- Keep `GET /v1/health` (or `/healthz`) cheap and unauthenticated.
+- This is **not** a Gate worker — do not require `GATE_URL` or constellation-node-sdk.
+
+## Hygiene
+
+- Do not use `print()` in `src/`; use logging if needed.
+- Do not add OpenTelemetry Python packages by default; optional obs is compose-only.
+
+## Runtime
+
+- App entrypoint: `ideaos.app:app`
+- Package name: `ideaos`
