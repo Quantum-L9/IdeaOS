@@ -11,6 +11,7 @@ from .engine import IdeaOSEngine
 from .errors import IdeaOSError
 from .expansion import gate_expansion
 from .lifecycle import build_decision_node_input
+from .portfolio import IdeaGraphContextService, IdeaGraphProvider
 from .version import __version__
 
 
@@ -43,6 +44,14 @@ _OPERATIONS = (
         "commercial_research",
         "commercial_evidence_request.schema.json",
         "commercial_evidence_packet.schema.json",
+        provider_required=True,
+        side_effect_class="external_read",
+        deterministic=False,
+    ),
+    OperationSpec(
+        "idea_graph_context",
+        "idea_graph_context_request.schema.json",
+        "idea_graph_context_packet.schema.json",
         provider_required=True,
         side_effect_class="external_read",
         deterministic=False,
@@ -145,6 +154,12 @@ def runtime_capabilities() -> dict[str, Any]:
                 "schema_digest": dg("commercial_evidence_packet.schema.json"),
                 "consumer_role": "IdeaOS semantic evaluation and human projections",
             },
+            {
+                "artifact": "IdeaGraphContextPacket",
+                "schema_name": "idea_graph_context_packet.schema.json",
+                "schema_digest": dg("idea_graph_context_packet.schema.json"),
+                "consumer_role": "IdeaOS expansion and decision context",
+            },
         ],
     }
     validate(doc, "runtime_capabilities.schema.json")
@@ -157,9 +172,11 @@ class IdeaOSRuntime:
         *,
         engine: IdeaOSEngine | None = None,
         commercial_provider: CommercialResearchProvider | None = None,
+        idea_graph_provider: IdeaGraphProvider | None = None,
     ):
         self.engine = engine or IdeaOSEngine()
         self.commercial_provider = commercial_provider
+        self.idea_graph_provider = idea_graph_provider
 
     def execute(self, request: dict[str, Any]) -> dict[str, Any]:
         _assert_operation_registry()
@@ -248,6 +265,10 @@ class IdeaOSRuntime:
             if self.commercial_provider is None:
                 raise IdeaOSError("commercial_research requires a CommercialResearchProvider")
             return CommercialEvidenceService(self.commercial_provider).run(artifact)
+        if spec.mode == "idea_graph_context":
+            if self.idea_graph_provider is None:
+                raise IdeaOSError("idea_graph_context requires an IdeaGraphProvider")
+            return IdeaGraphContextService(self.idea_graph_provider).run(artifact)
         if spec.mode == "expansion_gate":
             return gate_expansion(artifact)
         if spec.mode == "decision_handoff":

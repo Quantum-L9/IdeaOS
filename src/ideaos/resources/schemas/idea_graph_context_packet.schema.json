@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/idea_graph_context_packet.schema.json",
+  "title": "IdeaGraphContextPacket",
+  "description": "CEG-derived portfolio evidence bound to one IdeaGraphContextRequest. Context is evidence and never silently mutates canonical IdeaOS truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "idea_id",
+    "graph_snapshot",
+    "intersections",
+    "ranking_context",
+    "provider",
+    "input_digest"
+  ],
+  "properties": {
+    "schema": { "const": "ideaos.idea-graph-context-packet/v1" },
+    "idea_id": { "type": "string", "minLength": 1 },
+    "graph_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain_id",
+        "domain_version",
+        "domain_spec_digest",
+        "engine_version",
+        "revision",
+        "observed_at"
+      ],
+      "properties": {
+        "domain_id": { "const": "idea-portfolio" },
+        "domain_version": { "type": "string", "minLength": 1 },
+        "domain_spec_digest": { "$ref": "#/$defs/digest" },
+        "engine_version": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "observed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "intersections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "other_idea_id",
+          "relationship",
+          "direction",
+          "evidence_state",
+          "confidence",
+          "evidence_refs",
+          "explanation",
+          "metrics"
+        ],
+        "properties": {
+          "other_idea_id": { "type": "string", "minLength": 1 },
+          "relationship": { "$ref": "#/$defs/relationship" },
+          "direction": { "enum": ["incoming", "outgoing", "bidirectional", "conflict"] },
+          "evidence_state": { "$ref": "#/$defs/evidence_state" },
+          "confidence": {
+            "type": ["number", "null"],
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "explanation": { "type": "string", "minLength": 1 },
+          "metrics": { "$ref": "#/$defs/numeric_metrics" }
+        }
+      }
+    },
+    "ranking_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "rank",
+        "population",
+        "score",
+        "score_semantics",
+        "ranking_ref",
+        "evidence_state",
+        "metrics"
+      ],
+      "properties": {
+        "available": { "type": "boolean" },
+        "rank": { "type": ["integer", "null"], "minimum": 1 },
+        "population": { "type": ["integer", "null"], "minimum": 1 },
+        "score": { "type": ["number", "null"] },
+        "score_semantics": { "type": ["string", "null"] },
+        "ranking_ref": { "type": ["string", "null"] },
+        "evidence_state": { "$ref": "#/$defs/evidence_state" },
+        "metrics": { "$ref": "#/$defs/numeric_metrics" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "available": { "const": true } }, "required": ["available"] },
+          "then": {
+            "properties": {
+              "rank": { "type": "integer", "minimum": 1 },
+              "population": { "type": "integer", "minimum": 1 },
+              "score": { "type": "number" },
+              "score_semantics": { "type": "string", "minLength": 1 },
+              "ranking_ref": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "available": { "const": false } }, "required": ["available"] },
+          "then": {
+            "properties": {
+              "rank": { "type": "null" },
+              "population": { "type": "null" },
+              "score": { "type": "null" },
+              "score_semantics": { "type": "null" },
+              "ranking_ref": { "type": "null" }
+            }
+          }
+        }
+      ]
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "semantic_owner", "read_only"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "semantic_owner": { "const": "Quantum-L9/Cognitive.Engine.Graphs" },
+        "read_only": { "const": true }
+      }
+    },
+    "input_digest": { "$ref": "#/$defs/digest" }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "evidence_state": {
+      "enum": ["VERIFIED", "SUPPORTED_INFERENCE", "HYPOTHESIS", "UNKNOWN"]
+    },
+    "relationship": {
+      "enum": [
+        "ENABLES",
+        "ACCELERATES",
+        "DE_RISKS",
+        "SHARES_SUBSTRATE",
+        "SHARES_MARKET",
+        "CREATES_DATA_FOR",
+        "VALIDATES",
+        "BLOCKS",
+        "COMPETES_WITH",
+        "CANNIBALIZES",
+        "SUBSUMES"
+      ]
+    },
+    "numeric_metrics": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    }
+  }
+}

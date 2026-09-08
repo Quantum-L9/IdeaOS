@@ -8,6 +8,9 @@
   "properties": {
     "authority_rules": {"type": "array", "items": {"type": "string"}},
     "constraints": {"type": "array", "items": {"type": "string"}},
-    "capability_refs": {"type": "array", "items": {"type": "string"}}
+    "capability_refs": {"type": "array", "items": {"type": "string"}},
+    "portfolio_context": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/idea_graph_context_packet.schema.json"
+    }
   }
 }

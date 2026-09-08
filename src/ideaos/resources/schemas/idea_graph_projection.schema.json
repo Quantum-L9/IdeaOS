@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/idea_graph_projection.schema.json",
+  "title": "IdeaGraphProjection",
+  "description": "Canonical IdeaOS projection of one idea's lifecycle truth into graph-safe semantic assertions. It intentionally contains no cross-idea score, rank, centrality, or inferred relationship; those belong to CEG.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "idea_id",
+    "source_refs",
+    "source_digest",
+    "lifecycle",
+    "assertions",
+    "unknowns"
+  ],
+  "properties": {
+    "schema": { "const": "ideaos.idea-graph-projection/v1" },
+    "idea_id": { "type": "string", "minLength": 1 },
+    "source_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "source_digest": { "$ref": "#/$defs/digest" },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "decision", "proof_state", "execution_state"],
+      "properties": {
+        "stage": { "type": "string", "minLength": 1 },
+        "decision": {
+          "type": ["string", "null"],
+          "enum": ["GO", "CONDITIONAL_GO", "HOLD", "NO_GO", null]
+        },
+        "proof_state": { "type": ["string", "null"] },
+        "execution_state": { "type": ["string", "null"] }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "relation", "key", "evidence_state", "source_refs"],
+        "properties": {
+          "kind": {
+            "enum": [
+              "capability",
+              "substrate",
+              "proof_asset",
+              "data_asset",
+              "market",
+              "customer_type",
+              "dependency"
+            ]
+          },
+          "relation": {
+            "enum": ["produces", "requires", "targets", "uses", "depends_on"]
+          },
+          "key": { "type": "string", "minLength": 1 },
+          "evidence_state": {
+            "enum": ["VERIFIED", "SUPPORTED_INFERENCE", "HYPOTHESIS", "UNKNOWN"]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

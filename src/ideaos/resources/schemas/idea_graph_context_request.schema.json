@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/idea_graph_context_request.schema.json",
+  "title": "IdeaGraphContextRequest",
+  "description": "Request for CEG-owned cross-idea intelligence. The embedded projection is IdeaOS source truth; the requested intersections and ranking are external evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "idea_id", "graph_domain", "projection", "query"],
+  "properties": {
+    "schema": { "const": "ideaos.idea-graph-context-request/v1" },
+    "idea_id": { "type": "string", "minLength": 1 },
+    "graph_domain": { "const": "idea-portfolio" },
+    "projection": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/idea_graph_projection.schema.json"
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "include_incoming",
+        "include_outgoing",
+        "include_conflicts",
+        "include_ranking_context",
+        "max_results"
+      ],
+      "properties": {
+        "include_incoming": { "type": "boolean" },
+        "include_outgoing": { "type": "boolean" },
+        "include_conflicts": { "type": "boolean" },
+        "include_ranking_context": { "type": "boolean" },
+        "max_results": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "relationship_types": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/relationship" },
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "relationship": {
+      "enum": [
+        "ENABLES",
+        "ACCELERATES",
+        "DE_RISKS",
+        "SHARES_SUBSTRATE",
+        "SHARES_MARKET",
+        "CREATES_DATA_FOR",
+        "VALIDATES",
+        "BLOCKS",
+        "COMPETES_WITH",
+        "CANNIBALIZES",
+        "SUBSUMES"
+      ]
+    }
+  }
+}

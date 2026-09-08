@@ -7,20 +7,31 @@ identity:
   role: ideaos-lifecycle-runtime
   description: >
     IdeaOS decides whether an idea should be built and hands an authorized
-    decision downstream. It is not a Constellation node and not a shared
-    constellation_* dependency.
+    decision downstream. It owns first-class idea lifecycle truth and may
+    project that truth to external intelligence owners, but it is not a
+    Constellation node and not a shared constellation_* dependency.
 sibling_templates:
   nodes: Quantum-L9/L9-Node-Template
   constellation_deps: Quantum-L9/Constellation.PackageTemplate
+external_intelligence:
+  idea_graph:
+    semantic_owner: Quantum-L9/Cognitive.Engine.Graphs
+    domain: idea-portfolio
+    role: cross-idea intersections, leverage, centrality, matching, and portfolio ranking
+    transport_owner: external L9 runtime / Gate adapter
 boundaries:
   owns:
     - idea lifecycle create -> expand -> decide -> execute
     - expansion gate and decision handoff
     - IdeaExecutionPacket emission
     - first-class Ideas/ corpus
+    - canonical IdeaGraphProjection contracts derived from IdeaOS source truth
+    - validation and provenance binding of CEG-derived IdeaGraphContextPacket evidence
     - skills/l9-idea-execute
     - skills/l9-idea-foundry
   does_not_own:
+    - cross-idea graph computation, intersections, leverage, centrality, matching, or ranking
+    - CEG graph persistence, Neo4j access, graph algorithms, or learned portfolio weights
     - Constellation node birth / Gate routing / TransportPacket handlers
     - constellation_* dependency package factory
     - Cursor-Governance control plane implementation
