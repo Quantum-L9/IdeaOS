@@ -2,31 +2,112 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://quantum-l9.local/ideaos/schemas/idea_decision_packet.schema.json",
   "title": "IdeaDecisionPacket",
-  "description": "The decide stage's output, produced by modules/idea-expander-decision-node. IdeaOS consumes it; IdeaOS never authors it \u2014 the decision authority is the decision node's alone (expansion.py FORBIDDEN_DECISIONS enforces the reverse direction).",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema",
     "idea_id",
     "decision",
+    "decision_node_input_digest",
+    "decision_node_output_digest",
+    "invariant_set_digest",
+    "invariant_basis",
+    "decision_basis",
+    "conditions",
+    "accepted_unknowns",
+    "stale_if",
+    "evidence_refs",
     "produced_at"
   ],
   "properties": {
     "schema": {
-      "const": "ideaos.idea-decision-packet/v1"
+      "const": "ideaos.idea-decision-packet/v2"
     },
     "idea_id": {
       "type": "string",
       "minLength": 1
     },
     "decision": {
-      "type": "string",
       "enum": [
         "GO",
         "CONDITIONAL_GO",
         "HOLD",
         "NO_GO"
       ]
+    },
+    "decision_node_input_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "decision_node_output_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "invariant_set_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "invariant_basis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "decision_basis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion",
+          "conclusion",
+          "evidence_refs",
+          "invariant_refs",
+          "epistemic_state",
+          "authority_class"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conclusion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "invariant_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "epistemic_state": {
+            "enum": [
+              "VERIFIED",
+              "SUPPORTED_INFERENCE",
+              "HYPOTHESIS",
+              "UNKNOWN"
+            ]
+          },
+          "authority_class": {
+            "enum": [
+              "USER_LOCKED",
+              "SOURCE_GOVERNING",
+              "DECISION_AUTHORITY",
+              "RUNTIME_GATED",
+              "ADVISORY",
+              "NONE"
+            ]
+          }
+        }
+      }
     },
     "conditions": {
       "type": "array",
@@ -36,7 +117,9 @@
         "required": [
           "id",
           "statement",
-          "met"
+          "owner",
+          "trigger",
+          "failure_consequence"
         ],
         "properties": {
           "id": {
@@ -47,28 +130,44 @@
             "type": "string",
             "minLength": 1
           },
-          "met": {
-            "type": "boolean"
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "failure_consequence": {
+            "type": "string",
+            "minLength": 1
           }
         }
-      },
-      "description": "Meaningful for CONDITIONAL_GO: promotion waits on every condition being met."
+      }
     },
-    "evidence_refs": {
+    "accepted_unknowns": {
       "type": "array",
       "items": {
         "type": "string"
       }
     },
+    "stale_if": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
     "produced_at": {
       "type": "string",
       "format": "date-time"
-    }
-  },
-  "$defs": {
-    "digest": {
-      "type": "string",
-      "pattern": "^sha256:[0-9a-f]{64}$"
     }
   }
 }

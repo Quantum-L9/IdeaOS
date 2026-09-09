@@ -1,27 +1,39 @@
-version: 2
-change: idea_expander_first_class_stage
+version: 3
+change: ideaos_12_proof_carrying_invariant_compiler
 baseline:
-  doctrine: IdeaOS_Consolidated_System_v11_Polished
-  runtime: IdeaOS 11.2.0
-  git_head: 6b9d4bca34583608cc5deba4f26771dae1263c27
+  repository: Quantum-L9/IdeaOS
+  version: 11.4.1
+  git_head: 11cf0c88a9962752955172c55a25d310815c1647
 requirements:
-  standalone_expander_module:
-    evidence: modules/idea-expander/SKILL.md
-  expansion_before_decision:
-    evidence: architecture/01_PIPELINE_STATE_MACHINE.md
-  deterministic_handoff_gate:
-    evidence: src/ideaos/expansion.py
+  first_class_invariant_set:
+    evidence: src/ideaos/resources/schemas/idea_invariant_set.schema.json
+  deterministic_harvest_requirement:
+    evidence: src/ideaos/invariants.py::harvest_requirement
+  locked_invariant_preservation:
+    evidence: tests/test_expansion_gate.py
+  gate_authority_is_recomputed_not_asserted:
+    evidence: tests/test_decision_handoff.py
   decision_authority_separation:
     evidence: architecture/02_AUTHORITY_BOUNDARIES.md
-  decision_node_ready_only:
-    evidence: modules/idea-expander-decision-node/scripts/validate_decision_input.py
-  one_disposition_per_discovery:
-    evidence: modules/idea-expander/scripts/validate_expansion_package.py
-  gate_authority_is_recomputed_not_asserted:
-    evidence: tests/test_decision_handoff.py::test_forged_ready_receipt_for_blocked_packet_is_rejected
-  blocked_handoff_never_yields_ready:
-    evidence: tests/test_expansion_gate.py::test_blocked_with_empty_blocker_list_still_blocks
-  decision_package_enforces_its_own_contract:
-    evidence: tests/test_decision_package.py
-  installer_is_bound_to_the_baseline_commit:
-    evidence: scripts/apply_lifecycle_to_ideaos.py
+  decision_rationale_is_invariant_addressable:
+    evidence: src/ideaos/decision.py::decision_output_blockers
+  decision_evidence_reference_closure:
+    evidence: src/ideaos/decision.py::decision_output_blockers
+  conditions_are_immutable_definitions:
+    evidence: src/ideaos/engine.py::evaluate_packet
+  content_addressed_transformation_lineage:
+    evidence: src/ideaos/provenance.py::build_transformation_run
+  dependency_directed_revalidation:
+    evidence: tests/test_revalidation_v12.py
+  go_is_not_executor_admission:
+    evidence: tests/test_execution_admission_v12.py
+  outcome_learning_is_advisory:
+    evidence: tests/test_feedback_v12.py
+  improvement_claim_requires_runtime_delta:
+    evidence: src/ideaos/feedback.py::build_outcome_signal
+  recursive_learning_fails_closed:
+    evidence: src/ideaos/feedback.py::gate_feedback_loop
+  runtime_registry_matches_contracts:
+    evidence: tests/test_runtime_v12.py
+  compatibility_validator:
+    evidence: scripts/validate_ideaos_114_pack.py

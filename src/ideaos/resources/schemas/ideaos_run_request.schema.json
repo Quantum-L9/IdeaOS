@@ -36,7 +36,12 @@
         "execution_packet",
         "commercial_research",
         "expansion_gate",
-        "decision_handoff"
+        "decision_handoff",
+        "decision_bind",
+        "revalidation_plan",
+        "execution_admission",
+        "outcome_feedback",
+        "feedback_loop_gate"
       ]
     },
     "inputs": {

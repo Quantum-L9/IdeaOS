@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/revalidation_plan.schema.json",
+  "title": "RevalidationPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "graph_digest",
+    "changed_artifact_ids",
+    "stale_artifact_ids",
+    "retained_artifact_ids",
+    "revalidation_required",
+    "rule",
+    "input_digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.revalidation-plan/v1"
+    },
+    "graph_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "changed_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stale_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retained_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "revalidation_required": {
+      "type": "boolean"
+    },
+    "rule": {
+      "const": "changed dependencies invalidate affected descendants; unrelated proof remains current"
+    },
+    "input_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

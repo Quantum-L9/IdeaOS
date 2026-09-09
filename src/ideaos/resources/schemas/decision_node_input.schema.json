@@ -4,11 +4,58 @@
   "title": "IdeaExpanderDecisionNodeInput",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "expansion_packet", "expansion_gate_receipt", "decision_context"],
+  "required": [
+    "schema",
+    "expansion_packet",
+    "expansion_gate_receipt",
+    "decision_context",
+    "authority_bindings"
+  ],
   "properties": {
-    "schema": {"const": "ideaos.decision-node-input/v3"},
-    "expansion_packet": {"$ref": "https://quantum-l9.local/ideaos/schemas/expansion_packet.schema.json"},
-    "expansion_gate_receipt": {"$ref": "https://quantum-l9.local/ideaos/schemas/expansion_gate_receipt.schema.json"},
-    "decision_context": {"$ref": "https://quantum-l9.local/ideaos/schemas/decision_context.schema.json"}
+    "schema": {
+      "const": "ideaos.decision-node-input/v4"
+    },
+    "expansion_packet": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/expansion_packet.schema.json"
+    },
+    "expansion_gate_receipt": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/expansion_gate_receipt.schema.json"
+    },
+    "decision_context": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/decision_context.schema.json"
+    },
+    "authority_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expansion_packet_digest",
+        "expansion_gate_receipt_digest",
+        "invariant_set_digest",
+        "gate_policy_digest",
+        "harvest_policy_digest"
+      ],
+      "properties": {
+        "expansion_packet_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "expansion_gate_receipt_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "invariant_set_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "gate_policy_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "harvest_policy_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
   }
 }

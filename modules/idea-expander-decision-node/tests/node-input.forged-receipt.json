@@ -1,109 +1,328 @@
 {
-  "schema": "ideaos.decision-node-input/v3",
+  "schema": "ideaos.decision-node-input/v4",
   "expansion_packet": {
-    "schema_version": 1,
+    "schema_version": 2,
     "idea_id": "fixture-idea",
     "source_refs": [
-      "source:fixture"
+      "chat:idea-evolution",
+      "artifact:prior-pack",
+      "repo:current-evidence"
     ],
+    "source_profile": {
+      "source_count": 3,
+      "historical_version_count": 1,
+      "supersession_present": true,
+      "naming_transition_present": true,
+      "ownership_transition_present": false,
+      "conversation_evolution_present": true
+    },
     "original_center": {
-      "dream": "Make X better",
-      "invariant": "Preserve Y",
-      "wedge": "Start with Z",
-      "proof": "Measure delta"
+      "dream": "Make ideas executable without hidden authority.",
+      "invariant": "Decision authority remains explicit.",
+      "wedge": "Proof-carrying lifecycle.",
+      "proof": "Exact artifacts and evidence reproduce the decision path."
     },
     "wide_discoveries": [
       {
-        "id": "W1",
-        "title": "Adjacent wedge",
-        "claim": "A nearby use case may improve proof speed",
-        "evidence_state": "HYPOTHESIS",
-        "source_refs": []
+        "id": "DISC-001",
+        "title": "Invariant continuity",
+        "claim": "Stable invariant IDs make drift testable.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "authority_class": "ADVISORY",
+        "source_refs": [
+          "chat:idea-evolution"
+        ],
+        "evidence_refs": [
+          "E-001"
+        ],
+        "invariant_effects": [
+          {
+            "invariant_id": "INV-001",
+            "effect": "STRENGTHENS",
+            "rationale": "Makes authority continuity machine-checkable."
+          }
+        ]
       }
     ],
     "deep_discoveries": [
       {
-        "id": "D1",
-        "title": "Learning loop",
-        "claim": "Outcome feedback may compound model quality",
-        "evidence_state": "SUPPORTED_INFERENCE",
-        "source_refs": []
+        "id": "DISC-002",
+        "title": "Fresh execution admission",
+        "claim": "GO and executor admission are separate truth planes.",
+        "evidence_state": "VERIFIED",
+        "authority_class": "RUNTIME_GATED",
+        "source_refs": [
+          "repo:current-evidence"
+        ],
+        "evidence_refs": [
+          "E-002"
+        ],
+        "invariant_effects": [
+          {
+            "invariant_id": "INV-002",
+            "effect": "PRESERVES",
+            "rationale": "Execution still requires valid authority."
+          }
+        ]
       }
     ],
-    "compounding_loops": [
-      {
-        "id": "L1",
-        "title": "Outcome loop",
-        "mechanism": "usage -> evidence -> better decision",
-        "evidence_state": "HYPOTHESIS"
-      }
-    ],
-    "persona_effects": [
-      {
-        "lens": "skeptic",
-        "modification": "Require counterfactual proof",
-        "evidence_state": "SUPPORTED_INFERENCE"
-      }
-    ],
-    "substrate_assessment": null,
+    "compounding_loops": [],
+    "persona_effects": [],
     "candidate_dispositions": [
       {
-        "candidate_id": "W1",
+        "candidate_id": "DISC-001",
         "disposition": "integrate_now",
-        "reason": "improves proof"
+        "reason": "Core continuity primitive."
       }
     ],
     "revised_center": {
-      "dream": "Make X measurably better",
-      "invariant": "Preserve Y",
-      "wedge": "Start with Z and a counterfactual",
-      "proof": "Measure attributable delta"
+      "dream": "Make ideas executable without hidden authority.",
+      "invariant": "Decision authority remains explicit and every transformation is evidence-bound.",
+      "wedge": "Proof-carrying, incrementally revalidated lifecycle.",
+      "proof": "Exact revisions, invariants, evidence, and decisions reproduce the execution authorization path."
     },
     "evidence_register": [
       {
-        "claim": "Counterfactual proof reduces ambiguity",
-        "evidence_state": "SUPPORTED_INFERENCE",
-        "source_ref": null
-      }
-    ],
-    "unknowns": [
+        "id": "E-001",
+        "claim": "Source evolution contains stable authority constraints.",
+        "epistemic_state": "VERIFIED",
+        "authority_class": "SOURCE_GOVERNING",
+        "source_ref": "artifact:prior-pack"
+      },
       {
-        "id": "U1",
-        "question": "What is baseline volume?",
-        "impact": "determines proof speed"
+        "id": "E-002",
+        "claim": "Current runtime separates lifecycle mechanics from decision authority.",
+        "epistemic_state": "VERIFIED",
+        "authority_class": "RUNTIME_GATED",
+        "source_ref": "repo:current-evidence"
       }
     ],
-    "modifications": [
+    "invariant_set": {
+      "schema": "ideaos.idea-invariant-set/v1",
+      "idea_id": "fixture-idea",
+      "source_digest": "sha256:6616c98da1009bbe6c52083932b420c413920cada5597dd0600c19536431df16",
+      "invariants": [
+        {
+          "id": "INV-001",
+          "statement": "Decision authority stays with DECIDE.",
+          "state": "LOCKED",
+          "authority_class": "USER_LOCKED",
+          "introduced_in": "CREATE",
+          "evidence_refs": [
+            "E-001"
+          ],
+          "violation_tests": [
+            "Expansion emits GO/HOLD/NO_GO."
+          ]
+        },
+        {
+          "id": "INV-002",
+          "statement": "Execution requires validated expansion and a bound authorizing decision.",
+          "state": "LOCKED",
+          "authority_class": "SOURCE_GOVERNING",
+          "introduced_in": "CREATE",
+          "evidence_refs": [
+            "E-002"
+          ],
+          "violation_tests": [
+            "Execution begins without admission evidence."
+          ]
+        },
+        {
+          "id": "INV-003",
+          "statement": "Outcome learning remains advisory until separately admitted.",
+          "state": "PROVISIONAL",
+          "authority_class": "ADVISORY",
+          "introduced_in": "EXPAND",
+          "evidence_refs": [],
+          "violation_tests": [
+            "Outcome feedback mutates authority directly."
+          ]
+        }
+      ]
+    },
+    "invariant_harvest": {
+      "status": "PASS",
+      "reasons": [
+        "MULTI_SOURCE",
+        "HISTORICAL_EVOLUTION",
+        "SUPERSESSION_PRESENT",
+        "NAMING_TRANSITION_PRESENT",
+        "CONVERSATION_EVOLUTION_PRESENT"
+      ],
+      "receipt_ref": "harvest/receipt.json",
+      "receipt_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "harvested_invariant_ids": [
+        "INV-001",
+        "INV-002",
+        "INV-003"
+      ]
+    },
+    "invariant_assessment": [
       {
-        "target": "proof",
-        "change": "add counterfactual",
-        "reason": "skeptic lens"
+        "invariant_id": "INV-001",
+        "status": "STRENGTHENED",
+        "rationale": "Identity makes preservation testable.",
+        "evidence_refs": [
+          "E-001"
+        ]
+      },
+      {
+        "invariant_id": "INV-002",
+        "status": "PRESERVED",
+        "rationale": "Fresh admission adds a stricter boundary.",
+        "evidence_refs": [
+          "E-002"
+        ]
+      },
+      {
+        "invariant_id": "INV-003",
+        "status": "PRESERVED",
+        "rationale": "Feedback is advisory only.",
+        "evidence_refs": []
       }
     ],
+    "unknowns": [],
+    "modifications": [],
     "decision_node_handoff": {
       "status": "READY",
       "blockers": [],
       "notes": [
-        "decision reserved downstream"
+        "all invariant checks close"
       ]
     }
   },
   "expansion_gate_receipt": {
-    "schema": "ideaos.expansion-gate-receipt/v1",
+    "schema": "ideaos.expansion-gate-receipt/v2",
     "idea_id": "fixture-idea",
     "status": "READY",
     "blockers": [],
-    "input_digest": "sha256:cac955e7ea6a16a4ac4de7de5523a5c560c75540d92eeed505d409989152cdb0",
-    "gate_policy_digest": "sha256:d4503c6c3a021400b25b6fbecbbedd4d5a7471c6e45f19086ce63a7a56f253db",
+    "checks": [
+      {
+        "id": "MATERIAL_DISCOVERY_PRESENT",
+        "status": "PASS",
+        "detail": "expansion contains material discovery"
+      },
+      {
+        "id": "DISCOVERY_ID_UNIQUENESS",
+        "status": "PASS",
+        "detail": "discovery IDs are unique"
+      },
+      {
+        "id": "DISPOSITION_ID_UNIQUENESS",
+        "status": "PASS",
+        "detail": "candidate dispositions are unique"
+      },
+      {
+        "id": "DISPOSITION_COVERAGE",
+        "status": "FAIL",
+        "detail": "every discovery has exactly one disposition target"
+      },
+      {
+        "id": "DECISION_AUTHORITY_PRESERVED",
+        "status": "PASS",
+        "detail": "expansion does not exercise GO/HOLD/NO_GO authority"
+      },
+      {
+        "id": "READY_HANDOFF_CLEAN",
+        "status": "PASS",
+        "detail": "a READY handoff contains no blockers"
+      },
+      {
+        "id": "UPSTREAM_HANDOFF_READY",
+        "status": "PASS",
+        "detail": "upstream handoff declares READY"
+      },
+      {
+        "id": "INVARIANT_ID_UNIQUENESS",
+        "status": "PASS",
+        "detail": "invariant logical IDs are unique"
+      },
+      {
+        "id": "SOURCE_COUNT_MATCH",
+        "status": "PASS",
+        "detail": "source_profile.source_count equals the exact source_refs cardinality"
+      },
+      {
+        "id": "INVARIANT_SOURCE_BINDING",
+        "status": "PASS",
+        "detail": "IdeaInvariantSet.source_digest binds the exact source_refs and source_profile"
+      },
+      {
+        "id": "LOCKED_INVARIANT_PRESENT",
+        "status": "PASS",
+        "detail": "at least one invariant is explicitly LOCKED"
+      },
+      {
+        "id": "LOCKED_INVARIANT_AUTHORITY",
+        "status": "PASS",
+        "detail": "LOCKED invariants require user/source governing authority; invalid=[]"
+      },
+      {
+        "id": "SUPERSESSION_TARGETS_RESOLVE",
+        "status": "PASS",
+        "detail": "superseded invariants resolve to another invariant; invalid=[]"
+      },
+      {
+        "id": "INVARIANT_ASSESSMENT_COVERAGE",
+        "status": "PASS",
+        "detail": "every invariant has exactly one return-to-center assessment"
+      },
+      {
+        "id": "LOCKED_INVARIANTS_PRESERVED",
+        "status": "PASS",
+        "detail": "no LOCKED invariant is left conflicted; conflicts=[]"
+      },
+      {
+        "id": "LOCKED_SUPERSESSION_AUTHORIZED",
+        "status": "PASS",
+        "detail": "a LOCKED invariant can be superseded only with an explicit authority reference; invalid=[]"
+      },
+      {
+        "id": "EVIDENCE_ID_UNIQUENESS",
+        "status": "PASS",
+        "detail": "evidence logical IDs are unique"
+      },
+      {
+        "id": "CROSS_ARTIFACT_REFERENCES_RESOLVE",
+        "status": "PASS",
+        "detail": "all invariant/evidence cross references resolve; unresolved=[]"
+      },
+      {
+        "id": "INVARIANT_HARVEST_REQUIREMENT",
+        "status": "PASS",
+        "detail": "harvest_required=True reasons=['MULTI_SOURCE', 'HISTORICAL_EVOLUTION', 'SUPERSESSION_PRESENT', 'NAMING_TRANSITION_PRESENT', 'CONVERSATION_EVOLUTION_PRESENT'] status=PASS"
+      },
+      {
+        "id": "HARVEST_RECEIPT_BOUND",
+        "status": "PASS",
+        "detail": "a PASS harvest carries both a human-resolvable reference and immutable digest"
+      },
+      {
+        "id": "HARVESTED_INVARIANTS_RESOLVE",
+        "status": "PASS",
+        "detail": "harvested invariant IDs retained in the packet resolve to IdeaInvariantSet IDs"
+      }
+    ],
+    "input_digest": "sha256:a81b6954706e72f8c55fdd00839cb6a9b940ab7ddfd9f69ed6b88d8634650b7a",
+    "invariant_set_digest": "sha256:82a27235354a0efa50c77c20c40ed4fa70d68d926dae4db8e26273e06b050920",
+    "harvest_policy_digest": "sha256:474f6908e19539800db1d00f613230de880024d7b0a4cb08c2a26c68faa686eb",
+    "gate_policy_digest": "sha256:2f091a924ec28d0a4e39478ee368dc9ff6f43cf2047f7b83e4c2e43e58376616",
     "decision_node_handoff_allowed": true
   },
   "decision_context": {
     "authority_rules": [
-      "decision authority belongs to decision node"
+      "DECIDE owns adjudication"
     ],
     "constraints": [
-      "do not invent evidence"
-    ],
-    "capability_refs": []
+      "fail closed"
+    ]
+  },
+  "authority_bindings": {
+    "expansion_packet_digest": "sha256:793dae161db2b71d56c01d72d8bf02b1206c1b06e04453289dcc4ab9dafdd8c7",
+    "expansion_gate_receipt_digest": "sha256:5687dde1ad88066218f06acb48244850c89d88889bbe16f803261f76bef050b0",
+    "invariant_set_digest": "sha256:82a27235354a0efa50c77c20c40ed4fa70d68d926dae4db8e26273e06b050920",
+    "gate_policy_digest": "sha256:2f091a924ec28d0a4e39478ee368dc9ff6f43cf2047f7b83e4c2e43e58376616",
+    "harvest_policy_digest": "sha256:474f6908e19539800db1d00f613230de880024d7b0a4cb08c2a26c68faa686eb"
   }
 }

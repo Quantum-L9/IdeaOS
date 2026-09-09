@@ -2,7 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://quantum-l9.local/ideaos/schemas/ideaos_run_receipt.schema.json",
   "title": "IdeaOSRunReceipt",
-  "description": "The record of one IdeaOSRuntime.execute call. Its shape is pinned by the receipt literal in runtime.py: every key here is one the runtime always writes, and stop_reason is the only conditional one.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,75 +19,160 @@
     "constraints",
     "context_refs",
     "authority_rules",
-    "provenance"
+    "provenance",
+    "transformation_run"
   ],
   "properties": {
-    "schema": { "const": "ideaos.run-receipt/v1" },
-    "request_id": { "type": "string", "minLength": 1 },
-    "trace_id": { "type": "string", "minLength": 1 },
-    "mode": {
+    "schema": {
+      "const": "ideaos.run-receipt/v2"
+    },
+    "request_id": {
       "type": "string",
+      "minLength": 1
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
       "enum": [
         "route",
         "evaluate",
         "execution_packet",
         "commercial_research",
         "expansion_gate",
-        "decision_handoff"
+        "decision_handoff",
+        "decision_bind",
+        "revalidation_plan",
+        "execution_admission",
+        "outcome_feedback",
+        "feedback_loop_gate"
       ]
     },
-    "objective": { "type": "string", "minLength": 1 },
-    "status": { "type": "string", "enum": ["succeeded", "blocked"] },
-    "stop_reason": {
+    "objective": {
       "type": "string",
-      "description": "Present only when status is blocked. The runtime emits exactly these three.",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "blocked"
+      ]
+    },
+    "stop_reason": {
       "enum": [
         "PROMOTION_NOT_READY",
         "NO_EXECUTION_REQUIRED",
-        "EXPANSION_NOT_READY"
+        "EXPANSION_NOT_READY",
+        "EXECUTION_ADMISSION_BLOCKED",
+        "EXECUTION_ADMISSION_UNKNOWN",
+        "FEEDBACK_LOOP_NOT_READY",
+        "IMPROVEMENT_EVIDENCE_INSUFFICIENT"
       ]
     },
-    "input_digest": { "$ref": "#/$defs/digest" },
-    "output_digest": { "$ref": "#/$defs/digest" },
-    "output_schema": { "type": "string", "pattern": "^[a-z_]+\\.schema\\.json$" },
-    "output": { "type": "object" },
+    "input_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "output_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "output_schema": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.schema\\.json$"
+    },
+    "output": {
+      "type": "object"
+    },
     "validation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["profile", "input_schema", "output_schema"],
+      "required": [
+        "profile",
+        "input_schema",
+        "output_schema"
+      ],
       "properties": {
-        "profile": { "const": "strict" },
-        "input_schema": { "type": "string", "pattern": "^[a-z_]+\\.schema\\.json$" },
-        "output_schema": { "type": "string", "pattern": "^[a-z_]+\\.schema\\.json$" }
+        "profile": {
+          "const": "strict"
+        },
+        "input_schema": {
+          "type": "string"
+        },
+        "output_schema": {
+          "type": "string"
+        }
       }
     },
-    "constraints": { "type": "array", "items": { "type": "string" } },
-    "context_refs": { "type": "array", "items": { "type": "string" } },
-    "authority_rules": { "type": "array", "items": { "type": "string" } },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "context_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authority_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["producer", "runtime_version", "request_digest"],
+      "required": [
+        "producer",
+        "runtime_version",
+        "request_digest"
+      ],
       "properties": {
-        "producer": { "const": "ideaos.runtime" },
-        "runtime_version": { "type": "string", "minLength": 1 },
-        "request_digest": { "$ref": "#/$defs/digest" }
+        "producer": {
+          "const": "ideaos.runtime"
+        },
+        "runtime_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
       }
+    },
+    "transformation_run": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/transformation_run.schema.json"
     }
   },
   "allOf": [
     {
-      "description": "A blocked run must say why, and a succeeded run must not invent a reason.",
-      "if": { "properties": { "status": { "const": "blocked" } }, "required": ["status"] },
-      "then": { "required": ["stop_reason"] },
-      "else": { "not": { "required": ["stop_reason"] } }
+      "if": {
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "stop_reason"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "stop_reason"
+          ]
+        }
+      }
     }
-  ],
-  "$defs": {
-    "digest": {
-      "type": "string",
-      "description": "semantic_digest() output.",
-      "pattern": "^sha256:[0-9a-f]{64}$"
-    }
-  }
+  ]
 }

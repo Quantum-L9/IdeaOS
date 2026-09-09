@@ -1,86 +1,22 @@
 #!/usr/bin/env python3
-import json
-import sys
+"""Validate a final IdeaOS 12 expansion package with the runtime's real gate law."""
+from __future__ import annotations
+import json, sys
 from pathlib import Path
-
-VALID_DISPOSITIONS = {"integrate_now", "sequence_later", "preserve_option", "discard"}
-VALID_EVIDENCE = {"VERIFIED", "SUPPORTED_INFERENCE", "HYPOTHESIS", "UNKNOWN"}
-FORBIDDEN_DECISIONS = {"GO", "CONDITIONAL_GO", "HOLD", "NO_GO"}
-
-
-def fail(msg):
-    print(f"FAIL: {msg}")
-    raise SystemExit(1)
-
-
-def center_ok(c, name):
-    if not isinstance(c, dict):
-        fail(f"{name} must be object")
-    for k in ("dream", "invariant", "wedge", "proof"):
-        if not isinstance(c.get(k), str) or not c[k].strip():
-            fail(f"{name}.{k} missing")
-
-
+CHECKOUT=Path(__file__).resolve().parents[3]; SRC=CHECKOUT/'src'
+def fail(msg): print('FAIL:',msg); raise SystemExit(1)
 def main():
-    if len(sys.argv) != 2:
-        fail("usage: validate_expansion_package.py <expansion_packet.json>")
-    d = json.loads(Path(sys.argv[1]).read_text())
-    req = [
-        "schema_version",
-        "idea_id",
-        "source_refs",
-        "original_center",
-        "wide_discoveries",
-        "deep_discoveries",
-        "compounding_loops",
-        "persona_effects",
-        "candidate_dispositions",
-        "revised_center",
-        "evidence_register",
-        "unknowns",
-        "modifications",
-        "decision_node_handoff",
-    ]
-    for k in req:
-        if k not in d:
-            fail(f"missing {k}")
-    if d["schema_version"] != 1:
-        fail("unsupported schema_version")
-    center_ok(d["original_center"], "original_center")
-    center_ok(d["revised_center"], "revised_center")
-    discoveries = d["wide_discoveries"] + d["deep_discoveries"]
-    if not discoveries:
-        fail("at least one wide/deep discovery required")
-    ids = []
-    for x in discoveries:
-        if x.get("evidence_state") not in VALID_EVIDENCE:
-            fail("invalid discovery evidence state")
-        if not x.get("id"):
-            fail("discovery id missing")
-        ids.append(x["id"])
-    if len(ids) != len(set(ids)):
-        fail("duplicate discovery id")
-    dispositions = d["candidate_dispositions"]
-    if not dispositions:
-        fail("candidate_dispositions empty")
-    disp_ids = []
-    for x in dispositions:
-        if x.get("disposition") not in VALID_DISPOSITIONS:
-            fail("invalid disposition")
-        disp_ids.append(x.get("candidate_id"))
-    if set(disp_ids) != set(ids):
-        fail("candidate dispositions must cover every discovery exactly once")
-    if len(disp_ids) != len(set(disp_ids)):
-        fail("duplicate candidate disposition")
-    handoff = d["decision_node_handoff"]
-    if str(handoff.get("decision", "")).upper() in FORBIDDEN_DECISIONS:
-        fail("expander must not make final decision")
-    if handoff.get("status") not in {"READY", "BLOCKED"}:
-        fail("handoff status invalid")
-    if handoff["status"] == "READY" and handoff.get("blockers"):
-        fail("READY handoff cannot carry blockers")
-    print("PASS")
-
-
-if __name__ == "__main__":
-    main()
+    if len(sys.argv)!=2: fail('usage: validate_expansion_package.py <expansion_packet.json>')
+    if str(SRC) not in sys.path: sys.path.insert(0,str(SRC))
+    try:
+        from ideaos.contracts import validate
+        from ideaos.expansion import gate_expansion
+        from ideaos.errors import IdeaOSError
+    except ImportError as exc: fail(f'cannot import IdeaOS runtime: {exc}')
+    doc=json.loads(Path(sys.argv[1]).read_text())
+    try: validate(doc,'expansion_packet.schema.json')
+    except IdeaOSError as exc: fail(str(exc))
+    receipt=gate_expansion(doc)
+    if receipt['status']!='READY': fail('expansion gate blockers: '+', '.join(receipt['blockers']))
+    print('PASS')
+if __name__=='__main__': main()

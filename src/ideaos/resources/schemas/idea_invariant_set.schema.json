@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/idea_invariant_set.schema.json",
+  "title": "IdeaInvariantSet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "idea_id",
+    "source_digest",
+    "invariants"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.idea-invariant-set/v1"
+    },
+    "idea_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "state",
+          "authority_class",
+          "evidence_refs",
+          "violation_tests"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "LOCKED",
+              "PROVISIONAL",
+              "SUPERSEDED",
+              "DEFERRED"
+            ]
+          },
+          "authority_class": {
+            "enum": [
+              "USER_LOCKED",
+              "SOURCE_GOVERNING",
+              "DECISION_AUTHORITY",
+              "RUNTIME_GATED",
+              "ADVISORY",
+              "NONE"
+            ]
+          },
+          "introduced_in": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "violation_tests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "superseded_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

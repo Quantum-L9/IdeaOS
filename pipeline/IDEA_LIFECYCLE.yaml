@@ -1,23 +1,39 @@
-schema: ideaos.lifecycle/v1
-version: 11.4.0
+schema: ideaos.lifecycle/v2
+version: 12.0.0
 canonical_flow:
   - stage: create
     owner: IdeaOS core
     output: DevelopedIdeaDossier
     next: expand
+
   - stage: expand
     owner: modules/idea-expander
     output: ExpandedIdeaDossierPacket
-    validator: modules/idea-expander/scripts/validate_expansion_package.py
+    output_schema: expansion_packet.schema.json
+    responsibilities:
+      - source evolution profiling
+      - deep invariant harvest when policy requires it
+      - IdeaInvariantSet construction
+      - wide/deep expansion
+      - return-to-center invariant assessment
     next: expansion_gate
+
   - stage: expansion_gate
     owner: IdeaOS runtime
     operation: expansion_gate
     input_schema: expansion_packet.schema.json
     output: ExpansionGateReceipt
     output_schema: expansion_gate_receipt.schema.json
+    proves:
+      - discovery and disposition closure
+      - invariant source binding
+      - locked invariant preservation
+      - harvest policy compliance
+      - evidence/cross-artifact reference closure
+      - decision authority did not leak upstream
     next_when_ready: decision_handoff
     fail_closed: true
+
   - stage: decision_handoff
     owner: IdeaOS runtime
     operation: decision_handoff
@@ -25,22 +41,81 @@ canonical_flow:
     output: IdeaExpanderDecisionNodeInput
     output_schema: decision_node_input.schema.json
     invariants:
-      - expansion_gate_receipt.status == READY
-      - expansion_gate_receipt.decision_node_handoff_allowed == true
-      - expansion_gate_receipt.idea_id == expansion_packet.idea_id
-      - expansion_gate_receipt.input_digest == semantic_digest(expansion_packet)
+      - receipt is recomputed, not trusted by claim
+      - exact expansion packet digest is bound
+      - exact IdeaInvariantSet digest is bound
+      - gate and harvest policy digests are bound
     next: decide
+
   - stage: decide
     owner: modules/idea-expander-decision-node
     input: IdeaExpanderDecisionNodeInput
-    output: IdeaDecisionPacket
+    output: IdeaExpanderDecisionOutput
+    output_schema: decision_node_output.schema.json
     decisions: [GO, CONDITIONAL_GO, HOLD, NO_GO]
-    next_when_authorized: execute
-  - stage: execute
-    owner: IdeaOS execution boundary
-    input: IdeaDecisionPacket
+    obligations:
+      - bind rationale to invariant IDs and evidence
+      - preserve dissent and red-team findings
+      - declare stale_if dependencies
+    next: decision_bind
+
+  - stage: decision_bind
+    owner: IdeaOS runtime
+    operation: decision_bind
+    input_schema: decision_binding_request.schema.json
+    output: IdeaDecisionPacket
+    output_schema: idea_decision_packet.schema.json
+    rule: runtime binds decision-node authority; runtime does not adjudicate
+    next_when_authorized: execution_packet
+
+  - stage: execution_packet
+    owner: IdeaOS runtime
+    operation: execution_packet
+    input_schema: execution_packet_request.schema.json
     output: IdeaExecutionPacket
+    output_schema: idea_execution_packet.schema.json
+    rule: GO authorizes execution but does not prove current executor admission
+    next_when_authorized: execution_admission
+
+  - stage: execution_admission
+    owner: IdeaOS runtime
+    operation: execution_admission
+    input_schema: execution_admission_request.schema.json
+    output: ExecutionAdmissionReceipt
+    output_schema: execution_admission_receipt.schema.json
+    checks:
+      - proof freshness
+      - target revision/state
+      - executor capability
+      - current authority
+    next_when_admitted: execute
+    fail_closed: true
+
+  - stage: execute
+    owner: external execution boundary
+    input: IdeaExecutionPacket + ExecutionAdmissionReceipt
     downstream: l9-idea-execute
+    rule: owner-native executors retain their own mutation/publication boundaries
+
+  - stage: outcome_feedback
+    owner: IdeaOS runtime
+    operation: outcome_feedback
+    input_schema: outcome_feedback_request.schema.json
+    output: IdeaOutcomeSignalPacket
+    output_schema: idea_outcome_signal_packet.schema.json
+    authority: advisory_only
+    downstream: l9-meta-injector -> l9-constellation-topology
+
+cross_cutting:
+  transformation_lineage:
+    artifact: TransformationRun
+    every_runtime_operation: true
+  dependency_revalidation:
+    operation: revalidation_plan
+    rule: changed dependencies invalidate affected descendants only
+  feedback_loop_admission:
+    operation: feedback_loop_gate
+    rule: recursive learning loops must prove convergence controls before activation
 
 canonical_shorthand: create -> expand -> decide -> execute
 
@@ -49,10 +124,12 @@ bypass_policy:
     allowed_only_when:
       - exact ExpandedIdeaDossierPacket is present
       - matching READY ExpansionGateReceipt is present
-      - digest binding passes
+      - packet, invariant-set, and policy digest bindings pass
     otherwise: BLOCK
   direct_execute:
     allowed_only_when:
-      - valid IdeaDecisionPacket authorizes execution
-      - promotion gates pass
+      - bound IdeaDecisionPacket authorizes execution
+      - conditions are separately evidenced
+      - IdeaExecutionPacket is current
+      - ExecutionAdmissionReceipt.status == ADMITTED
     otherwise: BLOCK

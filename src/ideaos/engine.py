@@ -1,17 +1,9 @@
-"""Deterministic lifecycle logic: routing, promotion, and the execution handoff.
+"""Deterministic lifecycle logic for proof-carrying IdeaOS 12.
 
-The engine decides nothing a human owns. It reads artifacts the lifecycle already
-defines and answers three mechanical questions:
-
-  route                 which canonical stage does the evidence place this idea in
-  evaluate_packet       what promotion state does this decision imply
-  build_execution_packet  does that promotion authorize execution
-
-`decide` is deliberately absent. The decision authority is
-`modules/idea-expander-decision-node`, and `expansion.py` already fails closed on
-an upstream artifact that tries to carry a decision (FORBIDDEN_DECISIONS). This
-module is the same rule facing the other way: IdeaOS consumes an IdeaDecisionPacket
-and never authors one.
+The engine still does not decide whether an idea is good. It routes evidence,
+reads the decision node's bound authorization, evaluates explicit condition
+evidence, and emits an execution *authorization* packet. Fresh executor admission
+is a separate runtime operation.
 """
 
 from __future__ import annotations
@@ -19,65 +11,62 @@ from __future__ import annotations
 from typing import Any
 
 from .contracts import validate
+from .decision import AUTHORIZING_DECISIONS, STOPPED_DECISIONS
 from .digests import semantic_digest
 from .errors import IdeaOSError
 
-# The lifecycle's own vocabulary (pipeline/IDEA_LIFECYCLE.yaml `decisions:`).
-AUTHORIZING_DECISIONS = frozenset({"GO", "CONDITIONAL_GO"})
-REFUSING_DECISIONS = frozenset({"HOLD", "NO_GO"})
+REFUSING_DECISIONS = STOPPED_DECISIONS
 
 
 class IdeaOSEngine:
-    """Stateless. Every method is a pure function of its argument.
-
-    Statelessness is the point rather than an implementation detail: the runtime
-    digests each input and output into a receipt, and a digest only means
-    something if the same input always produces the same output.
-    """
+    """Stateless deterministic lifecycle mechanics."""
 
     def route(self, artifact: dict[str, Any]) -> dict[str, Any]:
-        """Place an idea at the earliest stage its evidence does not yet satisfy.
-
-        Routing reads held artifacts, never confidence. An idea advances because
-        the previous stage's output exists, so the walk stops at the first gap —
-        reporting the furthest stage would invite skipping the one before it,
-        which is exactly what `bypass_policy` in the lifecycle forbids.
-        """
         validate(artifact, "idea_classification.schema.json")
         evidence = artifact["stage_evidence"]
-
-        # Ordered: each entry is the stage to run when the evidence before it is
-        # present and its own artifact is not.
         ladder = (
             ("has_developed_idea_dossier", "create", "no DevelopedIdeaDossier yet"),
             ("has_expansion_packet", "expand", "no ExpandedIdeaDossierPacket yet"),
             (
                 "has_ready_expansion_gate_receipt",
                 "expansion_gate",
-                "expansion dossier is not gated READY yet",
+                "expanded dossier has no current READY gate receipt",
             ),
             (
                 "has_decision_node_input",
                 "decision_handoff",
-                "no IdeaExpanderDecisionNodeInput yet",
+                "validated expansion has not been bound to DECIDE",
             ),
             (
-                "has_authorizing_decision_packet",
+                "has_decision_node_output",
                 "decide",
-                "no authorizing IdeaDecisionPacket yet",
+                "decision node has not adjudicated the bound input",
+            ),
+            (
+                "has_bound_decision_packet",
+                "decision_bind",
+                "decision output has not been runtime-bound to its exact input/invariants",
+            ),
+            (
+                "has_execution_packet",
+                "execution_packet",
+                "authorizing decision has not been compiled into an execution authorization packet",
+            ),
+            (
+                "has_execution_admission_receipt",
+                "execution_admission",
+                "execution is authorized but current executor/target admission is not proven",
             ),
         )
-
         next_stage = "execute"
-        rationale = ["every lifecycle artifact is present; the idea is ready to execute"]
+        rationale = ["authorization and fresh execution admission are both present"]
         for key, stage, why in ladder:
             if not evidence.get(key, False):
                 next_stage = stage
                 rationale = [why]
                 break
-
-        decision: dict[str, Any] = {
-            "schema": "ideaos.route-decision/v1",
+        decision = {
+            "schema": "ideaos.route-decision/v2",
             "idea_id": artifact["idea_id"],
             "next_stage": next_stage,
             "rationale": rationale,
@@ -86,72 +75,88 @@ class IdeaOSEngine:
         validate(decision, "route_decision.schema.json")
         return decision
 
-    def evaluate_packet(self, artifact: dict[str, Any]) -> dict[str, Any]:
-        """Read a decision packet's promotion state.
+    def evaluate_packet(self, request: dict[str, Any]) -> dict[str, Any]:
+        """Evaluate immutable decision conditions against separately supplied evidence."""
 
-        CONDITIONAL_GO is the only decision whose state depends on more than the
-        decision word: it promotes only when every stated condition is met.
-        Treating it as ready while a condition is unmet would let the runtime
-        authorize execution the decision node conditioned.
-        """
-        validate(artifact, "idea_decision_packet.schema.json")
+        validate(request, "decision_evaluation_request.schema.json")
+        artifact = request["decision_packet"]
         decision = artifact["decision"]
-        conditions = artifact.get("conditions") or []
-        unmet = [c["id"] for c in conditions if not c["met"]]
+        condition_defs = artifact.get("conditions") or []
+        condition_ids = [c["id"] for c in condition_defs]
+        rows = request["condition_evidence"]
+        evidence_ids = [c["condition_id"] for c in rows]
+        if len(evidence_ids) != len(set(evidence_ids)):
+            raise IdeaOSError("duplicate condition evidence rows are forbidden")
+        unknown_ids = sorted(set(evidence_ids) - set(condition_ids))
+        if unknown_ids:
+            raise IdeaOSError(f"condition evidence references unknown conditions: {unknown_ids}")
+
+        by_id = {row["condition_id"]: row for row in rows}
+        missing = sorted(set(condition_ids) - set(by_id))
+        unsatisfied = sorted(
+            cid for cid, row in by_id.items() if row["status"] == "UNSATISFIED"
+        )
+        unknown = sorted(cid for cid, row in by_id.items() if row["status"] == "UNKNOWN")
 
         if decision == "GO":
             state, reasons = "execution_ready", ["decision node returned GO"]
-        elif decision == "CONDITIONAL_GO" and not unmet:
+        elif decision == "CONDITIONAL_GO" and not missing and not unsatisfied and not unknown:
             state, reasons = (
                 "execution_ready",
-                ["decision node returned CONDITIONAL_GO and every condition is met"],
+                ["CONDITIONAL_GO and every separately evidenced condition is SATISFIED"],
             )
         elif decision == "CONDITIONAL_GO":
             state = "conditional"
-            reasons = [f"{len(unmet)} condition(s) not met"]
+            reasons = [
+                f"conditions unresolved: missing={missing} unsatisfied={unsatisfied} unknown={unknown}"
+            ]
         elif decision == "HOLD":
             state, reasons = "blocked", ["decision node returned HOLD"]
         elif decision == "NO_GO":
             state, reasons = "rejected", ["decision node returned NO_GO"]
-        else:  # pragma: no cover - the schema enum already forbids this
+        else:  # pragma: no cover
             raise IdeaOSError(f"unsupported decision: {decision}")
 
         promotion: dict[str, Any] = {"state": state, "reasons": reasons}
-        if unmet:
-            promotion["unmet_conditions"] = unmet
+        unresolved = sorted(set(missing + unsatisfied + unknown))
+        if unresolved:
+            promotion["unresolved_conditions"] = unresolved
 
-        evaluation: dict[str, Any] = {
-            "schema": "ideaos.idea-evaluation/v1",
+        evaluation = {
+            "schema": "ideaos.idea-evaluation/v2",
             "idea_id": artifact["idea_id"],
             "decision": decision,
+            "decision_packet_digest": semantic_digest(artifact),
             "computed_promotion": promotion,
-            "input_digest": semantic_digest(artifact),
+            "input_digest": semantic_digest(request),
         }
         validate(evaluation, "idea_evaluation.schema.json")
         return evaluation
 
     def build_execution_packet(
         self,
-        artifact: dict[str, Any],
+        request: dict[str, Any],
         *,
         decision_ref: str | None = None,
         produced_at: str | None = None,
     ) -> dict[str, Any]:
-        """Turn an authorizing decision into the execute stage's input.
+        """Compile decision authority into execution authorization, not admission."""
 
-        A refusing decision is not an error. HOLD and NO_GO produce a valid packet
-        whose status is `no_execution_required` — the caller asked what execution
-        this decision implies, and "none" is a complete answer. Callers that need
-        execution say so with the `require_execution` option, and the runtime
-        turns that same status into a blocked receipt.
-        """
-        evaluation = self.evaluate_packet(artifact)
+        validate(request, "execution_packet_request.schema.json")
+        artifact = request["decision_packet"]
+        evaluation = self.evaluate_packet(
+            {
+                "schema": "ideaos.decision-evaluation-request/v1",
+                "decision_packet": artifact,
+                "condition_evidence": request["condition_evidence"],
+            }
+        )
         state = evaluation["computed_promotion"]["state"]
         decision = artifact["decision"]
 
         if state == "execution_ready":
             status = "execution_authorized"
-            reasons = [f"{decision} promotes to execution_ready"]
+            reasons = [f"{decision} currently satisfies IdeaOS promotion conditions"]
         elif decision in REFUSING_DECISIONS:
             status = "no_execution_required"
             reasons = [f"{decision} authorizes no execution"]
@@ -160,11 +165,17 @@ class IdeaOSEngine:
             reasons = list(evaluation["computed_promotion"]["reasons"])
 
         packet: dict[str, Any] = {
-            "schema": "ideaos.idea-execution-packet/v1",
+            "schema": "ideaos.idea-execution-packet/v2",
             "idea_id": artifact["idea_id"],
             "status": status,
             "reasons": reasons,
-            "input_digest": semantic_digest(artifact),
+            "decision_packet_digest": semantic_digest(artifact),
+            "invariant_set_digest": artifact["invariant_set_digest"],
+            "invariant_refs": list(artifact["invariant_basis"]),
+            "stale_if": list(artifact["stale_if"]),
+            "execution_admission_required": status == "execution_authorized",
+            "work_items": list(request.get("work_items") or []),
+            "input_digest": semantic_digest(request),
         }
         if decision_ref is not None:
             packet["decision_ref"] = decision_ref

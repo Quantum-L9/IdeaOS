@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/execution_admission_receipt.schema.json",
+  "title": "ExecutionAdmissionReceipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "idea_id",
+    "status",
+    "execution_may_start",
+    "execution_packet_digest",
+    "target_state_digest",
+    "failed_checks",
+    "unknown_checks",
+    "stale_artifact_ids",
+    "input_digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.execution-admission-receipt/v1"
+    },
+    "idea_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "ADMITTED",
+        "BLOCKED",
+        "UNKNOWN"
+      ]
+    },
+    "execution_may_start": {
+      "type": "boolean"
+    },
+    "execution_packet_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "target_state_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "failed_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unknown_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stale_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

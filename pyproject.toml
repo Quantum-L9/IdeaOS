@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ideaos"
-version = "11.4.1"
-description = "IdeaOS 11.4 — fail-closed idea lifecycle: create, expand, decide, execute"
+version = "12.0.0"
+description = "IdeaOS 12 — proof-carrying, incrementally revalidated idea lifecycle"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Proprietary" }

@@ -2,7 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://quantum-l9.local/ideaos/schemas/idea_classification.schema.json",
   "title": "IdeaClassification",
-  "description": "An idea presented for routing. The runtime's `route` mode reads this and answers which canonical lifecycle stage the idea belongs in next.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,7 +12,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "ideaos.idea-classification/v1"
+      "const": "ideaos.idea-classification/v2"
     },
     "idea_id": {
       "type": "string",
@@ -32,7 +31,6 @@
     "stage_evidence": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Which lifecycle artifacts the caller actually holds. Routing is a function of evidence, never of confidence: an idea advances because the artifact for the prior stage exists, not because it seems ready.",
       "properties": {
         "has_developed_idea_dossier": {
           "type": "boolean",
@@ -50,17 +48,23 @@
           "type": "boolean",
           "default": false
         },
-        "has_authorizing_decision_packet": {
+        "has_decision_node_output": {
+          "type": "boolean",
+          "default": false
+        },
+        "has_bound_decision_packet": {
+          "type": "boolean",
+          "default": false
+        },
+        "has_execution_packet": {
+          "type": "boolean",
+          "default": false
+        },
+        "has_execution_admission_receipt": {
           "type": "boolean",
           "default": false
         }
       }
-    }
-  },
-  "$defs": {
-    "digest": {
-      "type": "string",
-      "pattern": "^sha256:[0-9a-f]{64}$"
     }
   }
 }

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/feedback_loop_request.schema.json",
+  "title": "FeedbackLoopRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "loop_id",
+    "topology_class",
+    "participants",
+    "authority_ceiling",
+    "controls",
+    "anti_pattern_guards"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.feedback-loop-request/v1"
+    },
+    "loop_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topology_class": {
+      "enum": [
+        "TRIADIC",
+        "BROADCAST_CONVERGENCE",
+        "RING",
+        "CONTINUOUS",
+        "ATOMIC_EVENT",
+        "OUTER_RING",
+        "OTHER"
+      ]
+    },
+    "participants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "authority_ceiling": {
+      "enum": [
+        "ADVISORY",
+        "PROPOSAL_ONLY",
+        "VALIDATION_ONLY"
+      ]
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generation_counter",
+        "quorum_gate",
+        "cooling_period",
+        "idempotency_key",
+        "rollback_path"
+      ],
+      "properties": {
+        "generation_counter": {
+          "enum": [
+            "PRESENT",
+            "MISSING",
+            "UNKNOWN"
+          ]
+        },
+        "quorum_gate": {
+          "enum": [
+            "PRESENT",
+            "MISSING",
+            "UNKNOWN"
+          ]
+        },
+        "cooling_period": {
+          "enum": [
+            "PRESENT",
+            "MISSING",
+            "UNKNOWN"
+          ]
+        },
+        "idempotency_key": {
+          "enum": [
+            "PRESENT",
+            "MISSING",
+            "UNKNOWN"
+          ]
+        },
+        "rollback_path": {
+          "enum": [
+            "PRESENT",
+            "MISSING",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "anti_pattern_guards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oscillation_guard",
+        "amplification_guard",
+        "cache_desync_guard",
+        "partial_lock_guard",
+        "ring_latency_guard"
+      ],
+      "properties": {
+        "oscillation_guard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "status"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "status": {
+              "enum": [
+                "PRESENT",
+                "MISSING",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "amplification_guard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "status"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "status": {
+              "enum": [
+                "PRESENT",
+                "MISSING",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "cache_desync_guard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "status"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "status": {
+              "enum": [
+                "PRESENT",
+                "MISSING",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "partial_lock_guard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "status"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "status": {
+              "enum": [
+                "PRESENT",
+                "MISSING",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "ring_latency_guard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable",
+            "status"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "status": {
+              "enum": [
+                "PRESENT",
+                "MISSING",
+                "UNKNOWN"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/execution_packet_request.schema.json",
+  "title": "ExecutionPacketRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "decision_packet",
+    "condition_evidence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.execution-packet-request/v1"
+    },
+    "decision_packet": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/idea_decision_packet.schema.json"
+    },
+    "condition_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "condition_id",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "condition_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "SATISFIED",
+              "UNSATISFIED",
+              "UNKNOWN"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "work_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

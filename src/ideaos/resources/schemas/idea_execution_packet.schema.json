@@ -2,25 +2,31 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://quantum-l9.local/ideaos/schemas/idea_execution_packet.schema.json",
   "title": "IdeaExecutionPacket",
-  "description": "The execute stage's input, handed to the external execution topology compiler. `status` is the field runtime.py line 82 branches on.",
+  "description": "Idea authorization handoff. Authorization is not executor admission.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema",
     "idea_id",
     "status",
+    "reasons",
+    "decision_packet_digest",
+    "invariant_set_digest",
+    "invariant_refs",
+    "stale_if",
+    "execution_admission_required",
+    "work_items",
     "input_digest"
   ],
   "properties": {
     "schema": {
-      "const": "ideaos.idea-execution-packet/v1"
+      "const": "ideaos.idea-execution-packet/v2"
     },
     "idea_id": {
       "type": "string",
       "minLength": 1
     },
     "status": {
-      "type": "string",
       "enum": [
         "execution_authorized",
         "no_execution_required",
@@ -37,10 +43,33 @@
     },
     "reasons": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "string"
-      },
-      "minItems": 1
+      }
+    },
+    "decision_packet_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "invariant_set_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "invariant_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stale_if": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "execution_admission_required": {
+      "type": "boolean"
     },
     "work_items": {
       "type": "array",
@@ -64,11 +93,6 @@
       }
     },
     "input_digest": {
-      "$ref": "#/$defs/digest"
-    }
-  },
-  "$defs": {
-    "digest": {
       "type": "string",
       "pattern": "^sha256:[0-9a-f]{64}$"
     }

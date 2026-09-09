@@ -8,6 +8,7 @@
     "schema_version",
     "idea_id",
     "source_refs",
+    "source_profile",
     "original_center",
     "wide_discoveries",
     "deep_discoveries",
@@ -16,13 +17,16 @@
     "candidate_dispositions",
     "revised_center",
     "evidence_register",
+    "invariant_set",
+    "invariant_harvest",
+    "invariant_assessment",
     "unknowns",
     "modifications",
     "decision_node_handoff"
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "idea_id": {
       "type": "string",
@@ -36,73 +40,41 @@
       },
       "uniqueItems": true
     },
+    "source_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_count",
+        "historical_version_count",
+        "supersession_present",
+        "naming_transition_present",
+        "ownership_transition_present",
+        "conversation_evolution_present"
+      ],
+      "properties": {
+        "source_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_version_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supersession_present": {
+          "type": "boolean"
+        },
+        "naming_transition_present": {
+          "type": "boolean"
+        },
+        "ownership_transition_present": {
+          "type": "boolean"
+        },
+        "conversation_evolution_present": {
+          "type": "boolean"
+        }
+      }
+    },
     "original_center": {
-      "$ref": "#/$defs/center"
-    },
-    "wide_discoveries": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/discovery"
-      }
-    },
-    "deep_discoveries": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/discovery"
-      }
-    },
-    "compounding_loops": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/loop"
-      }
-    },
-    "persona_effects": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/persona_effect"
-      }
-    },
-    "substrate_assessment": {
-      "type": [
-        "object",
-        "null"
-      ]
-    },
-    "candidate_dispositions": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/disposition"
-      }
-    },
-    "revised_center": {
-      "$ref": "#/$defs/center"
-    },
-    "evidence_register": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/evidence"
-      }
-    },
-    "unknowns": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/unknown"
-      }
-    },
-    "modifications": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/modification"
-      }
-    },
-    "decision_node_handoff": {
-      "$ref": "#/$defs/handoff"
-    }
-  },
-  "$defs": {
-    "center": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -130,199 +102,606 @@
         }
       }
     },
-    "discovery": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "title",
-        "claim",
-        "evidence_state"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "title": {
-          "type": "string",
-          "minLength": 1
-        },
-        "claim": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_state": {
-          "enum": [
-            "VERIFIED",
-            "SUPPORTED_INFERENCE",
-            "HYPOTHESIS",
-            "UNKNOWN"
-          ]
-        },
-        "source_refs": {
-          "type": "array",
-          "items": {
-            "type": "string"
+    "wide_discoveries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "claim",
+          "evidence_state",
+          "authority_class",
+          "evidence_refs",
+          "invariant_effects"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_state": {
+            "enum": [
+              "VERIFIED",
+              "SUPPORTED_INFERENCE",
+              "HYPOTHESIS",
+              "UNKNOWN"
+            ]
+          },
+          "authority_class": {
+            "enum": [
+              "USER_LOCKED",
+              "SOURCE_GOVERNING",
+              "DECISION_AUTHORITY",
+              "RUNTIME_GATED",
+              "ADVISORY",
+              "NONE"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "invariant_effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "invariant_id",
+                "effect",
+                "rationale"
+              ],
+              "properties": {
+                "invariant_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "effect": {
+                  "enum": [
+                    "PRESERVES",
+                    "STRENGTHENS",
+                    "CONFLICTS",
+                    "SUPERSEDES",
+                    "NON_MATERIAL"
+                  ]
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
           }
         }
       }
     },
-    "loop": {
-      "type": "object",
-      "required": [
-        "id",
-        "title",
-        "mechanism"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "title": {
-          "type": "string",
-          "minLength": 1
-        },
-        "mechanism": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_state": {
-          "enum": [
-            "VERIFIED",
-            "SUPPORTED_INFERENCE",
-            "HYPOTHESIS",
-            "UNKNOWN"
-          ]
+    "deep_discoveries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "claim",
+          "evidence_state",
+          "authority_class",
+          "evidence_refs",
+          "invariant_effects"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_state": {
+            "enum": [
+              "VERIFIED",
+              "SUPPORTED_INFERENCE",
+              "HYPOTHESIS",
+              "UNKNOWN"
+            ]
+          },
+          "authority_class": {
+            "enum": [
+              "USER_LOCKED",
+              "SOURCE_GOVERNING",
+              "DECISION_AUTHORITY",
+              "RUNTIME_GATED",
+              "ADVISORY",
+              "NONE"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "invariant_effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "invariant_id",
+                "effect",
+                "rationale"
+              ],
+              "properties": {
+                "invariant_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "effect": {
+                  "enum": [
+                    "PRESERVES",
+                    "STRENGTHENS",
+                    "CONFLICTS",
+                    "SUPERSEDES",
+                    "NON_MATERIAL"
+                  ]
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
         }
       }
     },
-    "persona_effect": {
-      "type": "object",
-      "required": [
-        "lens",
-        "modification",
-        "evidence_state"
-      ],
-      "properties": {
-        "lens": {
-          "type": "string",
-          "minLength": 1
-        },
-        "modification": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_state": {
-          "enum": [
-            "VERIFIED",
-            "SUPPORTED_INFERENCE",
-            "HYPOTHESIS",
-            "UNKNOWN"
-          ]
+    "compounding_loops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "mechanism"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mechanism": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_state": {
+            "enum": [
+              "VERIFIED",
+              "SUPPORTED_INFERENCE",
+              "HYPOTHESIS",
+              "UNKNOWN"
+            ]
+          }
         }
       }
     },
-    "disposition": {
+    "persona_effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lens",
+          "modification",
+          "evidence_state"
+        ],
+        "properties": {
+          "lens": {
+            "type": "string",
+            "minLength": 1
+          },
+          "modification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_state": {
+            "enum": [
+              "VERIFIED",
+              "SUPPORTED_INFERENCE",
+              "HYPOTHESIS",
+              "UNKNOWN"
+            ]
+          }
+        }
+      }
+    },
+    "substrate_assessment": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "candidate_dispositions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "disposition",
+          "reason"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "enum": [
+              "integrate_now",
+              "sequence_later",
+              "preserve_option",
+              "discard"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "revised_center": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "candidate_id",
-        "disposition",
-        "reason"
+        "dream",
+        "invariant",
+        "wedge",
+        "proof"
       ],
       "properties": {
-        "candidate_id": {
+        "dream": {
           "type": "string",
           "minLength": 1
         },
-        "disposition": {
-          "enum": [
-            "integrate_now",
-            "sequence_later",
-            "preserve_option",
-            "discard"
-          ]
+        "invariant": {
+          "type": "string",
+          "minLength": 1
         },
-        "reason": {
+        "wedge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proof": {
           "type": "string",
           "minLength": 1
         }
       }
     },
-    "evidence": {
+    "evidence_register": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "claim",
+          "epistemic_state",
+          "authority_class"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "epistemic_state": {
+            "enum": [
+              "VERIFIED",
+              "SUPPORTED_INFERENCE",
+              "HYPOTHESIS",
+              "UNKNOWN"
+            ]
+          },
+          "authority_class": {
+            "enum": [
+              "USER_LOCKED",
+              "SOURCE_GOVERNING",
+              "DECISION_AUTHORITY",
+              "RUNTIME_GATED",
+              "ADVISORY",
+              "NONE"
+            ]
+          },
+          "source_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "invariant_set": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
-        "claim",
-        "evidence_state"
+        "schema",
+        "idea_id",
+        "source_digest",
+        "invariants"
       ],
       "properties": {
-        "claim": {
+        "schema": {
+          "const": "ideaos.idea-invariant-set/v1"
+        },
+        "idea_id": {
           "type": "string",
           "minLength": 1
         },
-        "evidence_state": {
+        "source_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "invariants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "statement",
+              "state",
+              "authority_class",
+              "evidence_refs",
+              "violation_tests"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "enum": [
+                  "LOCKED",
+                  "PROVISIONAL",
+                  "SUPERSEDED",
+                  "DEFERRED"
+                ]
+              },
+              "authority_class": {
+                "enum": [
+                  "USER_LOCKED",
+                  "SOURCE_GOVERNING",
+                  "DECISION_AUTHORITY",
+                  "RUNTIME_GATED",
+                  "ADVISORY",
+                  "NONE"
+                ]
+              },
+              "introduced_in": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "violation_tests": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "superseded_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "invariant_harvest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reasons",
+        "harvested_invariant_ids"
+      ],
+      "properties": {
+        "status": {
           "enum": [
-            "VERIFIED",
-            "SUPPORTED_INFERENCE",
-            "HYPOTHESIS",
-            "UNKNOWN"
+            "PASS",
+            "NOT_REQUIRED",
+            "BLOCKED"
           ]
         },
-        "source_ref": {
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "receipt_ref": {
           "type": [
             "string",
             "null"
           ]
+        },
+        "receipt_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "harvested_invariant_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
         }
       }
     },
-    "unknown": {
-      "type": "object",
-      "required": [
-        "id",
-        "question",
-        "impact"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "question": {
-          "type": "string",
-          "minLength": 1
-        },
-        "impact": {
-          "type": "string",
-          "minLength": 1
+    "invariant_assessment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "invariant_id",
+          "status",
+          "rationale",
+          "evidence_refs"
+        ],
+        "properties": {
+          "invariant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "PRESERVED",
+              "STRENGTHENED",
+              "CONFLICTED",
+              "SUPERSEDED",
+              "DEFERRED"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supersession_authority_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       }
     },
-    "modification": {
-      "type": "object",
-      "required": [
-        "target",
-        "change",
-        "reason"
-      ],
-      "properties": {
-        "target": {
-          "type": "string",
-          "minLength": 1
-        },
-        "change": {
-          "type": "string",
-          "minLength": 1
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "question",
+          "impact"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
-    "handoff": {
+    "modifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "change",
+          "reason"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "decision_node_handoff": {
       "type": "object",
       "additionalProperties": false,
       "required": [

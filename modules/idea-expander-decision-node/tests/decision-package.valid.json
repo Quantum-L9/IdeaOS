@@ -1,80 +1,112 @@
 {
-  "schema": "ideaos.decision-node-output/v3",
+  "schema": "ideaos.decision-node-output/v4",
   "idea_id": "fixture-idea",
-  "decision_node_input_digest": "sha256:6841e1c7376f158190b5d4c251296ba04c73285a6357a6e93e4ab17ba9e36005",
+  "decision_node_input_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
   "perspectives": {
     "deployability": {
       "score": 8,
-      "findings": [
-        "bounded"
-      ]
+      "findings": []
     },
     "marketability": {
-      "score": 7,
-      "findings": [
-        "testable"
-      ]
+      "score": 8,
+      "findings": []
     },
     "economics": {
-      "score": 7,
-      "findings": [
-        "requires proof"
-      ]
+      "score": 8,
+      "findings": []
     }
   },
   "red_team": {
     "findings": [
       {
-        "id": "rt-1",
-        "claim_challenged": "baseline volume is sufficient to clear fixed cost",
+        "id": "RT-001",
+        "claim_challenged": "Can the condition be proven?",
         "evidence": [
-          "no measured baseline in the dossier"
+          "E-001"
         ],
         "severity": "critical",
-        "confidence": "medium",
-        "failure_mechanism": "fixed cost is carried before volume arrives",
-        "business_impact": "runway consumed before the wedge is proven",
-        "required_repair": "measure one month of real baseline volume",
+        "confidence": "high",
+        "failure_mechanism": "Missing proof would permit false readiness.",
+        "business_impact": "Execution risk.",
+        "required_repair": "Require an executable condition.",
         "disposition": "converted_to_condition"
       }
     ]
   },
   "board_votes": [
     {
-      "member": "operator",
+      "member": "deployability",
       "vote": "CONDITIONAL_GO",
-      "reason": "prove",
-      "confidence": "medium"
+      "reason": "bounded",
+      "confidence": "high"
     },
     {
-      "member": "buyer",
+      "member": "marketability",
       "vote": "CONDITIONAL_GO",
-      "reason": "prove demand",
-      "confidence": "medium"
+      "reason": "bounded",
+      "confidence": "high"
     },
     {
-      "member": "skeptic",
-      "vote": "HOLD",
-      "reason": "unknown baseline",
-      "confidence": "high",
-      "evidence_gaps": [
-        "no measured baseline volume"
-      ]
+      "member": "economics",
+      "vote": "GO",
+      "reason": "economics clear",
+      "confidence": "medium"
     }
   ],
   "decision": "CONDITIONAL_GO",
   "conditions": [
     {
-      "gate": "baseline evidence",
-      "owner": "founder",
-      "trigger": "one month of measured baseline volume is recorded",
-      "failure_consequence": "HOLD"
+      "id": "COND-001",
+      "gate": "Fresh executor admission passes",
+      "owner": "IdeaOS runtime",
+      "trigger": "execution_admission receipt",
+      "failure_consequence": "BLOCK execution"
     }
   ],
   "dissent": [
-    "skeptic prefers HOLD until baseline volume is measured"
+    "economics voted GO"
   ],
-  "evidence_acquisition": [
-    "baseline volume"
-  ]
+  "evidence_acquisition": [],
+  "invariant_basis": [
+    {
+      "invariant_id": "INV-001",
+      "relationship": "CONSTRAINS",
+      "rationale": "decision authority",
+      "evidence_refs": [
+        "E-001"
+      ]
+    },
+    {
+      "invariant_id": "INV-002",
+      "relationship": "CONDITION",
+      "rationale": "execution admission",
+      "evidence_refs": [
+        "E-002"
+      ]
+    }
+  ],
+  "decision_basis": [
+    {
+      "criterion": "architecture",
+      "conclusion": "proceed after admission",
+      "evidence_refs": [
+        "E-001",
+        "E-002"
+      ],
+      "invariant_refs": [
+        "INV-001",
+        "INV-002"
+      ],
+      "epistemic_state": "VERIFIED",
+      "authority_class": "DECISION_AUTHORITY"
+    }
+  ],
+  "accepted_unknowns": [],
+  "stale_if": [
+    "invariant_set",
+    "decision_input",
+    "executor_capability"
+  ],
+  "produced_at": "2026-09-08T12:00:00Z",
+  "decision_evidence_register": []
 }

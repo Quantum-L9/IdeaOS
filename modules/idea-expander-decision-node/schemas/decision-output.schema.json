@@ -2,7 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://quantum-l9.local/ideaos/schemas/decision_node_output.schema.json",
   "title": "IdeaExpanderDecisionOutput",
-  "description": "The decision node's adjudication of exactly one IdeaExpanderDecisionNodeInput v3. Structure alone never authorizes execution: the aggregation rules in references/polycognitive-board.md and the refinement loop in references/red-team-protocol.md are enforced by validate_decision_package.py and are part of this contract.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,18 +14,23 @@
     "decision",
     "conditions",
     "dissent",
-    "evidence_acquisition"
+    "evidence_acquisition",
+    "decision_evidence_register",
+    "invariant_basis",
+    "decision_basis",
+    "accepted_unknowns",
+    "stale_if",
+    "produced_at"
   ],
   "properties": {
     "schema": {
-      "const": "ideaos.decision-node-output/v3"
+      "const": "ideaos.decision-node-output/v4"
     },
     "idea_id": {
       "type": "string",
       "minLength": 1
     },
     "decision_node_input_digest": {
-      "description": "semantic_digest of the exact IdeaExpanderDecisionNodeInput v3 that was adjudicated. Binds this authorization to one input, so an output cannot be replayed against a different dossier.",
       "type": "string",
       "pattern": "^sha256:[0-9a-f]{64}$"
     },
@@ -40,13 +44,67 @@
       ],
       "properties": {
         "deployability": {
-          "$ref": "#/$defs/perspective"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "findings"
+          ],
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         },
         "marketability": {
-          "$ref": "#/$defs/perspective"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "findings"
+          ],
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         },
         "economics": {
-          "$ref": "#/$defs/perspective"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "findings"
+          ],
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
@@ -58,10 +116,73 @@
       ],
       "properties": {
         "findings": {
-          "description": "Every finding, at every severity, with its disposition. The finding history is not deleted by refinement (red-team-protocol.md).",
           "type": "array",
           "items": {
-            "$ref": "#/$defs/finding"
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "claim_challenged",
+              "evidence",
+              "severity",
+              "confidence",
+              "failure_mechanism",
+              "business_impact",
+              "required_repair",
+              "disposition"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "claim_challenged": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "severity": {
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "confidence": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "failure_mechanism": {
+                "type": "string",
+                "minLength": 1
+              },
+              "business_impact": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required_repair": {
+                "type": "string",
+                "minLength": 1
+              },
+              "disposition": {
+                "enum": [
+                  "resolved",
+                  "mitigated",
+                  "accepted",
+                  "converted_to_condition",
+                  "unresolved"
+                ]
+              }
+            }
           }
         }
       }
@@ -84,7 +205,12 @@
             "minLength": 1
           },
           "vote": {
-            "$ref": "#/$defs/decision"
+            "enum": [
+              "GO",
+              "CONDITIONAL_GO",
+              "HOLD",
+              "NO_GO"
+            ]
           },
           "reason": {
             "type": "string",
@@ -107,7 +233,12 @@
       }
     },
     "decision": {
-      "$ref": "#/$defs/decision"
+      "enum": [
+        "GO",
+        "CONDITIONAL_GO",
+        "HOLD",
+        "NO_GO"
+      ]
     },
     "conditions": {
       "type": "array",
@@ -115,12 +246,17 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "id",
           "gate",
           "owner",
           "trigger",
           "failure_consequence"
         ],
         "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
           "gate": {
             "type": "string",
             "minLength": 1
@@ -130,7 +266,6 @@
             "minLength": 1
           },
           "trigger": {
-            "description": "The observable event that tests this gate. `CONDITIONAL_GO requires executable gates` — a condition with no trigger can never be evaluated, so promotion would rest on a promise rather than a gate.",
             "type": "string",
             "minLength": 1
           },
@@ -142,7 +277,6 @@
       }
     },
     "dissent": {
-      "description": "Minority positions. `preserve every member's memo and minority vote` — any board vote differing from the final decision must appear here.",
       "type": "array",
       "items": {
         "type": "string"
@@ -153,103 +287,167 @@
       "items": {
         "type": "string"
       }
-    }
-  },
-  "$defs": {
-    "decision": {
-      "enum": [
-        "GO",
-        "CONDITIONAL_GO",
-        "HOLD",
-        "NO_GO"
-      ]
     },
-    "perspective": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "score",
-        "findings"
-      ],
-      "properties": {
-        "score": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 10
-        },
-        "findings": {
-          "type": "array",
-          "items": {
-            "type": "string"
+    "invariant_basis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "invariant_id",
+          "relationship",
+          "rationale",
+          "evidence_refs"
+        ],
+        "properties": {
+          "invariant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship": {
+            "enum": [
+              "SUPPORTS",
+              "CONSTRAINS",
+              "RISK",
+              "CONDITION",
+              "NON_MATERIAL"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
     },
-    "finding": {
-      "description": "A red-team finding, shaped exactly as references/red-team-protocol.md declares it. Prose-only findings left `unresolved` unrepresentable, so `unresolved critical findings force HOLD or NO_GO` could not be machine-checked and a GO could ship over an open critical finding.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "claim_challenged",
-        "evidence",
-        "severity",
-        "confidence",
-        "failure_mechanism",
-        "business_impact",
-        "required_repair",
-        "disposition"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "claim_challenged": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence": {
-          "type": "array",
-          "items": {
-            "type": "string"
+    "decision_basis": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion",
+          "conclusion",
+          "evidence_refs",
+          "invariant_refs",
+          "epistemic_state",
+          "authority_class"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conclusion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "invariant_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "epistemic_state": {
+            "enum": [
+              "VERIFIED",
+              "SUPPORTED_INFERENCE",
+              "HYPOTHESIS",
+              "UNKNOWN"
+            ]
+          },
+          "authority_class": {
+            "enum": [
+              "USER_LOCKED",
+              "SOURCE_GOVERNING",
+              "DECISION_AUTHORITY",
+              "RUNTIME_GATED",
+              "ADVISORY",
+              "NONE"
+            ]
           }
-        },
-        "severity": {
-          "enum": [
-            "critical",
-            "high",
-            "medium",
-            "low"
-          ]
-        },
-        "confidence": {
-          "enum": [
-            "high",
-            "medium",
-            "low"
-          ]
-        },
-        "failure_mechanism": {
-          "type": "string",
-          "minLength": 1
-        },
-        "business_impact": {
-          "type": "string",
-          "minLength": 1
-        },
-        "required_repair": {
-          "type": "string",
-          "minLength": 1
-        },
-        "disposition": {
-          "enum": [
-            "resolved",
-            "mitigated",
-            "accepted",
-            "converted_to_condition",
-            "unresolved"
-          ]
+        }
+      }
+    },
+    "accepted_unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "stale_if": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decision_evidence_register": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "claim",
+          "epistemic_state",
+          "authority_class",
+          "source_ref"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "epistemic_state": {
+            "enum": [
+              "VERIFIED",
+              "SUPPORTED_INFERENCE",
+              "HYPOTHESIS",
+              "UNKNOWN"
+            ]
+          },
+          "authority_class": {
+            "enum": [
+              "USER_LOCKED",
+              "SOURCE_GOVERNING",
+              "DECISION_AUTHORITY",
+              "RUNTIME_GATED",
+              "ADVISORY",
+              "NONE"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
         }
       }
     }

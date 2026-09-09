@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/decision_binding_request.schema.json",
+  "title": "DecisionBindingRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "decision_node_input",
+    "decision_node_output"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.decision-binding-request/v1"
+    },
+    "decision_node_input": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/decision_node_input.schema.json"
+    },
+    "decision_node_output": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/decision_node_output.schema.json"
+    }
+  }
+}

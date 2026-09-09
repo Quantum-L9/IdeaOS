@@ -1,68 +1,73 @@
 ---
 name: idea-expander
-description: Expand and harden a raw or developed idea into an IdeaOS-native deep dossier before decision-node evaluation. Use when an idea needs wide/deep opportunity expansion, Dream-Invariant-Wedge-Proof refinement, persona/archetype effects, substrate leverage, compounding loops, candidate convergence, explicit Unknowns, and a validated handoff to the idea-expander-decision-node. Do not use for go/no-go adjudication, implementation planning, repository creation, or execution routing.
+description: Expand and harden a raw or developed idea into an IdeaOS-native proof-carrying dossier before decision-node evaluation. Use for wide/deep opportunity expansion, Dream-Invariant-Wedge-Proof refinement, invariant harvesting, evidence/authority separation, candidate convergence, and deterministic handoff. Do not adjudicate GO/HOLD/NO_GO or perform execution.
 ---
 
-# Idea Expander
+# Idea Expander — IdeaOS 12
 
-Turn an idea into a stronger, focused, evidence-aware dossier without replacing it with an unrelated platform fantasy.
+Turn an idea into a stronger focused dossier while proving that it is still the same idea.
 
 ## Authority
 
-1. Explicit current user intent and locked constraints.
-2. Source pack authority/supersession rules.
-3. Current IdeaOS doctrine for Dream/Invariant/Wedge/Proof, Wide/Deep/Return-to-Center, persona/archetype evaluation, substrate leverage, evidence/Unknown handling, and deep-dossier structure.
-4. This module's expansion and handoff contracts.
-5. `Unknown` rather than invention.
+1. Explicit current user intent and USER_LOCKED constraints.
+2. Source-governing artifacts and explicit supersession rules.
+3. Current IdeaOS Dream / Invariant / Wedge / Proof doctrine.
+4. Verified evidence and current repository/system facts.
+5. This module's expansion, harvest, and handoff contracts.
+6. `UNKNOWN` rather than invention.
 
-Read `references/composition.md` before expanding. Read `references/output-contract.md` before emitting the final dossier.
+Confidence never creates authority. A high-confidence inference remains advisory until an authority-bearing contract admits it.
 
 ## Workflow
 
-1. **Bind the source.** Inventory the supplied idea/pack, separate locked facts from proposals, hypotheses, Unknowns, deferred/rejected material, and preserve explicit supersession.
-2. **Extract the center.** Resolve Dream, Invariant, Wedge, Proof, customer/beneficiary, economic thesis, constraints, and anti-goals. Do not improve yet.
-3. **Expand wide.** Explore adjacent customers, use cases, partners, channels, geographies, business models, wedges, proof environments, and commercialization paths that could materially improve the idea.
-4. **Expand deep.** Explore hidden capability, proprietary data/evidence, reusable substrate, learning loops, network effects, standards, ecosystem leverage, defensibility, switching cost, option value, and downstream strategic value.
-5. **Apply independent lenses.** Use only personas/archetypes that can change the decision. Preserve at least one skeptic/opposition lens for material ideas. Record the concrete modification caused by each lens.
-6. **Find compounding loops.** Identify loops where usage or proof improves data, learning, distribution, economics, trust, switching cost, or strategic option value.
-7. **Return to center.** Give every candidate exactly one disposition: `integrate_now`, `sequence_later`, `preserve_option`, or `discard`. The revised center must be more powerful but still focused and executable.
-8. **Harden the pack.** Surface contradictions, hidden dependencies, proof gaps, capture risks, overreach, ownership ambiguity, and material Unknowns. Do not silently convert them into confidence.
-9. **Emit the dossier.** Produce the adaptive deep-dossier outputs in `references/output-contract.md` and a machine-readable `expansion_packet.json` matching `references/expansion-packet.schema.json`.
-10. **Validate.** Run `python scripts/validate_expansion_package.py <expansion_packet.json>`. Fix deterministic failures before handoff.
-11. **Gate.** Pass the exact `expansion_packet.json` through the IdeaOS `expansion_gate`; retain the resulting `ExpansionGateReceipt`.
-12. **Bind handoff.** Use the IdeaOS `decision_handoff` operation to bind the exact packet + matching READY gate receipt + decision context into `IdeaExpanderDecisionNodeInput v3`.
-13. **Handoff.** Pass only that validated input to `idea-expander-decision-node`. Do not make the final GO/HOLD/NO_GO decision here.
+1. **Bind sources.** Inventory sources, versions, supersession, naming transitions, ownership transitions, and conversation evolution. Emit `source_profile`.
+2. **Extract center.** Freeze Dream / Invariant / Wedge / Proof without improving it.
+3. **Seed `IdeaInvariantSet`.** Assign stable IDs to locked/provisional invariants, authority classes, evidence refs, and falsifiable violation tests.
+4. **Expand wide.** Explore adjacent opportunities that can materially improve the idea.
+5. **Expand deep.** Explore hidden capabilities, substrate leverage, learning loops, network effects, defensibility, and downstream option value.
+6. **Apply independent lenses.** Preserve at least one skeptic/opposition lens when material.
+7. **Profile harvest need.** Read `references/invariant-harvest.md`. If source-density policy requires a harvest, use the existing L9 intelligence-harvest capability. Do not clone a second harvester inside IdeaOS.
+8. **Merge harvested invariants.** Every harvested concept receives a stable invariant ID or an explicit rejected/deferred/superseded disposition. Donor mechanics never override stronger IdeaOS semantics.
+9. **Return to center.** Give every discovery exactly one disposition and every invariant exactly one `invariant_assessment` status.
+10. **Cross-artifact hardening.** Resolve evidence refs, invariant refs, supersession targets, locked-invariant conflicts, and material Unknowns. Do not convert uncertainty into confidence.
+11. **Emit dossier.** Produce `ExpandedIdeaDossierPacket v2` matching `references/expansion-packet.schema.json`.
+12. **Validate.** Run the package validator. Deterministic failure means not ready.
+13. **Gate.** Submit the exact packet to IdeaOS `expansion_gate`. The gate proves discovery/disposition closure, invariant continuity, harvest closure, source binding, and evidence/reference integrity.
+14. **Bind handoff.** Use `decision_handoff` to produce `IdeaExpanderDecisionNodeInput v4`, binding packet, invariant set, gate policy, and harvest policy digests.
+15. **Handoff.** Pass only the validated input to `idea-expander-decision-node`. Do not adjudicate.
 
-## Expansion rules
+## Expansion laws
 
-- Expansion is opportunity discovery, not source-plan auditing.
-- Preserve the original invariant even when the revised business surface grows.
-- Prefer a stronger wedge over a bigger vision.
-- Separate direct commercial value from substrate/platform value.
-- Treat a powerful substrate as leverage, not permission to avoid proving demand.
-- Distinguish `VERIFIED`, `SUPPORTED_INFERENCE`, `HYPOTHESIS`, and `UNKNOWN` evidence states.
-- Do not force every attractive branch into the revised center.
-- Preserve options explicitly when they are valuable but premature.
-- Reject branches that require changing the identity of the idea.
-- When the idea already contains extensive expansion work, consolidate and sharpen it rather than adding decorative branches.
+- The invariant is a first-class continuity object, not only a sentence inside the center.
+- Expansion may strengthen a LOCKED invariant but may not silently contradict or supersede it.
+- Superseding a LOCKED invariant requires an explicit authority reference.
+- Evidence has two axes: epistemic class and authority class.
+- `VERIFIED`, `SUPPORTED_INFERENCE`, `HYPOTHESIS`, and `UNKNOWN` stay distinct.
+- Candidate/inferred material may improve planning but cannot become authority merely by transit.
+- Prefer a stronger wedge over a larger vision.
+- Dense historical source corpora must be harvested before gate, not after finalization.
+- Cross-artifact truth means the center, discoveries, invariants, evidence, dispositions, and handoff agree.
+- No execution plan is emitted from EXPAND.
 
 ## Failure conditions
 
-Fail the handoff when:
-
-- Dream/Invariant/Wedge/Proof is missing or contradictory;
-- candidate dispositions are absent;
-- a material Unknown is presented as fact;
-- wide/deep expansion merely mirrors the source;
-- the revised center absorbs every attractive branch;
-- an execution plan is emitted instead of an idea dossier;
-- final investment/business GO/NO_GO judgment is made here.
+Fail the handoff when any of these remain:
+- missing Dream / Invariant / Wedge / Proof;
+- required deep invariant harvest not run;
+- source/invariant digest mismatch;
+- LOCKED invariant conflict;
+- unauthorized LOCKED invariant supersession;
+- missing invariant assessment coverage;
+- unresolved evidence or invariant references;
+- material Unknown represented as fact;
+- every attractive branch absorbed into the center;
+- execution planning or GO/HOLD/NO_GO performed upstream.
 
 ## Resources
 
-- `references/composition.md` - IdeaOS ownership and upstream/downstream seam.
-- `references/expansion-protocol.md` - wide/deep lenses, compounding loops, and convergence rules.
-- `references/output-contract.md` - required dossier and handoff outputs.
-- `references/expansion-packet.schema.json` - deterministic machine contract.
-- `references/integration-patch.md` - exact IdeaOS module placement and wiring.
-- `scripts/validate_expansion_package.py` - package validator.
+- `references/composition.md`
+- `references/expansion-protocol.md`
+- `references/invariant-harvest.md`
+- `references/output-contract.md`
+- `references/expansion-packet.schema.json`
+- `scripts/validate_expansion_package.py`

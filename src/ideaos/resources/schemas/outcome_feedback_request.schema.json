@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/outcome_feedback_request.schema.json",
+  "title": "OutcomeFeedbackRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "idea_id",
+    "execution_packet_digest",
+    "execution_admission_receipt",
+    "execution_result",
+    "expected_outcomes",
+    "observed_outcomes",
+    "claims_improvement",
+    "runtime_delta_evidence_refs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.outcome-feedback-request/v1"
+    },
+    "idea_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_packet_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "execution_admission_receipt": {
+      "$ref": "https://quantum-l9.local/ideaos/schemas/execution_admission_receipt.schema.json"
+    },
+    "execution_result": {
+      "enum": [
+        "SUCCEEDED",
+        "FAILED",
+        "PARTIAL",
+        "ROLLED_BACK",
+        "UNKNOWN"
+      ]
+    },
+    "expected_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observed_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claims_improvement": {
+      "type": "boolean"
+    },
+    "runtime_delta_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

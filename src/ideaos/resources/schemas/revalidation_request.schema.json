@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/revalidation_request.schema.json",
+  "title": "RevalidationRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "artifacts",
+    "dependencies",
+    "changed_artifact_ids"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.revalidation-request/v1"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "artifact_kind",
+          "revision_digest",
+          "state"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "state": {
+            "enum": [
+              "CURRENT",
+              "STALE",
+              "INVALIDATED",
+              "SUPERSEDED",
+              "UNKNOWN"
+            ]
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "depends_on"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "depends_on": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "changed_artifact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

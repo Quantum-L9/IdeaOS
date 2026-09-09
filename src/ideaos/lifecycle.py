@@ -13,18 +13,8 @@ def build_decision_node_input(
     expansion_gate_receipt: dict[str, Any],
     decision_context: dict[str, Any],
 ) -> dict[str, Any]:
-    """Bind the exact validated expansion dossier to the decision-node handoff.
+    """Bind the exact validated dossier, invariant set, and gate policy to DECIDE."""
 
-    The gate receipt is authoritative only for the exact packet digest it validated.
-    Any mutation after the gate invalidates the handoff.
-
-    A receipt is not trusted for being well-formed. `gate_expansion` is deterministic,
-    so the only receipt this handoff accepts is the one the gate itself produces for
-    this packet, recomputed here and compared whole. Without that, "a READY receipt
-    whose digest matches" was the entire admission test, and anyone able to author
-    the input JSON could hand-write a READY receipt for a packet the real gate
-    BLOCKS — skipping the gate rather than passing it.
-    """
     validate(expansion_packet, "expansion_packet.schema.json")
     validate(expansion_gate_receipt, "expansion_gate_receipt.schema.json")
     validate(decision_context, "decision_context.schema.json")
@@ -44,31 +34,38 @@ def build_decision_node_input(
             "expansion packet digest does not match ExpansionGateReceipt; "
             "the dossier was changed after validation"
         )
+    invariant_set_digest = semantic_digest(expansion_packet["invariant_set"])
+    if expansion_gate_receipt["invariant_set_digest"] != invariant_set_digest:
+        raise IdeaOSError("ExpansionGateReceipt does not bind the current IdeaInvariantSet")
 
     handoff = expansion_packet["decision_node_handoff"]
     if handoff["status"] != "READY" or handoff.get("blockers"):
         raise IdeaOSError("expansion packet does not declare a clean decision-node handoff")
 
-    # Re-establish gate authority. The checks above prove the receipt is well-formed
-    # and describes this packet; only this proves the runtime gate actually issued it.
+    # Recompute the whole receipt. A structurally valid READY receipt is not authority.
     recomputed = gate_expansion(expansion_packet)
     if expansion_gate_receipt != recomputed:
         if recomputed["status"] != "READY":
             raise IdeaOSError(
-                "expansion gate does not authorize this packet; the supplied receipt "
-                "was not issued by the gate. Recomputed blockers: "
+                "expansion gate does not authorize this packet; recomputed blockers: "
                 + ", ".join(recomputed["blockers"])
             )
         raise IdeaOSError(
-            "supplied ExpansionGateReceipt differs from the receipt the expansion gate "
-            "issues for this packet; it was not produced by this gate policy"
+            "supplied ExpansionGateReceipt differs from the receipt the current gate policy issues"
         )
 
     output = {
-        "schema": "ideaos.decision-node-input/v3",
+        "schema": "ideaos.decision-node-input/v4",
         "expansion_packet": expansion_packet,
         "expansion_gate_receipt": expansion_gate_receipt,
         "decision_context": decision_context,
+        "authority_bindings": {
+            "expansion_packet_digest": actual_digest,
+            "expansion_gate_receipt_digest": semantic_digest(expansion_gate_receipt),
+            "invariant_set_digest": invariant_set_digest,
+            "gate_policy_digest": expansion_gate_receipt["gate_policy_digest"],
+            "harvest_policy_digest": expansion_gate_receipt["harvest_policy_digest"],
+        },
     }
     validate(output, "decision_node_input.schema.json")
     return output

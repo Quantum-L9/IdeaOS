@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/idea_outcome_signal_packet.schema.json",
+  "title": "IdeaOutcomeSignalPacket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "idea_id",
+    "execution_packet_digest",
+    "execution_admission_digest",
+    "execution_result",
+    "expected_outcomes",
+    "observed_outcomes",
+    "runtime_delta_evidence_refs",
+    "improvement_claim_status",
+    "epistemic_class",
+    "authority_class",
+    "canonical_write_authority",
+    "recommended_consumer",
+    "input_digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ideaos.idea-outcome-signal-packet/v1"
+    },
+    "idea_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_packet_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "execution_admission_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "execution_result": {
+      "enum": [
+        "SUCCEEDED",
+        "FAILED",
+        "PARTIAL",
+        "ROLLED_BACK",
+        "UNKNOWN"
+      ]
+    },
+    "expected_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observed_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtime_delta_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "improvement_claim_status": {
+      "enum": [
+        "BLOCKED_MISSING_RUNTIME_DELTA",
+        "EVIDENCED_CANDIDATE",
+        "NOT_CLAIMED"
+      ]
+    },
+    "epistemic_class": {
+      "const": "DERIVED_MEASUREMENT"
+    },
+    "authority_class": {
+      "const": "ADVISORY"
+    },
+    "canonical_write_authority": {
+      "const": false
+    },
+    "recommended_consumer": {
+      "const": "l9-meta-injector -> l9-constellation-topology"
+    },
+    "input_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}
