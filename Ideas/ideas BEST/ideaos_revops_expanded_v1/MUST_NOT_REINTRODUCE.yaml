@@ -1,0 +1,13 @@
+schema: l9.revops.negative-architecture/v2
+forbidden_or_non_authoritative:
+- direct EIE->CEG HTTP client
+- direct l9-revops Neo4j driver
+- local generic score_and_rank engine
+- local generic research/inference LLM brain
+- local PacketEnvelope/TransportPacket reimplementation
+- A2A bus as internal Constellation router
+- Graphiti or MCP memory as default constitutional memory
+- Celery/Redis as cross-node orchestration authority
+- dynamic exec of donor YAML logic
+- fabricated .com domain derivation
+- Cypher execution graph as required runtime architecture

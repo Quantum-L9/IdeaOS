@@ -1,0 +1,186 @@
+schema: l9.revops.inference-rule-disposition/v2
+current_EIE_constraint: current rule_engine assigns literal value_expr; it does not evaluate arbitrary computation expressions
+rules:
+- id: contact_email_domain
+  inputs:
+  - contact_email
+  output: contact_email_domain
+  class: safe_transform
+  owner: EIE or source-normalization
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: contact_full_name
+  inputs:
+  - contact_first_name
+  - contact_last_name
+  output: contact_full_name
+  class: safe_transform
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: contact_level
+  inputs:
+  - contact_title
+  output: contact_level
+  class: classification_heuristic
+  owner: EIE
+  disposition: PORT_AS_PROVISIONAL_RULES
+  confidence_required: 0.7
+- id: contact_function
+  inputs:
+  - contact_title
+  - contact_department
+  output: contact_function
+  class: classification_heuristic
+  owner: EIE
+  disposition: PORT_AS_PROVISIONAL_RULES
+- id: contact_seniority
+  inputs:
+  - contact_title
+  output: contact_seniority
+  class: classification_heuristic
+  owner: EIE
+  disposition: PORT_AS_PROVISIONAL_RULES
+- id: contact_is_decision_maker
+  inputs:
+  - contact_level
+  output: contact_is_decision_maker
+  class: classification_heuristic
+  owner: EIE
+  disposition: PORT_AS_PROVISIONAL_RULES
+  notes: decision role should later incorporate graph/behavior evidence
+- id: company_domain_guess
+  inputs:
+  - company_name
+  output: company_domain
+  class: fabrication
+  owner: none
+  disposition: REJECT
+- id: account_domain_guess
+  inputs:
+  - account_name
+  output: account_domain
+  class: fabrication
+  owner: none
+  disposition: REJECT
+- id: employee_range
+  inputs:
+  - employee_count
+  output: employee_range
+  class: deterministic_bucket
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: revenue_range
+  inputs:
+  - annual_revenue
+  output: revenue_range
+  class: deterministic_bucket
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: company_is_public
+  inputs:
+  - company_ticker_symbol
+  output: company_is_public
+  class: deterministic_transform
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: company_age_years
+  inputs:
+  - company_founded_year
+  output: company_age_years
+  class: temporal_computation
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: company_vertical
+  inputs:
+  - company_industry
+  output: company_vertical
+  class: classification_heuristic
+  owner: EIE
+  disposition: PORT_AS_PROVISIONAL_RULES
+- id: account_mrr
+  inputs:
+  - account_arr
+  output: account_mrr
+  class: arithmetic
+  owner: EIE/source-normalization
+  disposition: QUALIFY_UNIT_SEMANTICS_THEN_IMPLEMENT
+- id: account_segment
+  inputs:
+  - account_arr
+  - employee_count
+  output: account_segment
+  class: business_heuristic
+  owner: EIE
+  disposition: PROVISIONAL_CALIBRATE
+- id: account_days_to_renewal
+  inputs:
+  - account_contract_renewal_date
+  output: account_days_to_renewal
+  class: temporal_computation
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: opportunity_days_to_close
+  inputs:
+  - opportunity_close_date
+  output: opportunity_days_to_close
+  class: temporal_computation
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: opportunity_age_days
+  inputs:
+  - opportunity_created_date
+  output: opportunity_age_days
+  class: temporal_computation
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: opportunity_days_since_activity
+  inputs:
+  - opportunity_last_activity_date
+  output: opportunity_days_since_activity
+  class: temporal_computation
+  owner: EIE
+  disposition: IMPLEMENT_WITH_SAFE_TRANSFORM
+- id: opportunity_stage_number
+  inputs:
+  - opportunity_stage
+  output: opportunity_stage_number
+  class: source_taxonomy_mapping
+  owner: source-adapter/EIE
+  disposition: VERIFY_STAGE_TAXONOMY
+- id: opportunity_arr
+  inputs:
+  - opportunity_amount
+  output: opportunity_arr
+  class: unit_semantics
+  owner: source-adapter/EIE
+  disposition: QUALIFICATION_REQUIRED
+- id: opportunity_is_stalled
+  inputs:
+  - opportunity_days_since_activity
+  - opportunity_age_days
+  output: opportunity_is_stalled
+  class: business_heuristic
+  owner: CEG scoring or EIE evidence
+  disposition: PROVISIONAL_CALIBRATE
+- id: opportunity_risk_score
+  inputs:
+  - opportunity_engagement_score
+  - opportunity_age_days
+  - opportunity_days_since_activity
+  output: opportunity_risk_score
+  class: scoring_heuristic
+  owner: CEG preferred
+  disposition: MOVE_TO_CEG_PROVISIONAL_SCORING
+- id: opportunity_is_at_risk
+  inputs:
+  - opportunity_risk_score
+  output: opportunity_is_at_risk
+  class: threshold_heuristic
+  owner: CEG/EIE
+  disposition: PROVISIONAL_CALIBRATE
+- id: opportunity_forecast_category
+  inputs:
+  - opportunity_probability
+  output: opportunity_forecast_category
+  class: business_policy_mapping
+  owner: source-policy/l9-revops
+  disposition: VERIFY_POLICY

@@ -1,0 +1,42 @@
+schema: l9.revops.decision-trace/v1
+required:
+- trace_id
+- tenant
+- play_id
+- play_version
+- packet_lineage
+- trigger
+- subject
+- evidence
+- eie
+- ceg
+- eligibility
+- suppressions
+- autonomy
+- approval
+- actions
+- verification
+- outcomes
+- timestamps
+- component_versions
+eie:
+- fields_used
+- confidence_by_field
+- provenance_refs
+- unknowns
+- requested_followups
+ceg:
+- match_direction
+- failed_gates
+- dimension_scores
+- rank
+- default_weight_version
+- learned_weight_version
+- missing_evidence
+- explanation
+decision:
+- selected_action
+- reason_codes
+- alternatives_considered
+immutability: append-only decision history; corrections create a new revision linked
+  to the prior trace

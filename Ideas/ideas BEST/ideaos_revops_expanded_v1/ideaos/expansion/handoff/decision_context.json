@@ -1,0 +1,24 @@
+{
+  "authority_rules": [
+    "Explicit current user intent and Phase 1 lock outrank prior proposals.",
+    "Current EIE, CEG and Gate repository contracts outrank historical donor topology.",
+    "Source systems remain authoritative for business records.",
+    "Predictions may be probabilistic; decisions and execution must be reproducible.",
+    "Donor evidence is not authority.",
+    "Unknown rather than invention."
+  ],
+  "constraints": [
+    "Phase 1 consumer is cryptoxdog/IB-Odoo_19.",
+    "Phase 1 autonomy is OBSERVE_ONLY.",
+    "No direct peer URLs or direct graph-driver ownership in l9-revops.",
+    "No final investment/business decision is made by the expander.",
+    "No implementation plan is authorized by this expansion artifact.",
+    "No full CRM replacement, graph workflow runtime or LLM policy authority."
+  ],
+  "capability_refs": [
+    "EIE: enrichment, inference, confidence, provenance, schema discovery and convergence",
+    "CEG: graph ontology, Cypher gates/traversal, ranking, outcome learning and action graph extension",
+    "Gate SDK: inter-node routing and packet lineage",
+    "l9-revops: play lifecycle, policy admission, approval, idempotent side effects and outcome capture"
+  ]
+}

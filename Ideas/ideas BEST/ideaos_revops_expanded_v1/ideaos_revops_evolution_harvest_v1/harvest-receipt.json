@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "errors": [],
+      "id": "harvest_schema_evidence_portability_authority_closure",
+      "status": "PASS"
+    }
+  ],
+  "outputs": [
+    "harvest.json"
+  ],
+  "request_id": "revops-evolution-to-ideaos-2026-09-08",
+  "status": "PASS",
+  "unknowns": [
+    "Whether learning closure should be a new canonical lifecycle stage, an optional post-execution operation, or an external retrospective workflow; the harvest proves the semantic need, not the final topology.",
+    "Whether the invariant register belongs in the core expansion packet schema or as an optional referenced artifact for complex ideas.",
+    "Whether IdeaOS should natively accept conversation exports or require callers to normalize conversation evidence before intake; privacy and source identity require a separate design decision.",
+    "How much confidence metadata belongs in core schemas before complexity outweighs value; categorical evidence states must remain authoritative.",
+    "Whether liquidity optimization should be a core commercial-idea protocol or a decision-node extension triggered only by explicit commercialization intent."
+  ]
+}

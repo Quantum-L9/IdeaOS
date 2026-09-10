@@ -1,0 +1,17 @@
+schema: l9.ideaos.harvest-receipt/v2
+artifact_id: l9-revops-full-harvest-v2.1
+status: READY
+donor_files_accounted_for: 44
+donor_files_semantically_unique: 42
+duplicate_donor_files: 2
+authority_conflicts_resolved: true
+unresolved_critical_blockers: []
+known_downstream_qualifications:
+- validate EIE RevOps spec against current loader/tests
+- validate CEG RevOps domain spec with current domain validator/contract scanner
+- resolve current communications capability owner
+- resolve approved Gate_SDK version pin
+- execute IB-Odoo_19 pilot in OBSERVE_ONLY before promoting autonomy
+next_stage: include in final IdeaOS pack / downstream Foundry or implementation planning
+consumer_examples_added: 1
+first_live_pilot: examples/IB-Odoo_19/spec.yaml

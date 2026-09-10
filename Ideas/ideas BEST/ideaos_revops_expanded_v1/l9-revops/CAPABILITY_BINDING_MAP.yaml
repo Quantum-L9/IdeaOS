@@ -1,0 +1,96 @@
+schema: l9.revops.capability-binding/v2
+law: playbooks compile semantic capabilities; implementation target is resolved at runtime/build time through current Constellation
+  authority
+bindings:
+- historical_action: research_company
+  semantic_capability: eie.enrich_or_converge
+  owner: EIE
+  gate_action:
+  - enrich
+  - converge
+- historical_action: claude_analyze
+  semantic_capability: eie.infer_structured_evidence
+  owner: EIE
+  gate_action:
+  - enrich
+  - converge
+  exception: l9-revops may use local rendering/generation only for presentation content it owns
+- historical_action: deal_risk_evaluate
+  semantic_capability: eie.deal_risk_evidence
+  owner: EIE
+  gate_action:
+  - enrich
+  - converge
+- historical_action: champion_detect
+  semantic_capability: eie.stakeholder_inference + ceg.graph_context
+  owner: EIE+CEG
+  gate_action:
+  - converge
+  - match
+- historical_action: score_and_rank
+  semantic_capability: ceg.rank
+  owner: CEG
+  gate_action:
+  - match
+- historical_action: sort
+  semantic_capability: ceg.rank_or_local_presentation_sort
+  owner: CEG or l9-revops
+  rule: business ranking => CEG; display-only sorting => l9-revops
+- historical_action: filter
+  semantic_capability: ceg.gate_or_local_policy_filter
+  owner: CEG or l9-revops
+  rule: match eligibility => CEG; workflow policy/suppression => l9-revops
+- historical_action: query_neo4j
+  semantic_capability: ceg.semantic_operation
+  owner: CEG
+  disposition: FORBIDDEN_DIRECT
+- historical_action: graphiti_add_episode
+  semantic_capability: approved_context_or_outcome_capability
+  owner: resolve_current_owner
+  disposition: NO_DEFAULT_AUTHORITY
+- historical_action: mcp_memory_store
+  semantic_capability: approved_context_or_outcome_capability
+  owner: resolve_current_owner
+  disposition: NO_DEFAULT_AUTHORITY
+- historical_action: query_graphiti
+  semantic_capability: approved_context_capability
+  owner: resolve_current_owner
+  disposition: NO_DEFAULT_AUTHORITY
+- historical_action: query_mcp_memory
+  semantic_capability: approved_context_capability
+  owner: resolve_current_owner
+  disposition: NO_DEFAULT_AUTHORITY
+- historical_action: odoo_api_call
+  semantic_capability: source.crm.read_or_write
+  owner: source_adapter
+  rule: all mutations sequenced by l9-revops; enrichment writeback may use EIE current writeback seam where appropriate
+- historical_action: create_approval_batch
+  semantic_capability: revops.approval.request
+  owner: l9-revops
+- historical_action: render_template
+  semantic_capability: revops.presentation.render
+  owner: l9-revops
+- historical_action: telegram_send
+  semantic_capability: communications.notify
+  owner: resolved communications capability
+- historical_action: eaia_send_email
+  semantic_capability: communications.send_email
+  owner: resolved communications capability
+- historical_action: calculate
+  semantic_capability: revops.deterministic_compute_or_ceg_score
+  owner: l9-revops/CEG
+  rule: ranking/scoring belongs to CEG
+- historical_action: aggregate
+  semantic_capability: revops.deterministic_aggregate
+  owner: l9-revops
+- historical_action: conditional
+  semantic_capability: revops.policy.evaluate
+  owner: l9-revops
+- historical_action: for_each_lead
+  semantic_capability: revops.map_entities
+  owner: l9-revops
+  rule: child intelligence calls still route through Gate
+- historical_action: generate_outreach
+  semantic_capability: revops.outreach.compose
+  owner: l9-revops
+  rule: must consume EIE/CEG evidence; composition is not a second intelligence authority

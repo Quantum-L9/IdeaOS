@@ -1,0 +1,112 @@
+schema_version: l9.revops.playbook/v2
+id: pipeline-review
+version: 2.0.0-harvest
+description: Ranked, evidence-aware review of active pipeline.
+triggers:
+- text: pipeline review
+- text: show me the pipeline
+- text: active deals
+autonomy:
+  initial: AUTO_EXECUTE
+  protected_steps: []
+admission:
+  requires:
+  - tenant_authorized
+  - source_credentials_ready
+  - Gate SDK healthy
+suppression:
+  applies_to_outbound_customer_contact: false
+steps:
+- id: fetch_active_deals
+  capability: source.crm.pipeline.read
+  owner: source_adapter
+  side_effect: false
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: converge_deal_evidence
+  capability: eie.converge
+  owner: EIE
+  side_effect: false
+  timeout_ms: 30000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: rank_deals
+  capability: ceg.match
+  owner: CEG
+  side_effect: false
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: render_report
+  capability: revops.presentation.render
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 5000
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: notify_operator
+  capability: communications.notify
+  owner: communications_capability
+  side_effect: true
+  timeout_ms: 8000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+transitions:
+- from: fetch_active_deals
+  on_success: converge_deal_evidence
+  on_fail: failed
+  on_timeout: failed
+- from: converge_deal_evidence
+  on_success: rank_deals
+  on_fail: failed
+  on_timeout: failed
+- from: rank_deals
+  on_success: render_report
+  on_fail: failed
+- from: render_report
+  on_success: notify_operator
+  on_fail: failed
+- from: notify_operator
+  on_success: completed
+  on_fail: failed
+terminals:
+- id: completed
+  outcome: COMPLETED
+- id: failed
+  outcome: FAILED
+- id: cancelled
+  outcome: CANCELLED
+- id: blocked
+  outcome: BLOCKED
+donor_trace:
+- fetch_active_deals
+- score_deals
+- rank_deals
+- format_report
+- send_to_telegram

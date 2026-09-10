@@ -1,0 +1,274 @@
+schema_version: l9.revops.consumer-domain/v1
+id: scrap-management-plasticos
+name: Scrap Management / PlasticOS RevOps
+version: 1.0.0-example
+status: READY_FOR_FIRST_PILOT
+purpose: Concrete consumer-domain configuration for l9-revops using cryptoxdog/IB-Odoo_19 as the first live test target. Converts
+  the historical sm_revops module concept into current source-system, EIE, CEG, Gate, playbook and outcome bindings without
+  creating a second intelligence stack.
+source_lineage:
+  donor_file: source/sm_revops_original.yaml
+  donor_role: historical_business_semantics
+  authority_rule: live IB-Odoo_19 Staging model wins over historical x_* names and sm.transaction naming
+source_system:
+  type: odoo
+  major_version: 19
+  repository: cryptoxdog/IB-Odoo_19
+  branch: Staging
+  default_branch_verified: true
+  adapter_id: odoo.plasticos
+  source_of_record: true
+  write_policy: all mutations remain subject to Odoo model constraints, l9-revops autonomy policy, approvals, idempotency
+    and source permissions
+constellation_bindings:
+  transport:
+    owner: Gate_SDK + Constellation.Gate
+    rule: no peer URLs or direct graph driver
+  orchestrator:
+    owner: l9-revops
+  enrichment_inference:
+    owner: EIE
+    domain: revops
+  graph_rank_feedback:
+    owner: CEG
+    domain: revops
+  source_adapter:
+    owner: IB-Odoo_19 adapter surface
+autonomy:
+  initial_level: OBSERVE_ONLY
+  promotion_path:
+  - OBSERVE_ONLY
+  - RECOMMEND
+  - REQUIRE_APPROVAL
+  - BOUNDED_AUTO_EXECUTE
+  first_pilot_side_effects_allowed: false
+  protected_actions:
+  - transaction_close
+  - commission_rule_change
+  - commission_override_change
+  - commission_payout_confirm
+  - commission_payout_mark_paid
+  - invoice_or_bill_mutation
+  - customer_or_supplier_contact
+entity_bindings:
+- source_model: plasticos.transaction
+  semantic_entity: Opportunity
+  when: state not in [closed, cancelled]
+  identity: id
+  owner: user_id
+  stage: state
+  amount: revenue_total
+  is_open: true
+  related_accounts:
+    buyer: buyer_id
+    supplier: supplier_id
+    carrier: carrier_id
+  evidence_fields:
+  - gross_margin
+  - net_margin
+  - commission_amount
+  - compliance_status
+  - freight_chargebacks
+  - lightweight_penalties
+  - has_quality_claim
+  - weight_discrepancy_flagged
+  - supplier_confirmation_received
+  - supplier_confirmation_followup_count
+  - expected_pickup_date
+  - actual_pickup_date
+  - expected_delivery_date
+  - actual_delivery_date
+  - customer_invoice_id
+  - vendor_bill_ids
+  - freight_bill_ids
+- source_model: plasticos.transaction
+  semantic_entity: Outcome
+  when: state == closed
+  identity: id
+  outcome_signal: completed
+  value_field: net_margin
+  observed_at: write_date
+  feedback_features:
+  - gross_margin
+  - net_margin
+  - commission_amount
+  - freight_chargebacks
+  - lightweight_penalties
+  - has_quality_claim
+  - weight_discrepancy_flagged
+- source_model: res.users
+  semantic_entity: Rep
+  identity: id
+  active_field: active
+  source_fields:
+  - name
+  - default_commission_rate
+- source_model: res.partner
+  semantic_entity: Account
+  identity: id
+  roles:
+  - buyer
+  - supplier
+  - carrier
+- source_model: plasticos.commission.payout
+  semantic_entity: Outcome
+  identity: id
+  outcome_signal_map:
+    draft: commission_payout_draft
+    confirmed: commission_payout_confirmed
+    paid: commission_paid
+    cancelled: commission_payout_cancelled
+financial_truth:
+  owner: IB-Odoo_19
+  read_only_to_l9_revops_by_default: true
+  contracts:
+  - metric: revenue_total
+    source: plasticos.transaction.revenue_total
+    formula_authority: Odoo _compute_financials
+  - metric: purchase_cost_total
+    source: plasticos.transaction.purchase_cost_total
+    formula_authority: Odoo _compute_financials
+  - metric: freight_cost_total
+    source: plasticos.transaction.freight_cost_total
+    formula_authority: Odoo _compute_financials
+  - metric: other_expenses
+    source: plasticos.transaction.other_expenses
+  - metric: freight_chargebacks
+    source: plasticos.transaction.freight_chargebacks
+    upstream: resolved freight_chargeback claims when plasticos_claims installed
+  - metric: lightweight_penalties
+    source: plasticos.transaction.lightweight_penalties
+    upstream: resolved lightweight_penalty claims when plasticos_claims installed
+  - metric: gross_margin
+    source: plasticos.transaction.gross_margin
+    formula: revenue_total - purchase_cost_total - freight_cost_total - other_expenses + freight_chargebacks + lightweight_penalties
+  - metric: commission_amount
+    source: plasticos.transaction.commission_amount
+    formula_authority: plasticos.commission.service when plasticos_commission installed
+  - metric: net_margin
+    source: plasticos.transaction.net_margin
+    formula: gross_margin - commission_amount
+  verification_policy: l9-revops may independently recompute parity metrics for anomaly detection but must never substitute
+    its recomputation for Odoo source truth without an explicit repair workflow
+legacy_aliases:
+  x_sales_amount_total: revenue_total
+  x_purchase_cost_total: purchase_cost_total
+  x_freight_expense_total: freight_cost_total
+  x_other_expenses_total: other_expenses
+  x_freight_chargebacks_total: freight_chargebacks
+  x_lightweight_penalties_total: lightweight_penalties
+  x_sales_rep_id: user_id
+  x_gross_margin: gross_margin
+  x_commission_amount: commission_amount
+  x_company_net_profit: net_margin
+  x_default_commission_rate: default_commission_rate
+  x_commission_rate:
+    replacement: no single canonical live field
+    resolution: derive effective rate for analysis as commission_amount/gross_margin when gross_margin > 0; configuration
+      truth is locked amount -> override_pct -> rule -> ICP default -> 0
+    warning: historical spec used percentage semantics; current default_commission_rate/override_pct are fractional 0.0-1.0
+      values
+eie_profile:
+  domain: revops
+  primary_entities:
+  - Company
+  - Contact
+  - Account
+  - Opportunity
+  source_exact_fields:
+  - transaction financials
+  - states
+  - claims
+  - compliance
+  - commission state
+  enrich_when_missing_or_low_confidence:
+  - buyer/supplier firmographics
+  - stakeholder role
+  - account relationship context
+  - intent/engagement clues
+  - decision-maker/champion evidence
+  never_infer_as_source_truth:
+  - posted accounting amounts
+  - commission payout state
+  - closed transaction state
+  - invoice/bill posting state
+  convergence: source evidence -> EIE gap analysis -> targeted enrichment/inference -> Gate -> CEG ranking -> unresolved high-value
+    gaps -> EIE targeted pass -> converge or expose UNKNOWN
+ceg_profile:
+  domain: revops
+  match_direction: prioritize_opportunity
+  candidate_projection: open plasticos.transaction records -> Opportunity
+  rep_projection: res.users -> Rep
+  account_projection: buyer/supplier res.partner -> Account
+  outcome_projection: closed transactions and commission payout outcomes -> Outcome
+  ranking_objective: prioritize revenue attention, margin protection, closure readiness and follow-up using the generic RevOps
+    graph rather than local ranking code
+  hard_gates:
+  - source_record_exists
+  - tenant_authorized
+  - state_not_cancelled
+  - data_confidence_sufficient_for_requested_action
+  consumer_feature_hints:
+    readiness_score:
+    - compliance_status
+    - customer_invoice_id.state
+    - vendor_bill_ids.state
+    - load/state evidence
+    - supplier confirmation
+    risk_score:
+    - gross_margin < 0
+    - has_quality_claim
+    - weight_discrepancy_flagged
+    - supplier_not_ready state
+    - missing docs
+    - delivery delay
+    engagement_score:
+    - mail/activity evidence
+    - supplier confirmation response
+    - follow-up count
+    deal_momentum_score:
+    - state progression timestamps
+    - pickup/delivery progress
+    - invoice progression
+  rule: feature formulas are provisional until expressed/validated in current EIE/CEG contracts; this consumer spec does not
+    create a local score engine
+enabled_plays:
+- id: transaction-profitability-review
+  path: playbooks/transaction_profitability_review.yaml
+  initial: true
+- id: commission-payout-review
+  path: playbooks/commission_payout_review.yaml
+  initial: false
+- id: pipeline-review
+  path: ../../l9-revops/playbooks/pipeline_review.yaml
+  binding: open plasticos.transaction records
+- id: deal-close
+  path: ../../l9-revops/playbooks/deal_close.yaml
+  binding: plasticos.transaction.action_close
+  protected: true
+outcome_signals:
+- reviewed
+- margin_anomaly_confirmed
+- margin_anomaly_false_positive
+- claim_raised
+- claim_resolved
+- transaction_closed
+- commission_locked
+- commission_payout_confirmed
+- commission_paid
+- repeat_business
+first_pilot:
+  mode: OBSERVE_ONLY
+  playbook: transaction-profitability-review
+  target_repo: cryptoxdog/IB-Odoo_19
+  target_branch: Staging
+  minimum_dataset: 10 open or recently closed plasticos.transaction records with financial fields populated
+  success_criteria:
+  - 100% source-field mapping success for selected records
+  - gross_margin parity within 0.01 for records with complete inputs
+  - net_margin parity within 0.01
+  - no source mutations
+  - every recommendation has a decision trace
+  - CEG returns deterministic candidate ordering for identical evidence snapshot
+  - UNKNOWN is surfaced instead of fabricated missing evidence
+  - second identical execution creates zero duplicate side effects

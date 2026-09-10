@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "status": "draft_until_operator_discovery",
+  "objective": "prove_a_material_economic_delta_inside_a_real_cardone_revenue_workflow",
+  "requirements": {
+    "bounded_scope": true,
+    "measurable_baseline": "required",
+    "pre_registered_primary_metrics": "required",
+    "human_comparator": "preferred",
+    "outcome_observation": "required",
+    "economic_attribution": "required",
+    "data_rights": "required",
+    "stop_rules": "required",
+    "no_unbounded_autonomy": true,
+    "no_phase2_free_build": true
+  },
+  "live_execution_blockers": [
+    "exact_workflow_unknown",
+    "exact_operator_unknown",
+    "exact_data_surface_unknown",
+    "exact_baseline_unknown",
+    "exact_primary_metric_unknown",
+    "exact_success_threshold_unknown"
+  ]
+}

@@ -1,0 +1,46 @@
+schema: l9.revops.execution-contract/v1
+required_stages:
+- trigger
+- normalize
+- idempotency
+- intelligence
+- eligibility
+- suppression
+- autonomy
+- approval
+- action_plan
+- execute
+- verify
+- trace
+- outcome
+required_properties:
+  trigger:
+  - trigger_id
+  - trigger_type
+  - observed_at
+  - source
+  idempotency:
+  - business_key
+  - transport_key
+  intelligence:
+  - evidence_refs
+  - confidence_summary
+  - unknowns
+  decision:
+  - eligibility
+  - suppression
+  - autonomy_level
+  - approval_requirement
+  - selected_actions
+  execution:
+  - action_ids
+  - side_effect_verification
+  outcome:
+  - signals
+  - feedback_status
+invariants:
+- no_side_effect_before_policy
+- no_duplicate_side_effect_on_replay
+- suppression_is_traced
+- approval_is_persistent
+- outcome_feedback_is_attempted

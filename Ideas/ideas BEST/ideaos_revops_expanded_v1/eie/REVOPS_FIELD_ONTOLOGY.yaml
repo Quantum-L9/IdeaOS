@@ -1,0 +1,711 @@
+schema: l9.revops.field-ontology/v2
+authority: EIE owns evidence/enrichment/inference semantics; CEG owns ranking/scoring
+entities:
+  Company:
+    purpose: prospecting organization evidence
+    fields:
+    - name: company_id
+      type: string
+      required: false
+      status: integrate
+    - name: company_name
+      type: string
+      required: true
+      status: integrate
+      donor_difficulty: easy
+    - name: company_domain
+      type: string
+      required: true
+      status: replace_derivation_with_evidence
+      donor_difficulty: easy
+      derived_from:
+      - company_name
+      notes: donor .com fabrication rejected
+    - name: company_description
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      donor_source_hints:
+      - clearbit
+      - perplexity_sonar
+    - name: company_industry
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: company_sub_industry
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      donor_source_hints:
+      - zoominfo
+    - name: company_vertical
+      type: string
+      required: false
+      status: candidate_heuristic
+      donor_difficulty: medium
+      derived_from:
+      - company_industry
+    - name: company_type
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+    - name: company_ticker_symbol
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+    - name: company_is_public
+      type: bool
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      derived_from:
+      - company_ticker_symbol
+    - name: company_founded_year
+      type: int
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: company_age_years
+      type: int
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      derived_from:
+      - company_founded_year
+    - name: employee_count
+      type: int
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - zoominfo
+      - clearbit
+    - name: employee_range
+      type: string
+      required: false
+      status: integrate
+      derived_from:
+      - employee_count
+    - name: annual_revenue
+      type: int
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      donor_source_hints:
+      - zoominfo
+    - name: revenue_range
+      type: string
+      required: false
+      status: integrate
+      derived_from:
+      - annual_revenue
+    - name: company_funding_total
+      type: int
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      donor_source_hints:
+      - clearbit
+    - name: company_funding_stage
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - clearbit
+    - name: company_location_city
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: company_location_state
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: company_location_country
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: company_phone
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - zoominfo
+    - name: company_linkedin_url
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - apollo
+    - name: company_technologies
+      type: list
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      donor_source_hints:
+      - clearbit
+    - name: company_icp_score
+      type: float
+      required: false
+      status: ceg_or_eie_evidence_not_fact
+      donor_difficulty: hard
+    - name: company_intent_score
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      donor_source_hints:
+      - 6sense
+      - demandbase
+    - name: enrichment_timestamp
+      type: datetime
+      required: true
+      status: system_managed
+    - name: enrichment_sources_used
+      type: list
+      required: true
+      status: system_managed
+    - name: enrichment_quality_score
+      type: float
+      required: true
+      status: system_managed
+  Contact:
+    purpose: revenue stakeholder evidence
+    fields:
+    - name: contact_id
+      type: string
+      required: false
+      status: integrate
+    - name: contact_email
+      type: string
+      required: true
+      status: integrate
+      donor_difficulty: easy
+    - name: contact_email_domain
+      type: string
+      required: false
+      status: integrate
+      derived_from:
+      - contact_email
+    - name: contact_first_name
+      type: string
+      required: true
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: contact_last_name
+      type: string
+      required: true
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: contact_full_name
+      type: string
+      required: false
+      status: integrate
+      derived_from:
+      - contact_first_name
+      - contact_last_name
+    - name: contact_title
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+      - apollo
+    - name: contact_level
+      type: string
+      required: false
+      status: candidate_heuristic
+      derived_from:
+      - contact_title
+    - name: contact_department
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: contact_function
+      type: string
+      required: false
+      status: candidate_heuristic
+      derived_from:
+      - contact_title
+      - contact_department
+    - name: contact_seniority
+      type: string
+      required: false
+      status: candidate_heuristic
+      derived_from:
+      - contact_title
+    - name: contact_phone
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - zoominfo
+      - apollo
+    - name: contact_linkedin_url
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - apollo
+    - name: contact_location_city
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: contact_location_state
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: contact_location_country
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: contact_company_id
+      type: string
+      required: false
+      status: integrate
+    - name: contact_company_name
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: contact_company_domain
+      type: string
+      required: false
+      status: integrate
+      derived_from:
+      - contact_email
+    - name: contact_is_decision_maker
+      type: bool
+      required: false
+      status: candidate_heuristic
+      derived_from:
+      - contact_level
+    - name: contact_engagement_score
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: contact_intent_score
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: contact_days_since_activity
+      type: int
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: contact_owner_id
+      type: string
+      required: false
+      status: integrate
+    - name: enrichment_timestamp
+      type: datetime
+      required: true
+      status: system_managed
+    - name: enrichment_sources_used
+      type: list
+      required: true
+      status: system_managed
+    - name: enrichment_quality_score
+      type: float
+      required: true
+      status: system_managed
+  Account:
+    purpose: customer/prospect account lifecycle evidence
+    fields:
+    - name: account_id
+      type: string
+      required: false
+      status: integrate
+    - name: account_name
+      type: string
+      required: true
+      status: integrate
+      donor_difficulty: easy
+    - name: account_domain
+      type: string
+      required: true
+      status: replace_derivation_with_evidence
+      donor_difficulty: easy
+      derived_from:
+      - account_name
+      notes: donor .com fabrication rejected
+    - name: account_type
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: account_segment
+      type: string
+      required: false
+      status: candidate_heuristic
+      donor_difficulty: medium
+      derived_from:
+      - account_arr
+      - employee_count
+    - name: account_industry
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: account_sub_industry
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      donor_source_hints:
+      - zoominfo
+    - name: account_arr
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: account_mrr
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      derived_from:
+      - account_arr
+    - name: account_ltv
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: account_health_score
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: account_nrr
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: account_owner_id
+      type: string
+      required: false
+      status: integrate
+    - name: account_csm_id
+      type: string
+      required: false
+      status: integrate
+    - name: employee_count
+      type: int
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - zoominfo
+      - clearbit
+    - name: employee_range
+      type: string
+      required: false
+      status: integrate
+      derived_from:
+      - employee_count
+    - name: annual_revenue
+      type: int
+      required: false
+      status: integrate
+      donor_difficulty: hard
+      donor_source_hints:
+      - zoominfo
+    - name: account_location_city
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: account_location_state
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: account_location_country
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - zoominfo
+    - name: account_phone
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: medium
+      donor_source_hints:
+      - zoominfo
+    - name: account_linkedin_url
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+      donor_source_hints:
+      - clearbit
+      - apollo
+    - name: account_contract_start_date
+      type: date
+      required: false
+      status: integrate
+    - name: account_contract_renewal_date
+      type: date
+      required: false
+      status: integrate
+    - name: account_days_to_renewal
+      type: int
+      required: false
+      status: integrate
+      derived_from:
+      - account_contract_renewal_date
+    - name: account_product_usage_score
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: account_expansion_score
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: account_churn_risk_score
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: enrichment_timestamp
+      type: datetime
+      required: true
+      status: system_managed
+    - name: enrichment_sources_used
+      type: list
+      required: true
+      status: system_managed
+    - name: enrichment_quality_score
+      type: float
+      required: true
+      status: system_managed
+  Opportunity:
+    purpose: pipeline opportunity evidence
+    fields:
+    - name: opportunity_id
+      type: string
+      required: false
+      status: integrate
+    - name: opportunity_name
+      type: string
+      required: true
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_stage
+      type: string
+      required: true
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_stage_number
+      type: int
+      required: false
+      status: source_taxonomy_mapping
+      derived_from:
+      - opportunity_stage
+    - name: opportunity_amount
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_arr
+      type: float
+      required: false
+      status: qualification_required
+      donor_difficulty: easy
+      derived_from:
+      - opportunity_amount
+      notes: only valid when opportunity amount is ARR
+    - name: opportunity_probability
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_close_date
+      type: date
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_days_to_close
+      type: int
+      required: false
+      status: integrate
+      derived_from:
+      - opportunity_close_date
+    - name: opportunity_created_date
+      type: date
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_age_days
+      type: int
+      required: false
+      status: integrate
+      derived_from:
+      - opportunity_created_date
+    - name: opportunity_account_id
+      type: string
+      required: false
+      status: integrate
+    - name: opportunity_account_name
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_owner_id
+      type: string
+      required: false
+      status: integrate
+    - name: opportunity_owner_name
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_type
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_lead_source
+      type: string
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_last_activity_date
+      type: date
+      required: false
+      status: integrate
+      donor_difficulty: easy
+    - name: opportunity_days_since_activity
+      type: int
+      required: false
+      status: integrate
+      derived_from:
+      - opportunity_last_activity_date
+    - name: opportunity_engagement_score
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: opportunity_risk_score
+      type: float
+      required: false
+      status: candidate_heuristic
+      donor_difficulty: hard
+      derived_from:
+      - opportunity_engagement_score
+      - opportunity_age_days
+      - opportunity_days_since_activity
+    - name: opportunity_win_probability_ai
+      type: float
+      required: false
+      status: integrate
+      donor_difficulty: hard
+    - name: opportunity_is_stalled
+      type: bool
+      required: false
+      status: candidate_heuristic
+      derived_from:
+      - opportunity_days_since_activity
+      - opportunity_age_days
+    - name: opportunity_is_at_risk
+      type: bool
+      required: false
+      status: candidate_heuristic
+      derived_from:
+      - opportunity_risk_score
+    - name: opportunity_forecast_category
+      type: string
+      required: false
+      status: source_policy_mapping
+      derived_from:
+      - opportunity_probability
+    - name: enrichment_timestamp
+      type: datetime
+      required: true
+      status: system_managed
+    - name: enrichment_sources_used
+      type: list
+      required: true
+      status: system_managed
+    - name: enrichment_quality_score
+      type: float
+      required: true
+      status: system_managed
+field_count: 115
+provider_names_are_historical_hints_not_requirements: true

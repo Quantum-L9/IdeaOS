@@ -1,0 +1,43 @@
+schema: l9.revops.autonomy-policy/v1
+principle: Autonomy is earned per tenant x play x action class from verified outcomes;
+  it can expand and contract automatically.
+levels:
+- level: 0
+  name: observe
+  behavior: read/analyze only; no draft or write
+- level: 1
+  name: recommend
+  behavior: recommend action; human executes
+- level: 2
+  name: draft
+  behavior: prepare action/draft; human approves execution
+- level: 3
+  name: bounded_execute
+  behavior: auto-execute explicitly low-risk actions inside deterministic policy
+- level: 4
+  name: expanded_execute
+  behavior: auto-execute broader validated action set; material commercial actions
+    still gated
+promotion_evidence:
+- minimum_sample_size
+- error_rate_below_threshold
+- operator_trust
+- data_quality
+- no_security_incidents
+- measured_business_value
+circuit_breakers:
+- trigger: rolling_action_error_rate > 5%
+  action: downgrade affected action to human approval
+- trigger: critical data quality below tenant threshold
+  action: block autonomous material actions and request remediation
+- trigger: unauthorized data access or tenant isolation failure
+  action: immediate global stop for affected capability
+- trigger: revenue-impacting wrong pricing/terms/close action
+  action: suspend material-action autonomy pending audit
+- trigger: operator trust or customer satisfaction materially deteriorates
+  action: stop autonomy expansion and review workflow
+- trigger: connector health/dependency failure
+  action: fail closed or degrade to draft/recommend mode
+- trigger: cost budget exceeded
+  action: halt noncritical enrichment and request explicit budget increase
+never_promote_by_usage_alone: true

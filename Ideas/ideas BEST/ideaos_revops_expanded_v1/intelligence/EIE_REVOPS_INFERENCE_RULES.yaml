@@ -1,0 +1,121 @@
+inference_rules:
+- name: opportunity_value_band
+  requires:
+  - amount
+  min_confidence: 0.9
+  conditions:
+  - field: amount
+    operator: exists
+  produces:
+    value_band:
+      method: threshold
+      source_field: amount
+      thresholds:
+      - max: 10000
+        label: small
+      - max: 50000
+        label: mid
+      - max: 250000
+        label: large
+      default: strategic
+  confidence: 0.98
+- name: staleness_band
+  requires:
+  - days_since_last_activity
+  min_confidence: 0.9
+  conditions:
+  - field: days_since_last_activity
+    operator: exists
+  produces:
+    staleness_band:
+      method: threshold
+      source_field: days_since_last_activity
+      thresholds:
+      - max: 7
+        label: fresh
+      - max: 21
+        label: aging
+      - max: 45
+        label: stale
+      default: critical
+  confidence: 0.98
+- name: champion_class
+  requires:
+  - champion_strength
+  min_confidence: 0.7
+  conditions:
+  - field: champion_strength
+    operator: exists
+  produces:
+    champion_class:
+      method: threshold
+      source_field: champion_strength
+      thresholds:
+      - max: 0.35
+        label: none
+      - max: 0.65
+        label: weak
+      - max: 0.85
+        label: credible
+      default: strong
+  confidence: 0.9
+- name: stakeholder_coverage_band
+  requires:
+  - stakeholder_coverage_score
+  min_confidence: 0.7
+  conditions:
+  - field: stakeholder_coverage_score
+    operator: exists
+  produces:
+    stakeholder_coverage_band:
+      method: threshold
+      source_field: stakeholder_coverage_score
+      thresholds:
+      - max: 0.33
+        label: single_threaded
+      - max: 0.66
+        label: partial
+      - max: 0.85
+        label: covered
+      default: multi_threaded
+  confidence: 0.9
+- name: renewal_risk_band
+  requires:
+  - renewal_risk_score
+  min_confidence: 0.7
+  conditions:
+  - field: renewal_risk_score
+    operator: exists
+  produces:
+    renewal_risk_band:
+      method: threshold
+      source_field: renewal_risk_score
+      thresholds:
+      - max: 0.25
+        label: low
+      - max: 0.55
+        label: medium
+      - max: 0.75
+        label: high
+      default: critical
+  confidence: 0.88
+- name: expansion_readiness_band
+  requires:
+  - expansion_signal_score
+  min_confidence: 0.7
+  conditions:
+  - field: expansion_signal_score
+    operator: exists
+  produces:
+    expansion_readiness_band:
+      method: threshold
+      source_field: expansion_signal_score
+      thresholds:
+      - max: 0.4
+        label: low
+      - max: 0.7
+        label: watch
+      - max: 0.85
+        label: ready
+      default: high_priority
+  confidence: 0.88

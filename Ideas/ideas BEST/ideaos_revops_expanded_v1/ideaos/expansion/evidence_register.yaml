@@ -1,0 +1,39 @@
+idea_id: l9-revops
+evidence_register:
+- claim: Current IdeaOS expansion requires Dream, Invariant, Wedge and Proof plus
+    Wide, Deep, compounding loops, candidate dispositions and a validated decision-node
+    handoff.
+  evidence_state: VERIFIED
+  source_ref: github:Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647
+- claim: The source pack already locks the Action Graph, Bayesian belief contract,
+    five edge planes, DecisionSnapshot replay and the invariant that predictions may
+    be probabilistic while decisions and execution remain reproducible.
+  evidence_state: VERIFIED
+  source_ref: source-pack:l9_revops_full_harvest_v2_2.zip
+- claim: IB-Odoo_19 exposes transaction revenue, purchase/freight cost, recoveries,
+    gross margin, net margin, commission, claims, state and close preconditions suitable
+    for a truth-bearing first RevOps test.
+  evidence_state: VERIFIED
+  source_ref: github:cryptoxdog/IB-Odoo_19@7572940375fcf8691b36496c2c52a9d725d7e3ed
+- claim: Current EIE supports YAML-driven domain schemas, enrichment hints and deterministic
+    inference rules, making RevOps evidence acquisition and belief updates compatible
+    with the existing engine boundary.
+  evidence_state: VERIFIED
+  source_ref: github:Quantum-L9/Enrichment.Inference.Engine@main
+- claim: Current CEG domain specs support graph ontology, gates, scoring, feedback
+    loops and outcome signals, providing an existing substrate for RevOps graph reasoning
+    instead of a new graph engine.
+  evidence_state: VERIFIED
+  source_ref: github:Quantum-L9/Cognitive.Engine.Graphs@main
+- claim: Fortune 100 buyers will value replay and policy control enough to make them
+    a purchase differentiator.
+  evidence_state: HYPOTHESIS
+  source_ref: null
+- claim: Action-level tensor interaction models will outperform well-designed deterministic
+    and additive graph scoring after enough outcome data exists.
+  evidence_state: HYPOTHESIS
+  source_ref: null
+- claim: Cross-tenant priors can create defensibility without unacceptable privacy
+    or contractual risk.
+  evidence_state: UNKNOWN
+  source_ref: null

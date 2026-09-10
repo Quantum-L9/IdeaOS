@@ -1,0 +1,231 @@
+{
+  "pack": "L9_Surgical_Pitch_Grant_Cardone_Canonical_Idea_Pack_v4",
+  "file_count": 45,
+  "files": [
+    {
+      "path": "00_core/CANONICAL_LOCK.yaml",
+      "bytes": 912,
+      "sha256": "ba2a8ed0e2bde75880c22c015a4fc2ffa50c5bf053128ff91397ca70ec26b583"
+    },
+    {
+      "path": "00_core/EXECUTIVE_SYNTHESIS.md",
+      "bytes": 1186,
+      "sha256": "132e1b04db988ceaa1799f61d1fff190529bb4d7fa7fb3724fa37fd354ecde93"
+    },
+    {
+      "path": "00_core/ONE_PAGE_MAP.md",
+      "bytes": 793,
+      "sha256": "a1297ea4046fd4f8b2606a8873a4bbd0649ed5b3a26e38dcc242238e0e29e499"
+    },
+    {
+      "path": "01_reusable_doctrine/BESPOKE_ACQUISITION_EXPERIENCE_COMPILER.md",
+      "bytes": 1524,
+      "sha256": "a28314ec8c9336c1616b6e2fd6665fe379e8d574c84a5d52ef1847a95c6fb243"
+    },
+    {
+      "path": "01_reusable_doctrine/DECISION_FRICTION.md",
+      "bytes": 248,
+      "sha256": "5d3c594cfb458e2489ef62bdaeb7145e2eef6ab0371399dceb3a9d30875d8958"
+    },
+    {
+      "path": "01_reusable_doctrine/DISCLOSURE_LADDER.md",
+      "bytes": 541,
+      "sha256": "e1011a8c7175f09079d53e5225a6c52be8b141538757b8a5691999f65da8672d"
+    },
+    {
+      "path": "01_reusable_doctrine/SURGICAL_PITCH_DOCTRINE.md",
+      "bytes": 1192,
+      "sha256": "d3b9b3118716164561f5b61ce6248572a9adbb25d5c68e04d4310473cce78811"
+    },
+    {
+      "path": "01_reusable_doctrine/TARGET_SELECTION_MODEL.md",
+      "bytes": 543,
+      "sha256": "0e514c0d9fbb0bc0670735e0bce691db0b09d3ff03f858778b57fcac4ff09cfe"
+    },
+    {
+      "path": "02_grant_campaign/CARDONE_CHALLENGE.md",
+      "bytes": 615,
+      "sha256": "001fef50e2a321967e040ad7c56545db04010247fe6e8afa7c72e9bc252e65b8"
+    },
+    {
+      "path": "02_grant_campaign/FIRST_CONTACT_SEED.md",
+      "bytes": 701,
+      "sha256": "fbb56890970dc6f899aefb86723551744d2581c9dc6bae4e9e5454bc6e0f8f38"
+    },
+    {
+      "path": "02_grant_campaign/GRANT_RECIPIENT_STATE_PROGRAM.md",
+      "bytes": 362,
+      "sha256": "a44f92d1503a195776923c3765e36b6f5cc862b41cb56afd2e30785795566147"
+    },
+    {
+      "path": "02_grant_campaign/GRANT_THESIS.md",
+      "bytes": 674,
+      "sha256": "6a9933ce0855f10f6591138fd07670f7c822c685c90bfc32f02d8c1d408f71ab"
+    },
+    {
+      "path": "02_grant_campaign/PRINCIPAL_VS_OPERATOR.md",
+      "bytes": 443,
+      "sha256": "1876af8ba15bd1b2d775a05ae653a64e7139d3abf3fe7f06f487723b6cf756f7"
+    },
+    {
+      "path": "03_phase1_proof/HUMAN_VS_L9_LAB.md",
+      "bytes": 328,
+      "sha256": "85b09ebd3632548eec0528d6538282ddda0bcfd941bc9c198f88e20fb8906c09"
+    },
+    {
+      "path": "03_phase1_proof/PHASE1_DEFINITION.md",
+      "bytes": 652,
+      "sha256": "3f61e6ff0f10e4accfec237bdab2dabd93cb55c4bb1d5463fb18cce14e63775a"
+    },
+    {
+      "path": "03_phase1_proof/PHASE1_TO_PHASE2_CONVERSION.md",
+      "bytes": 301,
+      "sha256": "29ad71f8e814dde20141393fc5a7760aa79a3f47941918ce021ab66ef229e702"
+    },
+    {
+      "path": "03_phase1_proof/PROOF_CONTRACT.json",
+      "bytes": 774,
+      "sha256": "146d66b1c00aeff90bbf8ffd64a69ffefb18338ce87dbb63a14e38405934a740"
+    },
+    {
+      "path": "04_phase2_build/BUILD_ASK.md",
+      "bytes": 548,
+      "sha256": "174552b23742e39b240950322ba561e92b2040c6986e0f2afe274d200a7050c8"
+    },
+    {
+      "path": "04_phase2_build/PHASE2_VISION.md",
+      "bytes": 555,
+      "sha256": "92680f7347460355c954cb20b1d3791c30fd97a6f266b8bec15af3e712040d00"
+    },
+    {
+      "path": "04_phase2_build/YEAR_ONE_BUILD_MAP.md",
+      "bytes": 541,
+      "sha256": "09a224037cd981faddde9d4bd7c6273b3e7929ea2795fda4bc3906c5c4f69bb7"
+    },
+    {
+      "path": "05_deal_structure/FOUNDING_BUILD_PARTNER_STRUCTURE.md",
+      "bytes": 628,
+      "sha256": "da5ed7c8ea94d91ab169a5825b412a821b142a85bdd49afa350cbbd6d60f3b5d"
+    },
+    {
+      "path": "05_deal_structure/GOVERNANCE_MODEL.md",
+      "bytes": 569,
+      "sha256": "9785f5c2ea18ad55458622cdee6ae36c4e8078c5c832f1f63c09aad888842006"
+    },
+    {
+      "path": "05_deal_structure/NEGOTIATION_POSTURE.md",
+      "bytes": 871,
+      "sha256": "1a2cf6377d0462bf28c087695e9cdb8e544996a6988fb5308197a4de649f3653"
+    },
+    {
+      "path": "05_deal_structure/WHY_3_6M_IS_A_BARGAIN.md",
+      "bytes": 438,
+      "sha256": "a4e9c63267bbf7c5b2b1bd11a856b40cb1188c78a7b8aef4ed4fbc85764cf6ef"
+    },
+    {
+      "path": "06_ip_and_corporate/DATA_AND_LEARNING_RIGHTS.md",
+      "bytes": 462,
+      "sha256": "b26caa91e30290170d9e8f23a45fb41b43786756dc731246598015d8c1c6c787"
+    },
+    {
+      "path": "06_ip_and_corporate/FACTORY_APPLICATION_MODEL.md",
+      "bytes": 414,
+      "sha256": "c072cb2c6046983ddc895d299c95b154d9c04fe7277ff514079ae850df1b6a43"
+    },
+    {
+      "path": "06_ip_and_corporate/IP_BOUNDARY.md",
+      "bytes": 626,
+      "sha256": "9ed811a7b86dff4cb7b6a51e086d178c39e41c37282947de3efaa428c694535e"
+    },
+    {
+      "path": "07_measurement/ACQUISITION_DOSSIER_ACCUMULATION.md",
+      "bytes": 354,
+      "sha256": "692913d28974f779511b0999165735bb5de4e3286cb3c856f7e77b0d7fecc737"
+    },
+    {
+      "path": "07_measurement/ATTRIBUTION_LEDGER.md",
+      "bytes": 480,
+      "sha256": "56f400bcf08a9d2403f7db3169707c96e5e22517402e1791580a3dee08864f96"
+    },
+    {
+      "path": "07_measurement/MONTHLY_SCORECARD.md",
+      "bytes": 438,
+      "sha256": "aa4e07c46a2fe6cbd5d8130782f8b6c374c17c5551807e748d927d7c8798c48c"
+    },
+    {
+      "path": "08_salesforce_endgame/DOGFOOD_GROWTH_LOOP.md",
+      "bytes": 297,
+      "sha256": "971be9ffda127f88823df73d73b6219a23eadf6f06b3faa54ec2c6c433a8ad7a"
+    },
+    {
+      "path": "08_salesforce_endgame/SALESFORCE_1B_THESIS.md",
+      "bytes": 503,
+      "sha256": "123e9453a2cb9d78f1721b97373422b7bc3ec07d3acaacbd4b77fa32b338917b"
+    },
+    {
+      "path": "09_downstream_skill/OUTPUT_PACKAGE_SPEC.yaml",
+      "bytes": 430,
+      "sha256": "db790fa6ed322a974d6280be1ed6ef23400a545bc96cc2530ce93338922e8c3a"
+    },
+    {
+      "path": "09_downstream_skill/SKILL_PRODUCT_SPEC.md",
+      "bytes": 916,
+      "sha256": "d2fbe9cee4ed9fe2bcd462d9877f7d9914ada2e5b4085d664c78914246f0548d"
+    },
+    {
+      "path": "10_execution/CAMPAIGN_STATE_MACHINE.json",
+      "bytes": 290,
+      "sha256": "b840dea4eaeb91049d24673742d00bf744453b12e28c54a8e5bdf0398f352a6a"
+    },
+    {
+      "path": "10_execution/DO_NOT_DRIFT.md",
+      "bytes": 431,
+      "sha256": "a65c392482c1b4e185a217beed70f4acf43d41151862b421e19a39c21faad4be"
+    },
+    {
+      "path": "10_execution/NEXT_30_DAYS.md",
+      "bytes": 548,
+      "sha256": "7cee226687488421b50661c68d2f5b8b775a47ba4c5bd1dc803e059b66827b82"
+    },
+    {
+      "path": "10_execution/RED_TEAM.md",
+      "bytes": 539,
+      "sha256": "d892207dc1659f10d0d95c217c261b1ddffcf4cacf0480daa3cfd1a7bd731c16"
+    },
+    {
+      "path": "10_execution/UNKNOWN_REGISTER.md",
+      "bytes": 492,
+      "sha256": "a9d252c804c6261c9d06a833e28f39f529215d54fa26a11ffcccee57a2fefcc5"
+    },
+    {
+      "path": "11_machine/DEAL_TERMS.json",
+      "bytes": 788,
+      "sha256": "2ec7bc63c1c8bdb5064f4e2a62ddcdeac789ddb5dd99afe3a1d3bda919507dc3"
+    },
+    {
+      "path": "11_machine/IDEA_ROUTE.json",
+      "bytes": 405,
+      "sha256": "1bad75458e22accfcef6cfc4e7e7481fc0917e3634c76fd597295771f4d98df8"
+    },
+    {
+      "path": "11_machine/TRACEABILITY.yaml",
+      "bytes": 313,
+      "sha256": "a635411324b0589d8050439e095b61a94a6e59a518d3053cccace0c0cb5347e4"
+    },
+    {
+      "path": "11_machine/validate_pack.py",
+      "bytes": 1581,
+      "sha256": "93493ea29949f1d37d23900b8d7db8eb12efe88ccfd06939d70a4f546eb7c7bf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1043,
+      "sha256": "bdcfca6778281af6f402bbee1ef4e2dd9114e22195547e91bf6186e7a869172c"
+    },
+    {
+      "path": "VALIDATION_REPORT.md",
+      "bytes": 1310,
+      "sha256": "5d9033736b7a0c70241e261bd4822de8c8d44c3c42afc7c512623a8e7afa4705"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+schema: l9.ceg.revops-action-graph-extension-candidate/v1
+status: CURRENT_ARCHITECTURE_CANDIDATE
+owner: Cognitive.Engine.Graphs
+purpose: >
+  Extend RevOps ranking from entity prioritization to next-best-action ranking while
+  preserving CEG gate-then-score authority and l9-revops side-effect ownership.
+
+ontology_extension:
+  nodes:
+    - label: Action
+      role: candidate
+      matchdirection: prioritize_action
+      properties:
+        - {name: action_id, type: string, required: true}
+        - {name: action_type, type: string, required: true}
+        - {name: objective, type: string}
+        - {name: actor_id, type: string}
+        - {name: target_type, type: string}
+        - {name: target_id, type: string}
+        - {name: channel, type: string}
+        - {name: expected_outcome_probability, type: float}
+        - {name: expected_utility, type: float}
+        - {name: execution_cost, type: float}
+        - {name: risk_score, type: float}
+        - {name: confidence, type: float}
+        - {name: valid_until, type: datetime}
+    - label: Prediction
+      role: auxiliary
+      properties:
+        - {name: prediction_id, type: string, required: true}
+        - {name: target_metric, type: string}
+        - {name: value, type: float}
+        - {name: model_version, type: string}
+        - {name: confidence_envelope_ref, type: string}
+  edges:
+    - {type: CAN_PERFORM, from: Rep, to: Action, category: capability}
+    - {type: TARGETS_CONTACT, from: Action, to: Contact, category: action}
+    - {type: TARGETS_ACCOUNT, from: Action, to: Account, category: action}
+    - {type: ADVANCES_OPPORTUNITY, from: Action, to: Opportunity, category: action}
+    - {type: USES_SIGNAL, from: Action, to: Signal, category: evidence}
+    - {type: DERIVED_FROM_PREDICTION, from: Action, to: Prediction, category: evidence}
+    - {type: CONFLICTS_WITH, from: Action, to: Action, category: exclusion}
+    - {type: RESULTED_IN, from: Action, to: Outcome, category: outcome}
+
+matchdirection:
+  id: prioritize_action
+  query_entity: RevenueQuery
+  candidate: Action
+
+hard_gates:
+  required_semantics:
+    - target_is_active_and_eligible
+    - actor_has_authority
+    - no_suppression
+    - no_conflicting_active_action
+    - required_material_evidence_not_expired
+    - compliance_pass
+  rule: failed candidates receive no rank
+
+scoring_dimensions_candidate:
+  - name: expected_business_utility
+    conceptual_weight: 0.35
+  - name: expected_outcome_probability
+    conceptual_weight: 0.20
+  - name: relationship_timing_fit
+    conceptual_weight: 0.15
+  - name: graph_context_fit
+    conceptual_weight: 0.10
+  - name: urgency
+    conceptual_weight: 0.10
+  - name: confidence_quality
+    conceptual_weight: 0.10
+scoring_penalties_candidate:
+  - execution_cost
+  - compliance_risk
+  - uncertainty_penalty
+  - fatigue_or_contact_pressure
+
+learning:
+  bind_outcome_to:
+    - action_id
+    - decision_snapshot_id
+    - model_version
+    - scoring_weight_version
+    - playbook_version
+  optimize_for:
+    - opportunity_progression
+    - gross_margin
+    - net_margin
+    - payment_recovery
+    - renewal
+    - expansion
+  prohibit:
+    - engagement_only_objective
+    - outcome_backfill_without_original_snapshot
+
+qualification:
+  - must_be_rendered_into_current_CEG_DomainSpec_schema_before_merge
+  - all_computations_must_exist_in_current_CEG_DSL_or_receive_explicit_extension
+  - scoring_weights_must_be_calibrated_and_sum_per_matchdirection_as_required_by_current_validator

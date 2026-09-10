@@ -1,0 +1,83 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: l9.revops.playbook/v2
+title: L9 RevOps Semantic Playbook
+type: object
+required:
+- schema_version
+- id
+- version
+- triggers
+- steps
+- transitions
+- terminals
+properties:
+  schema_version:
+    const: l9.revops.playbook/v2
+  id:
+    type: string
+  version:
+    type: string
+  description:
+    type: string
+  autonomy:
+    type: object
+  admission:
+    type: object
+  suppression:
+    type: object
+  triggers:
+    type: array
+    items:
+      type: object
+  steps:
+    type: array
+    items:
+      type: object
+      required:
+      - id
+      - capability
+      - owner
+      - side_effect
+      - retry
+      - idempotency
+      properties:
+        id:
+          type: string
+        capability:
+          type: string
+        owner:
+          type: string
+        side_effect:
+          type: boolean
+        timeout_ms:
+          type: integer
+          minimum: 0
+        retry:
+          type: object
+          required:
+          - max_attempts
+          - on_exhausted
+        idempotency:
+          type: object
+          required:
+          - required
+        approval:
+          type: object
+        compensation:
+          type:
+          - object
+          - 'null'
+  transitions:
+    type: array
+    items:
+      type: object
+      required:
+      - from
+  terminals:
+    type: array
+    items:
+      type: object
+      required:
+      - id
+      - outcome
+additionalProperties: true

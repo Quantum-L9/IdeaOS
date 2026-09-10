@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "input_mode": "developed_idea",
+  "maturity": "converging",
+  "idea_kind": "hybrid",
+  "wedge_clarity": "partial",
+  "evidence_state": "partial",
+  "risk_class": "guarded",
+  "pack_requested": true,
+  "substrate_leverage": true,
+  "autonomous_actions": false,
+  "launch_or_operations": true,
+  "current_fact_dependency": true,
+  "promotion": "research_and_proof_before_build"
+}

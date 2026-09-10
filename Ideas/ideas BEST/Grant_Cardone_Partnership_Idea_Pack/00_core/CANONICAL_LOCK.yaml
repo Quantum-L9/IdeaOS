@@ -1,0 +1,32 @@
+version: 4
+status: canonical_idea_source
+locked:
+  qap_owns_l9: true
+  factory_products:
+    - Enrichment.Inference.Engine
+    - Cognitive.Engine.Graphs
+  phase1: bounded_proof_wedge
+  phase2: autonomous_revenue_operations
+  build_ask_monthly_usd: 300000
+  build_term_months: 12
+  build_total_usd: 3600000
+  per_deal_commission: false
+  economic_impact_tracking: true
+  revenueco_target_economics:
+    Igor: 0.50
+    Grant: 0.50
+  future_dilution: proportional_unless_mutually_agreed
+  product_technical_authority: Igor
+  factory_ip_transfer: false
+  strategic_buyer_thesis: Salesforce
+  strategic_exit_thesis_usd: 1000000000
+  first_contact: plant_seed_not_forest
+  acquisition_experience: bespoke_per_target
+unknowns:
+  - exact_legal_entity_names
+  - exact_phase1_wedge
+  - exact_cardone_operator
+  - exact_data_surface
+  - exact_trial_duration
+  - exact_success_thresholds
+  - exact_termination_cure_language

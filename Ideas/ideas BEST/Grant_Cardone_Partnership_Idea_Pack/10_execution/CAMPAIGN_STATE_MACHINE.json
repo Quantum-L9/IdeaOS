@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "states": [
+    "TARGETING",
+    "ACCESS",
+    "SEED",
+    "DISCOVERY",
+    "PROOF_DESIGN",
+    "PROOF",
+    "CONVERSION",
+    "BUILD",
+    "EXPANSION",
+    "STRATEGIC"
+  ],
+  "current_state": "ACCESS",
+  "next_gate": "credible_access_path_and_exact_operator_surface"
+}

@@ -1,0 +1,47 @@
+schema: l9.revops.service-convergence/v1
+mappings:
+- old: ENRICH
+  current_owner: EIE
+  disposition: reuse
+- old: GRAPH
+  current_owner: CEG
+  disposition: reuse
+- old: SCORE
+  current_owner: CEG domain scoring
+  disposition: absorb
+- old: ROUTE
+  current_owner: CEG ranking + l9-revops assignment execution
+  disposition: split
+- old: FORECAST
+  current_owner: CEG intelligence + l9-revops workflow; specialize later if justified
+  disposition: sequence
+- old: SIGNAL
+  current_owner: l9-revops trigger normalization + EIE/CEG interpretation
+  disposition: split
+- old: HEALTH
+  current_owner: EIE/CEG readiness + existing observability
+  disposition: absorb
+- old: HANDOFF
+  current_owner: l9-revops play
+  disposition: absorb
+- old: OUTREACH
+  current_owner: l9-revops play + sanctioned comms capability
+  disposition: absorb
+- old: NEGOTIATE
+  current_owner: l9-revops bounded play + approvals
+  disposition: sequence
+- old: CLOSE
+  current_owner: l9-revops bounded play + source-system adapter
+  disposition: absorb
+- old: ONBOARD
+  current_owner: l9-revops play initially
+  disposition: sequence
+- old: METRICS
+  current_owner: existing observability + RevOps metric definitions
+  disposition: absorb
+- old: INSIGHTS
+  current_owner: EIE inference + CEG graph/causal
+  disposition: absorb
+- old: TARGETING
+  current_owner: EIE discovery + CEG rank
+  disposition: absorb

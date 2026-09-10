@@ -1,0 +1,59 @@
+schema: l9.revops.authority-map/v1
+artifact: l9-revops
+authority_order:
+- owner: Constellation Gate + Gate_SDK
+  owns:
+  - TransportPacket
+  - routing
+  - packet signing/validation
+  - lineage
+  - Gate-only egress
+  - node runtime
+- owner: Enrichment.Inference.Engine
+  owns:
+  - enrichment
+  - research
+  - inference
+  - confidence
+  - uncertainty
+  - data hygiene
+  - gap targeting
+  - convergence enrichment
+- owner: Cognitive.Engine.Graphs
+  owns:
+  - Neo4j graph
+  - domain ontology
+  - matching
+  - gates
+  - scoring
+  - ranking
+  - GDS
+  - feedback learning
+  - causal/counterfactual
+  - entity resolution
+- owner: l9-revops
+  owns:
+  - RevOps play orchestration
+  - trigger normalization
+  - workflow state
+  - suppression
+  - approvals
+  - action plan
+  - outcome capture
+  - operator experience
+- owner: source systems
+  owns:
+  - authoritative CRM/ERP/billing/message business records
+forbidden_duplicate_owners:
+- local Neo4j graph driver in l9-revops
+- local generic score_and_rank engine
+- local generic LLM research/inference brain
+- local generic deal-risk model when EIE capability suffices
+- peer-to-peer HTTP node routing
+- local TransportPacket reimplementation
+- new A2A coordination bus for internal Constellation routing
+- generic shared memory/Graphiti authority duplicated inside l9-revops
+current_repo_refs:
+  Gate_SDK: https://github.com/Quantum-L9/Gate_SDK
+  EIE: https://github.com/Quantum-L9/Enrichment.Inference.Engine
+  CEG: https://github.com/Quantum-L9/Cognitive.Engine.Graphs

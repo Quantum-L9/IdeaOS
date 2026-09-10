@@ -1,0 +1,32 @@
+{
+  "status": "business_terms_blueprint",
+  "build": {
+    "monthly_usd": 300000,
+    "term_months": 12,
+    "planned_total_usd": 3600000
+  },
+  "operating_company_performance_economics": {
+    "commission": false,
+    "transaction_percentage": false,
+    "tracking_required": true
+  },
+  "revenueco": {
+    "igor_target": 0.5,
+    "grant_target": 0.5,
+    "future_dilution": "proportional unless mutually agreed",
+    "ordinary_product_technical_authority": "Igor",
+    "reserved_matters": "mutual"
+  },
+  "qap": {
+    "owns_l9": true,
+    "factory_ip_transferred": false,
+    "factory_products": [
+      "Enrichment.Inference.Engine",
+      "Cognitive.Engine.Graphs"
+    ]
+  },
+  "exit": {
+    "primary_strategic_buyer_thesis": "Salesforce",
+    "headline_target_usd": 1000000000
+  }
+}

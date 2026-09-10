@@ -1,0 +1,588 @@
+{
+  "schema": "l9.revops.ideaos-expanded-manifest/v1",
+  "idea_id": "l9-revops",
+  "source_baseline": "l9_revops_full_harvest_v2_2.zip",
+  "ideaos_commit": "11cf0c88a9962752955172c55a25d310815c1647",
+  "files": [
+    {
+      "path": "BENEFICIARY_PATCH_PLAN.yaml",
+      "bytes": 1461,
+      "sha256": "9f4f0fafe4434fb371f22abf32ea1aa1c1117c9bcf5b6ba098193b82fa1d1fdf"
+    },
+    {
+      "path": "FINAL_IDEA_PACK_INCLUDE.md",
+      "bytes": 1639,
+      "sha256": "86664195df9c454004db5c341360f6df48cc73ad4c1d3566991e7474e76ecd09"
+    },
+    {
+      "path": "HARVEST_MANIFEST.yaml",
+      "bytes": 3769,
+      "sha256": "86f61cbf48a000bb81f1a4a8840fae2fa98c65e38de220b75730c657047244ba"
+    },
+    {
+      "path": "IDEAOS_EXPANSION_RECEIPT.yaml",
+      "bytes": 552,
+      "sha256": "9b1e0037624bb3e2408466267e0fb4552865f814ed0853ec78dcd1e5e755c2c6"
+    },
+    {
+      "path": "IDEAOS_HARVEST_RECEIPT.yaml",
+      "bytes": 744,
+      "sha256": "238752a89af2567c83d70fe962ac7d47f3b9c96c262b0b992c9ffd3be79de397"
+    },
+    {
+      "path": "LOCKED_INVARIANTS.md",
+      "bytes": 4520,
+      "sha256": "056f8c1433c9ad971dc1b9f3e3961f30276b0bdd54bfa7bd70ba469a1a49fe32"
+    },
+    {
+      "path": "MUST_NOT_REINTRODUCE.yaml",
+      "bytes": 559,
+      "sha256": "9fef4d33f4879f6bfe4f4460704a2447da40de5e3f7e9cd5ec1a93058a361f25"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4081,
+      "sha256": "10ec0d835f4fa9049034cefbac64536b697b84d81d6ea13e35251bdf1e47ee84"
+    },
+    {
+      "path": "architecture/ACTION_GRAPH_CONTRACT.yaml",
+      "bytes": 4733,
+      "sha256": "9bd65dc5bf29ee2a1dd83180fdd6f674c0847408a6d76eefde78c70e5a1ad0bb"
+    },
+    {
+      "path": "ceg/CEG_REVOPS_DOMAIN_SPEC.yaml",
+      "bytes": 16602,
+      "sha256": "0dccd0c45964ac604fa666339d928a1a284348104ac5a775963dbb51f31673da"
+    },
+    {
+      "path": "ceg/REVOPS_ACTION_GRAPH_EXTENSION_CANDIDATE.yaml",
+      "bytes": 3475,
+      "sha256": "6ab861b18ea857c596865a1b685ddc3caab517b767288c719a11cf6f2791b4ec"
+    },
+    {
+      "path": "ceg/REVOPS_GRAPH_ACTION_OUTCOME_TAXONOMY_V3.yaml",
+      "bytes": 1366,
+      "sha256": "ff17181d999ec9fe6cfae369adc2da9d32db315b53f36d842ca912c57588d74c"
+    },
+    {
+      "path": "ceg/REVOPS_GRAPH_OUTCOME_TAXONOMY_V2.yaml",
+      "bytes": 1089,
+      "sha256": "cbed97827b929f45e7b6f5e24b6016980b1852823af3149e6ad81b7c0fb7a827"
+    },
+    {
+      "path": "current_authority/AUTHORITY_MAP.yaml",
+      "bytes": 1511,
+      "sha256": "053c29515107cdd5f6ad3d1f0f6e372a4355998067d78b614ee1625ba0c162bf"
+    },
+    {
+      "path": "current_authority/GATE_SDK_NODE_CONTRACT.md",
+      "bytes": 1143,
+      "sha256": "a8eac4093157cc1c33c94a1a8f9c34f71ece4452508bc2f88517f823c14a7da0"
+    },
+    {
+      "path": "current_authority/REVOPS_NODE_RESPONSIBILITY.md",
+      "bytes": 1145,
+      "sha256": "3b43ef27d2182308d3ec92f94dcc2a6aae38aaaa1f61e07942e905e85bd6cc40"
+    },
+    {
+      "path": "current_authority/SYSTEM_ARCHITECTURE.md",
+      "bytes": 2374,
+      "sha256": "f4e4a3b5b2cda719bebca81d24ca42b884f3fcbd95805fc1d66e10fadc9ecad4"
+    },
+    {
+      "path": "donors/DONOR_DEFECTS_AND_CAVEATS.md",
+      "bytes": 4514,
+      "sha256": "8892a8fd825563ecfdd4dc3cd51e081f13f01994d2511f15a60a96b979bcdd2e"
+    },
+    {
+      "path": "donors/DONOR_INVENTORY.yaml",
+      "bytes": 11104,
+      "sha256": "88b577f25ee698a2e159c61f487478e45324bf58d74c930845eafa9c34d62445"
+    },
+    {
+      "path": "eie/INFERENCE_RULE_DISPOSITION.yaml",
+      "bytes": 4869,
+      "sha256": "20b963e731484d38811fe07e46b6dd9198c4ed3cd51348aa885172595d941dc7"
+    },
+    {
+      "path": "eie/ODOO_SEMANTIC_MAPPING_CANDIDATE.yaml",
+      "bytes": 3075,
+      "sha256": "6feb2340a9fac14cbf5a096d8d15d181a8487952c1fcb16ed6a280621f59881f"
+    },
+    {
+      "path": "eie/REVOPS_ACQUISITION_METADATA.yaml",
+      "bytes": 1569,
+      "sha256": "918796b9a41580d5051b47dff44a18023c58d5b57a11e1ba19358d366308f134"
+    },
+    {
+      "path": "eie/REVOPS_EIE_DOMAIN_SPEC.yaml",
+      "bytes": 10886,
+      "sha256": "12e9e98a2119d99bfdd18d422392123a6afa92833e044fbf2595b2f4851dc9e3"
+    },
+    {
+      "path": "eie/REVOPS_FIELD_ONTOLOGY.yaml",
+      "bytes": 17541,
+      "sha256": "738a4328e731c525a534f0dc3a34a3be0214ad7e7bec8e1255b1ab6461128d91"
+    },
+    {
+      "path": "eie/REVOPS_QUALITY_READINESS_MODEL.yaml",
+      "bytes": 1217,
+      "sha256": "901215bf507150b3d855fbcf77caf497836a92a8ae6f3f7a1ed3f2bb2e0c8e51"
+    },
+    {
+      "path": "examples/IB-Odoo_19/ACCEPTANCE.yaml",
+      "bytes": 1371,
+      "sha256": "6be8c593cbf89b2300e3d958397d42b4abf53c70e5f6742646888c91fe33a4a8"
+    },
+    {
+      "path": "examples/IB-Odoo_19/README.md",
+      "bytes": 1741,
+      "sha256": "27efdace3ff688249f47da06d2d8edceccdcfe3a89f0604ad3843b31418d4ba8"
+    },
+    {
+      "path": "examples/IB-Odoo_19/action_graph_seed.yaml",
+      "bytes": 3026,
+      "sha256": "946eac5ffd106cc3b6c38e461665e3a4e078f497b3deac3f162ea122cf927381"
+    },
+    {
+      "path": "examples/IB-Odoo_19/playbooks/action_graph_observe_test.yaml",
+      "bytes": 1245,
+      "sha256": "10b3473a05f3aa956afa8336ddea1dd8f51078daf788af8c7c0a0e362dc7c183"
+    },
+    {
+      "path": "examples/IB-Odoo_19/playbooks/commission_payout_review.yaml",
+      "bytes": 2329,
+      "sha256": "108b4f73e14038f60e60f546b46952bb3eea8e1f965de248114b49ff152a14c7"
+    },
+    {
+      "path": "examples/IB-Odoo_19/playbooks/transaction_profitability_review.yaml",
+      "bytes": 3063,
+      "sha256": "07f1860461be5be88b94a880751846a944922189da010ae4eee9523326cf1b44"
+    },
+    {
+      "path": "examples/IB-Odoo_19/source/sm_revops_original.yaml",
+      "bytes": 5234,
+      "sha256": "c58cf164176102015424914562e4b8bbbe98614eb6429847dd0735a38bde1b21"
+    },
+    {
+      "path": "examples/IB-Odoo_19/source_mapping.yaml",
+      "bytes": 3080,
+      "sha256": "f3543aedd98c83cf3858a7ef2ede14bd0da9a789a180444e270269dfa1813779"
+    },
+    {
+      "path": "examples/IB-Odoo_19/spec.yaml",
+      "bytes": 9352,
+      "sha256": "68d155f4159b39c19e798bc9e737d7f4d82338494c30d9c96738f66b6303470f"
+    },
+    {
+      "path": "governance/ENTERPRISE_DECISION_REPLAY_CONTRACT.yaml",
+      "bytes": 1205,
+      "sha256": "2d56f156eb276afc4d64a61e66412667acaf3ce30ed7f5436d43eb277b37bf71"
+    },
+    {
+      "path": "governance/REPRODUCIBILITY_AND_DRIFT_CONTROL.md",
+      "bytes": 4279,
+      "sha256": "9fcc8b522ed54d5fc2fc61678006e067a1258e14af3ecd829a47b79bdc82b286"
+    },
+    {
+      "path": "harvest/SOURCE_HARVEST_MATRIX.yaml",
+      "bytes": 15185,
+      "sha256": "15ad15d53259ec286772bf46fb15efb1eef19a6707d67b85d98860fb43722b28"
+    },
+    {
+      "path": "ideaos/expansion/COMPOUNDING_LOOPS.md",
+      "bytes": 2469,
+      "sha256": "a4e3ed42519b1144682bf217ad711f7ebe5b3f009236e89b3f36cd8d155da50c"
+    },
+    {
+      "path": "ideaos/expansion/EXPANDED_DOSSIER.md",
+      "bytes": 29052,
+      "sha256": "25eabe4ff1a5f8931d9e72adf5b89c78a506a9cfeaa04e5dfe81a09d09a12da0"
+    },
+    {
+      "path": "ideaos/expansion/candidate_dispositions.yaml",
+      "bytes": 4279,
+      "sha256": "9ab76fc4f0780297b364fedf9be8dd77884ab85dc413dadb54ad2ab99710b7cc"
+    },
+    {
+      "path": "ideaos/expansion/evidence_register.yaml",
+      "bytes": 2108,
+      "sha256": "09f9a7025fd07276c1661b43ea541e50fe9309bc6c6092ed4027740b46a160c0"
+    },
+    {
+      "path": "ideaos/expansion/expansion_packet.json",
+      "bytes": 33405,
+      "sha256": "6ff5493d57231fc1a9a75672929692cabc4b0ae4ae95e5fa560f2064ea267777"
+    },
+    {
+      "path": "ideaos/expansion/gate/expansion_gate_receipt.json",
+      "bytes": 349,
+      "sha256": "bd39a8ff085f86947d7ba0270a8ef8d8605bd7508433e06bb795404409334645"
+    },
+    {
+      "path": "ideaos/expansion/handoff/decision_context.json",
+      "bytes": 1222,
+      "sha256": "5870745f07437ddd3acdfb6d7d3d9659fb3bec6957739c88a71fc9b07a32c274"
+    },
+    {
+      "path": "ideaos/expansion/handoff/decision_node_input_v3.json",
+      "bytes": 36405,
+      "sha256": "c4c3c6a49c696d55cfe6754bdc039aded018a1f84cd0fba73c6fb326e7202495"
+    },
+    {
+      "path": "ideaos/expansion/persona_effects.yaml",
+      "bytes": 1523,
+      "sha256": "100d739343a15953d73b0bcba4869edb44558f0020d535d2826bfe965f296b0b"
+    },
+    {
+      "path": "ideaos/expansion/substrate_assessment.yaml",
+      "bytes": 910,
+      "sha256": "f8da79b372cd5d2d5e3ba2513c44608ecc585721156eda4598f8ad309b84fdc7"
+    },
+    {
+      "path": "ideaos/expansion/unknowns.yaml",
+      "bytes": 2902,
+      "sha256": "54790c9af94221cf7a921ee8f1397d092f96f33e74d11534a22344c13c0fa07b"
+    },
+    {
+      "path": "ideaos/expansion/validation/VALIDATION_REPORT.md",
+      "bytes": 997,
+      "sha256": "610fb2f1cb9ba7d701d2b8c6cb502e76865b0bfa4af8eff2e6278db4df99a7c7"
+    },
+    {
+      "path": "ideaos/expansion/validation/validate_expansion_package.py",
+      "bytes": 2556,
+      "sha256": "c5b5c7bb1bf51eb8c0b63fd9b8735153143a773267e4fed8626113e1050b86c8"
+    },
+    {
+      "path": "intelligence/BAYESIAN_BELIEF_UPDATE_CONTRACT.md",
+      "bytes": 5275,
+      "sha256": "d30bceda8a544bf34ce3fd5ab6cd1d65d8b884cffa9dd6da8dc730ae1f94a01c"
+    },
+    {
+      "path": "intelligence/CEG_REVOPS_DOMAIN_SPEC.yaml",
+      "bytes": 16602,
+      "sha256": "0dccd0c45964ac604fa666339d928a1a284348104ac5a775963dbb51f31673da"
+    },
+    {
+      "path": "intelligence/CONFIDENCE_ENVELOPE.schema.yaml",
+      "bytes": 1998,
+      "sha256": "a1ff73f0a870cd36004a87d682862755588f1724b5ed9b3edd9205d3eb0629d5"
+    },
+    {
+      "path": "intelligence/EIE_CEG_CONVERGENCE_LOOP.md",
+      "bytes": 2176,
+      "sha256": "2e41ed1872df368cc0c4952a5101250c07c3ee5bc21c602d83c393b89e550f88"
+    },
+    {
+      "path": "intelligence/EIE_REVOPS_INFERENCE_RULES.yaml",
+      "bytes": 2604,
+      "sha256": "61c1b2b341464a3cdabfa9d7af5355535722d30721aaf48e7a61e956ae95d5ec"
+    },
+    {
+      "path": "intelligence/GRAPH_EDGE_OUTCOME_TAXONOMY.yaml",
+      "bytes": 2413,
+      "sha256": "fc7d0794f2428d09ffbd705916ee8ac95de4e3bb40ec23fe6bedc58bf9314557"
+    },
+    {
+      "path": "intelligence/REVOPS_ONTOLOGY.md",
+      "bytes": 1568,
+      "sha256": "e1364f6484696a6443c4de2e0fdd58207053a8cefe213b785835b037223b4f98"
+    },
+    {
+      "path": "intelligence/ROUTING_FACTORS.md",
+      "bytes": 1252,
+      "sha256": "03ead6c52a1dbe72676a73777bae653ded5e4fb12ba7b78603bcedb02a134230"
+    },
+    {
+      "path": "intelligence/SCHEMA_DISCOVERY_MECHANICS.md",
+      "bytes": 2205,
+      "sha256": "183e54cee2fc28ce654766111561232f29c144191259cdeb736cdc6e84940b4a"
+    },
+    {
+      "path": "intelligence/SCORING_DIMENSIONS.md",
+      "bytes": 1632,
+      "sha256": "fadda0deb7f4086b1237810f1a508fd35c797e55c83d47e97ed3ec229424604a"
+    },
+    {
+      "path": "l9-revops/APPROVAL_CONTRACT.md",
+      "bytes": 641,
+      "sha256": "fa035ab1c1dcfcc3304257f8b843d393464f147aaf84ff3fc0f01f464bed4c3b"
+    },
+    {
+      "path": "l9-revops/CAPABILITY_BINDING_MAP.yaml",
+      "bytes": 3512,
+      "sha256": "767a396cd34e944ae1dcb21ff39f8ef5651e39756cac7241e0cfac5b882c32c5"
+    },
+    {
+      "path": "l9-revops/COMPILER_ADMISSION_GATES.yaml",
+      "bytes": 1498,
+      "sha256": "3ba3affcb8a2ce07b28f5f9788c9f5ca81a9dbfff7dfc78390d23bf9317bd684"
+    },
+    {
+      "path": "l9-revops/DECISION_TRACE.schema.yaml",
+      "bytes": 952,
+      "sha256": "51cc7cb6c06f1fafd8295bba81179d1d8843e8e0066d14330f8562b1692bf086"
+    },
+    {
+      "path": "l9-revops/DECISION_TRACE_V3.schema.yaml",
+      "bytes": 1987,
+      "sha256": "a10bf4f77a38d00d9d5bfe1a6797694e3e67aaaf71fc548f4591a008ff72548e"
+    },
+    {
+      "path": "l9-revops/EXECUTION_PACK_HARVEST.md",
+      "bytes": 1480,
+      "sha256": "c73e3fa26ed8d283cceb8ba08737fb62733dced1b9a5e8a4a3290fe37054d008"
+    },
+    {
+      "path": "l9-revops/EXECUTION_STATE_MACHINE.yaml",
+      "bytes": 925,
+      "sha256": "8b98aaae79f2f9056a4dfd9e293986d7fc577e0a711e942c81dcb31375c4a702"
+    },
+    {
+      "path": "l9-revops/IDEMPOTENCY_CONTRACT.md",
+      "bytes": 1062,
+      "sha256": "9880bb0a449d7a25ed1e88b28b5977f93a0a9b492e60b9f74d5dc3119e043d08"
+    },
+    {
+      "path": "l9-revops/OBSERVABILITY_CONTRACT.yaml",
+      "bytes": 971,
+      "sha256": "b193f3051a3149e7ea6157710ee5edd4b387059925419758c297e5e9e128c9cc"
+    },
+    {
+      "path": "l9-revops/PLAYBOOK_DSL.schema.yaml",
+      "bytes": 1453,
+      "sha256": "34b20e4e407b483332705febbd0597e301e6929108d9bce4988227e13b58e689"
+    },
+    {
+      "path": "l9-revops/RETRY_COMPENSATION_CONTRACT.md",
+      "bytes": 1166,
+      "sha256": "919881dc5989c38d2b752a3bae8a7995a1bff2281939fe2c7d73b5b6cd608a5c"
+    },
+    {
+      "path": "l9-revops/playbooks/account_expansion.yaml",
+      "bytes": 2218,
+      "sha256": "fa7608cddec7bd652c7393854d0ba65708e72874550fce08e9426c82e6031aaa"
+    },
+    {
+      "path": "l9-revops/playbooks/daily_sales_brief.yaml",
+      "bytes": 2956,
+      "sha256": "ef35eb317944c92d5bf2784596f3c39d8621fffbefa745f455a06c799a5cbcaf"
+    },
+    {
+      "path": "l9-revops/playbooks/deal_close.yaml",
+      "bytes": 4364,
+      "sha256": "3bcf1aaea4c8c21385a13621aad63bce08adcd66ee160e5931c3d7d07ee8e8b2"
+    },
+    {
+      "path": "l9-revops/playbooks/follow_up_run.yaml",
+      "bytes": 3685,
+      "sha256": "ddde6cfab79dbe532617a10b2fc8a96be8ed13f15d27d0e9369a3e04c749b986"
+    },
+    {
+      "path": "l9-revops/playbooks/pipeline_review.yaml",
+      "bytes": 2478,
+      "sha256": "8ffaf29000929176d5524317450bedd3178743ba40ff35cafce5f37f7e7b5f84"
+    },
+    {
+      "path": "l9-revops/playbooks/post_call_log.yaml",
+      "bytes": 4080,
+      "sha256": "f85690f86223d86a245b2a4d166465238192b2068a46be58f96eadef23031457"
+    },
+    {
+      "path": "orchestration/APPROVAL_POLICY.yaml",
+      "bytes": 1035,
+      "sha256": "d0d08a0a18a5986f097c890146cd8f95e1e60949831a39f4111fc664d39848f4"
+    },
+    {
+      "path": "orchestration/DECISION_TRACE_CONTRACT.yaml",
+      "bytes": 686,
+      "sha256": "5613130d8511650e40b7a1fc342d9a956c054348395f749b8ea9b812d13a0075"
+    },
+    {
+      "path": "orchestration/EXECUTION_CONTRACT.yaml",
+      "bytes": 790,
+      "sha256": "983b879a442734890eef728c568191858182dc5a573a443d95f2b711b4781f24"
+    },
+    {
+      "path": "orchestration/IDEMPOTENCY.md",
+      "bytes": 866,
+      "sha256": "e17d28e6354c918fe631939921db416897f4fdcd0c91e69c0438055436f5f094"
+    },
+    {
+      "path": "orchestration/PLAYBOOK_COMPILER_CONTRACT.md",
+      "bytes": 1571,
+      "sha256": "1f5120cd190eb8f193a0807348cb67a343d329b42585a04779ad46efdfb37437"
+    },
+    {
+      "path": "orchestration/PLAY_LIFECYCLE.md",
+      "bytes": 1267,
+      "sha256": "c3cca1f0393e514059bf33781e31e5d8cb913542e4a94c190ed665b8732a9d38"
+    },
+    {
+      "path": "orchestration/SUPPRESSION_POLICY.yaml",
+      "bytes": 525,
+      "sha256": "bc549776145ef9dd45d3de9ed7af5d6d0809dd087a0ec9189cbfea69136e5a49"
+    },
+    {
+      "path": "phase_1/PHASE_1_LOCK.md",
+      "bytes": 3101,
+      "sha256": "cf3ef0ed0f680e2ed47e7154fb659ba25f7be2f1d9240978dc13e6f2df4e582f"
+    },
+    {
+      "path": "phase_1/PHASE_1_WEDGE_PROOF.yaml",
+      "bytes": 1097,
+      "sha256": "f5bac09313115faa8fd81e3e793da83187aa7a4c35a24ff71fbcc81def47de12"
+    },
+    {
+      "path": "plays/EXISTING_SPEC_PLAYBOOK_HARVEST.md",
+      "bytes": 1197,
+      "sha256": "da784d25ef59b7b62a283e46c64de33c8629f0f91266336ea4eba8f8aeeffce7"
+    },
+    {
+      "path": "plays/collections.yaml",
+      "bytes": 1132,
+      "sha256": "b184bf944e4c7d996433ef86d4a68b2dde61d0b0d86c4cc498c0d208497836a9"
+    },
+    {
+      "path": "plays/dark_funnel.yaml",
+      "bytes": 1125,
+      "sha256": "a49b16521564c05c0309575030d56d93d21a607ab324b97f0c23d03c3c2ba66e"
+    },
+    {
+      "path": "plays/event_triggers.yaml",
+      "bytes": 1156,
+      "sha256": "9828d40b25dffde003298ae5d80b1ee1952dabfd7371f2dafe97086983d05350"
+    },
+    {
+      "path": "plays/pipeline_hygiene.yaml",
+      "bytes": 1155,
+      "sha256": "64daa2fc169da459a4179e0e2db9236c642ab8e2ba036555023d3c58a84c0ef3"
+    },
+    {
+      "path": "plays/winback.yaml",
+      "bytes": 1068,
+      "sha256": "c1f5d57eb028c8b63c100aad7c5ba002f2909b4a3d6d3a12942c7896c0b2974b"
+    },
+    {
+      "path": "prior_baseline/l9_revops_full_harvest_v2_2.zip",
+      "bytes": 205402,
+      "sha256": "49b17897a547bbe9442a859eb41133c78dcb57097343317140083778a9c84896"
+    },
+    {
+      "path": "prior_baseline/l9_revops_harvest_current_architecture_v1.zip",
+      "bytes": 50296,
+      "sha256": "0b5cf6964b9fc326194f991dc8d9ddafb6e461c19748541962829a7d7efa97ff"
+    },
+    {
+      "path": "proof/BENCHMARK_REQUIREMENTS.yaml",
+      "bytes": 1423,
+      "sha256": "a65f51d7c109999e7d53b12c8058acae925c9782816419b8cafc95574f934f6d"
+    },
+    {
+      "path": "proof/BUYER_READY_EVIDENCE_PACKAGE.md",
+      "bytes": 735,
+      "sha256": "571097e5e0faf45150e8b1df049e1c4c858d1a428b7fd7c1daa7e03f0f31e497"
+    },
+    {
+      "path": "proof/COMMERCIALIZATION_LIQUIDITY_GATE.md",
+      "bytes": 1326,
+      "sha256": "531d41bba9c007a1fb64f8852f11036764da17e4e1d926bb6419595d10ae9f86"
+    },
+    {
+      "path": "proof/PILOT_PROOF_STRUCTURE.md",
+      "bytes": 1727,
+      "sha256": "9bd5374ac25d89e1612e9abf328783417948c37a596cf2691cccdd549dca2e3f"
+    },
+    {
+      "path": "proof/TRUST_ACCELERATE_AUTONOMY.yaml",
+      "bytes": 1666,
+      "sha256": "9cbacdd404d378e87431730fbd424bb5a6d4b4b4df5bb24a495eb80a614e76d1"
+    },
+    {
+      "path": "research/RESEARCH_CORPUS_NOT_AUTHORITY.md",
+      "bytes": 1288,
+      "sha256": "a2b10bb327567e2ab06fe14fac92e811361ae72bdf0f41f79cbeb2284160886e"
+    },
+    {
+      "path": "transforms/ARCHITECTURE_REWRITE_MAP.md",
+      "bytes": 1367,
+      "sha256": "16a59024203e7ecbb3b42e0b6f13f8802d583ab903f7d3e39d81715d1471e3d3"
+    },
+    {
+      "path": "transforms/BUILD_ORDER.md",
+      "bytes": 1281,
+      "sha256": "af7c2a07857319d5993d7ba2e53e5fc65274455f44eae1a0d40e1fadb4e015d0"
+    },
+    {
+      "path": "transforms/OLD_SERVICE_TO_CURRENT_OWNER.yaml",
+      "bytes": 1376,
+      "sha256": "2114a92a8bca025b9dc6f2849fdda2ffa70f2e9abf09539a84b22f7c0267911f"
+    },
+    {
+      "path": "transforms/REVOPS_REPO_BLUEPRINT.md",
+      "bytes": 2036,
+      "sha256": "23f289ffafc535ebd004f30bcb6fd7f2f4918d5a4725d52cb1bf79b309e3b8a0"
+    },
+    {
+      "path": "validation/HARVEST_V2_1_VALIDATION_REPORT.md",
+      "bytes": 828,
+      "sha256": "00f0fe365081516ad1105743c950c1a155d4d8f874c8228028dd0ca61a46036c"
+    },
+    {
+      "path": "validation/HARVEST_V2_2_VALIDATION_REPORT.md",
+      "bytes": 1557,
+      "sha256": "98e589801c58ee6343c0c98cbbca209c16af575ca5c6eb842dbc3556badaacc4"
+    },
+    {
+      "path": "validation/HARVEST_V2_VALIDATION_REPORT.md",
+      "bytes": 1368,
+      "sha256": "c30a2427be059de96545486678221dae81a3074e064eceacfb20144ad275e711"
+    },
+    {
+      "path": "validation/INTEGRATION_COVERAGE.yaml",
+      "bytes": 870,
+      "sha256": "039a51354477d603265ff11e8f7b8aa67c43dd75ec7bed8eeef094e2ec8ac369"
+    },
+    {
+      "path": "validation/MANIFEST_V2.json",
+      "bytes": 12714,
+      "sha256": "3b79b01cd83f04289cb0fe5e51d5901d814d6c8ad2c9c6f2ece67374b4262497"
+    },
+    {
+      "path": "validation/MANIFEST_V2_1.json",
+      "bytes": 14587,
+      "sha256": "e6ef6ee8672b849e1bed9656b77e253dbbd2f90221aafa95bc488f0ace0ee786"
+    },
+    {
+      "path": "validation/MANIFEST_V2_2.json",
+      "bytes": 16765,
+      "sha256": "eccbe21e918b2d9047e7225deba74df035f64be92e22d428548b62907cb76ee6"
+    },
+    {
+      "path": "validation/SHA256SUMS_V2.txt",
+      "bytes": 7703,
+      "sha256": "ee7d19fc85d10785c410059f5e4846b84ff100bd989652e4f3c5655110819f73"
+    },
+    {
+      "path": "validation/SHA256SUMS_V2_1.txt",
+      "bytes": 8686,
+      "sha256": "425254dba14b18f294159bb452c08a46034cdfab551cbf46ce66dc41df5fdf85"
+    },
+    {
+      "path": "validation/SHA256SUMS_V2_2.txt",
+      "bytes": 10014,
+      "sha256": "ad8b6f1aaad2969755e5e59ebdc1951798292d4073fa27cd896ad1b7e7ec4aa6"
+    },
+    {
+      "path": "validation/VALIDATION_REPORT.md",
+      "bytes": 3293,
+      "sha256": "532454c1bf3cf8da33bf23d6773e8e2cd5a61de86eb813c19abb13646ce10535"
+    },
+    {
+      "path": "validation/sha256sums.txt",
+      "bytes": 4129,
+      "sha256": "06f78269ff99e98b1339a5d89127fc620bed694b8f44edc431805c9890f4f638"
+    }
+  ]
+}

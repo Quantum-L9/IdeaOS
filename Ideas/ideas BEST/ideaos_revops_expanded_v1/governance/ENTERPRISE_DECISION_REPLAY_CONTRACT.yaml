@@ -1,0 +1,41 @@
+schema: l9.revops.enterprise-decision-replay/v1
+status: LOCKED_ARCHITECTURE
+snapshot_required:
+  - snapshot_id
+  - tenant_id
+  - evidence_cutoff
+  - source_snapshot_refs
+  - eie_artifact_refs
+  - graph_version
+  - ontology_version
+  - query_bundle_version
+  - feature_pipeline_version
+  - model_artifact_ref
+  - calibration_version
+  - scoring_weight_version
+  - policy_version
+  - action_catalog_version
+  - playbook_version
+  - canonical_input_digest
+  - packet_refs
+replay_must_match:
+  - eligibility
+  - failed_gate_reasons
+  - action_candidate_ids
+  - prediction_artifact_refs
+  - feature_contribution_ids
+  - deterministic_rank_order
+  - policy_class
+  - approval_requirement
+  - planned_steps
+  - idempotency_digests
+replay_rules:
+  - historical decisions consume recorded prediction artifacts
+  - external web or LLM calls are forbidden during strict replay
+  - latest model is forbidden during strict replay
+  - latest ontology is forbidden during strict replay
+  - deterministic tie_breaker must be versioned
+  - replay divergence is a blocking defect
+execution_semantics:
+  guarantee: reproducible_intent_and_idempotent_side_effect_identity
+  non_guarantee: identical_external_business_outcome

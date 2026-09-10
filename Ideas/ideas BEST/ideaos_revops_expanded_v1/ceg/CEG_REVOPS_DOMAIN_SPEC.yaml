@@ -1,0 +1,698 @@
+domain:
+  id: revops
+  name: L9 Revenue Operations
+  description: Graph-native prioritization and routing for l9-revops. EIE supplies evidence; l9-revops orchestrates plays.
+  version: 2.0.0-harvest
+  alternatedomains:
+  - revenue-operations
+  - revenue_ops
+ontology:
+  nodes:
+  - label: Opportunity
+    description: Commercial opportunity candidate
+    managedby: sync
+    candidate: true
+    queryentity: false
+    taxonomy: false
+    auxiliary: false
+    matchdirection: prioritize_opportunity
+    properties:
+    - name: id
+      type: string
+      required: true
+      nullable: false
+    - name: account_id
+      type: string
+    - name: owner_id
+      type: string
+    - name: stage
+      type: string
+    - name: is_open
+      type: bool
+    - name: amount
+      type: float
+    - name: last_activity_at
+      type: datetime
+    - name: fit_score
+      type: float
+    - name: intent_score
+      type: float
+    - name: engagement_score
+      type: float
+    - name: readiness_score
+      type: float
+    - name: graph_affinity_score
+      type: float
+    - name: deal_momentum_score
+      type: float
+    - name: stakeholder_coverage_score
+      type: float
+    - name: risk_score
+      type: float
+    - name: data_confidence
+      type: float
+  - label: Rep
+    description: Seller/account owner candidate
+    managedby: sync
+    candidate: true
+    queryentity: false
+    taxonomy: false
+    auxiliary: false
+    matchdirection: route_to_rep
+    properties:
+    - name: id
+      type: string
+      required: true
+      nullable: false
+    - name: is_active
+      type: bool
+    - name: capacity_utilization
+      type: float
+    - name: historical_win_rate
+      type: float
+    - name: account_relationship_score
+      type: float
+    - name: skill_match_score
+      type: float
+    - name: sla_score
+      type: float
+    - name: territory_fit_score
+      type: float
+  - label: RevenueQuery
+    description: Ephemeral semantic query entity
+    managedby: api
+    candidate: false
+    queryentity: true
+    taxonomy: false
+    auxiliary: false
+    properties:
+    - name: query_id
+      type: string
+      required: true
+      nullable: false
+  - label: Account
+    description: Prospect/customer account
+    managedby: sync
+    candidate: false
+    queryentity: false
+    taxonomy: false
+    auxiliary: true
+    properties:
+    - name: id
+      type: string
+      required: true
+      nullable: false
+    - name: domain
+      type: string
+    - name: industry
+      type: string
+    - name: lifecycle
+      type: string
+    - name: data_confidence
+      type: float
+    - name: health_score
+      type: float
+    - name: expansion_score
+      type: float
+    - name: churn_risk_score
+      type: float
+  - label: Contact
+    description: Revenue stakeholder
+    managedby: sync
+    candidate: false
+    queryentity: false
+    taxonomy: false
+    auxiliary: true
+    properties:
+    - name: id
+      type: string
+      required: true
+      nullable: false
+    - name: title
+      type: string
+    - name: decision_role
+      type: string
+    - name: champion_strength
+      type: float
+    - name: economic_buyer
+      type: bool
+    - name: engagement_score
+      type: float
+    - name: relationship_strength
+      type: float
+  - label: Play
+    description: RevOps play identity
+    managedby: sync
+    candidate: false
+    queryentity: false
+    taxonomy: false
+    auxiliary: true
+    properties:
+    - name: id
+      type: string
+      required: true
+      nullable: false
+    - name: play_type
+      type: string
+    - name: version
+      type: string
+  - label: Signal
+    description: Observed commercial signal
+    managedby: sync
+    candidate: false
+    queryentity: false
+    taxonomy: false
+    auxiliary: true
+    properties:
+    - name: id
+      type: string
+      required: true
+      nullable: false
+    - name: signal_type
+      type: string
+    - name: observed_at
+      type: datetime
+    - name: confidence
+      type: float
+  - label: Outcome
+    description: Measured result used for feedback calibration
+    managedby: sync
+    candidate: false
+    queryentity: false
+    taxonomy: false
+    auxiliary: true
+    properties:
+    - name: id
+      type: string
+      required: true
+      nullable: false
+    - name: signal
+      type: string
+    - name: value
+      type: float
+    - name: observed_at
+      type: datetime
+    - name: confidence
+      type: float
+  - label: Stage
+    description: Pipeline taxonomy
+    managedby: static
+    candidate: false
+    queryentity: false
+    taxonomy: true
+    auxiliary: false
+    properties:
+    - name: code
+      type: string
+      required: true
+      nullable: false
+    - name: name
+      type: string
+  edges:
+  - type: ACCOUNT_HAS_OPPORTUNITY
+    from: Account
+    to: Opportunity
+    direction: DIRECTED
+    category: context
+    managedby: sync
+    properties: []
+  - type: CONTACT_AT_ACCOUNT
+    from: Contact
+    to: Account
+    direction: DIRECTED
+    category: context
+    managedby: sync
+    properties: []
+  - type: OPPORTUNITY_HAS_STAKEHOLDER
+    from: Opportunity
+    to: Contact
+    direction: DIRECTED
+    category: context
+    managedby: sync
+    properties: []
+  - type: CONTACT_CHAMPIONS
+    from: Contact
+    to: Opportunity
+    direction: DIRECTED
+    category: intent
+    managedby: sync
+    properties: []
+  - type: CONTACT_ECONOMIC_BUYER
+    from: Contact
+    to: Opportunity
+    direction: DIRECTED
+    category: intent
+    managedby: sync
+    properties: []
+  - type: REP_OWNS_ACCOUNT
+    from: Rep
+    to: Account
+    direction: DIRECTED
+    category: context
+    managedby: sync
+    properties: []
+  - type: REP_CONTACTED_CONTACT
+    from: Rep
+    to: Contact
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+  - type: PLAY_APPLIED_TO
+    from: Play
+    to: Opportunity
+    direction: DIRECTED
+    category: context
+    managedby: sync
+    properties: []
+  - type: SIGNAL_ABOUT_ACCOUNT
+    from: Signal
+    to: Account
+    direction: DIRECTED
+    category: intent
+    managedby: sync
+    properties: []
+  - type: SIGNAL_ABOUT_OPPORTUNITY
+    from: Signal
+    to: Opportunity
+    direction: DIRECTED
+    category: intent
+    managedby: sync
+    properties: []
+  - type: RESPONDED_TO
+    from: Contact
+    to: Play
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+  - type: CONVERTED_TO
+    from: Contact
+    to: Opportunity
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+  - type: MEETING_BOOKED_FROM
+    from: Opportunity
+    to: Play
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+  - type: DEAL_WON_AFTER
+    from: Opportunity
+    to: Play
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+  - type: DEAL_LOST_AFTER
+    from: Opportunity
+    to: Play
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+  - type: ACCOUNT_EXPANDED_AFTER
+    from: Account
+    to: Play
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+  - type: ACCOUNT_RENEWED_AFTER
+    from: Account
+    to: Play
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+  - type: PAYMENT_RECOVERED_AFTER
+    from: Account
+    to: Play
+    direction: DIRECTED
+    category: transaction
+    managedby: sync
+    properties: []
+matchentities:
+  candidate:
+  - label: Opportunity
+    matchdirection: prioritize_opportunity
+  - label: Rep
+    matchdirection: route_to_rep
+  queryentity:
+  - label: RevenueQuery
+    matchdirection: prioritize_opportunity
+  - label: RevenueQuery
+    matchdirection: route_to_rep
+queryschema:
+  matchdirections:
+  - prioritize_opportunity
+  - route_to_rep
+  fields:
+  - name: min_data_confidence
+    type: float
+    required: false
+    default: 0.0
+  - name: max_capacity_utilization
+    type: float
+    required: false
+    default: 1.0
+traversal:
+  steps:
+  - name: opportunity_candidates
+    description: Candidate opportunities
+    pattern: MATCH (candidate:Opportunity)
+    required: true
+    matchdirections:
+    - prioritize_opportunity
+  - name: rep_candidates
+    description: Candidate reps
+    pattern: MATCH (candidate:Rep)
+    required: true
+    matchdirections:
+    - route_to_rep
+  - name: stakeholder_context
+    description: Join opportunity stakeholders
+    pattern: OPTIONAL MATCH (candidate:Opportunity)-[:OPPORTUNITY_HAS_STAKEHOLDER]->(stakeholder:Contact)
+    required: false
+    matchdirections:
+    - prioritize_opportunity
+gates:
+- name: opportunity_open
+  description: Only open opportunities
+  type: boolean
+  candidateprop: is_open
+  queryparam: null
+  nullbehavior: fail
+  matchdirections:
+  - prioritize_opportunity
+- name: opportunity_min_confidence
+  description: Evidence confidence threshold
+  type: threshold
+  candidateprop: data_confidence
+  queryparam: min_data_confidence
+  operator: '>='
+  nullbehavior: pass
+  matchdirections:
+  - prioritize_opportunity
+- name: rep_active
+  description: Rep must be active
+  type: boolean
+  candidateprop: is_active
+  queryparam: null
+  nullbehavior: fail
+  matchdirections:
+  - route_to_rep
+- name: rep_capacity
+  description: Rep capacity utilization under request maximum
+  type: threshold
+  candidateprop: capacity_utilization
+  queryparam: max_capacity_utilization
+  operator: <=
+  nullbehavior: pass
+  matchdirections:
+  - route_to_rep
+scoring:
+  dimensions:
+  - name: fit
+    description: ICP / account fit
+    source: candidateproperty
+    candidateprop: fit_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_fit
+    defaultweight: 0.15
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: intent
+    description: Observed intent
+    source: candidateproperty
+    candidateprop: intent_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_intent
+    defaultweight: 0.15
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: engagement
+    description: Current engagement
+    source: candidateproperty
+    candidateprop: engagement_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_engagement
+    defaultweight: 0.15
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: readiness
+    description: Deal readiness
+    source: candidateproperty
+    candidateprop: readiness_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_readiness
+    defaultweight: 0.15
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: graph_affinity
+    description: Relationship/community fit
+    source: candidateproperty
+    candidateprop: graph_affinity_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_graph_affinity
+    defaultweight: 0.1
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: deal_momentum
+    description: Momentum signal
+    source: candidateproperty
+    candidateprop: deal_momentum_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_momentum
+    defaultweight: 0.1
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: stakeholder_coverage
+    description: Buying committee coverage
+    source: candidateproperty
+    candidateprop: stakeholder_coverage_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_stakeholder
+    defaultweight: 0.1
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: freshness
+    description: Recent activity
+    source: candidateproperty
+    candidateprop: last_activity_at
+    computation: temporalproximity
+    decayconstant: 30
+    defaultwhennull: 0.0
+    weightkey: w_freshness
+    defaultweight: 0.05
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: risk_inverse
+    description: Lower risk contributes positively
+    source: candidateproperty
+    candidateprop: risk_score
+    computation: inverselinear
+    minvalue: 0.0
+    maxvalue: 1.0
+    defaultwhennull: 0.5
+    weightkey: w_risk
+    defaultweight: 0.05
+    aggregation: additive
+    matchdirections:
+    - prioritize_opportunity
+  - name: territory_fit
+    description: Territory compatibility
+    source: candidateproperty
+    candidateprop: territory_fit_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_territory
+    defaultweight: 0.25
+    aggregation: additive
+    matchdirections:
+    - route_to_rep
+  - name: capacity_fit
+    description: Capacity headroom
+    source: candidateproperty
+    candidateprop: capacity_utilization
+    computation: inverselinear
+    minvalue: 0.0
+    maxvalue: 1.0
+    defaultwhennull: 0.5
+    weightkey: w_capacity
+    defaultweight: 0.2
+    aggregation: additive
+    matchdirections:
+    - route_to_rep
+  - name: historical_win
+    description: Historical outcome rate
+    source: candidateproperty
+    candidateprop: historical_win_rate
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.5
+    weightkey: w_win
+    defaultweight: 0.2
+    aggregation: additive
+    matchdirections:
+    - route_to_rep
+  - name: relationship
+    description: Existing account relationship
+    source: candidateproperty
+    candidateprop: account_relationship_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_relationship
+    defaultweight: 0.15
+    aggregation: additive
+    matchdirections:
+    - route_to_rep
+  - name: skill_match
+    description: Rep skill/domain fit
+    source: candidateproperty
+    candidateprop: skill_match_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.0
+    weightkey: w_skill
+    defaultweight: 0.1
+    aggregation: additive
+    matchdirections:
+    - route_to_rep
+  - name: sla
+    description: SLA responsiveness
+    source: candidateproperty
+    candidateprop: sla_score
+    computation: candidateproperty
+    normalization: value
+    defaultwhennull: 0.5
+    weightkey: w_sla
+    defaultweight: 0.1
+    aggregation: additive
+    matchdirections:
+    - route_to_rep
+softsignals: []
+sync:
+  endpoints: []
+gdsjobs: []
+compliance:
+  regimes: []
+  prohibitedfactors:
+    enabled: true
+    blockedfields:
+    - race
+    - ethnicity
+    - religion
+    - gender
+    - age
+    - disability
+    enforcement: compiletime
+    auditonviolation: true
+  audit:
+    enabled: true
+    logmatchrequests: true
+    logmatchresults: true
+    logsyncoperations: true
+    logadminoperations: true
+    retentiondays: 90
+  pii:
+    enabled: true
+    fields: []
+    candidatefields: []
+    handling: tokenize
+    encryptionkeysource: env
+  retention:
+    transactionttldays: 365
+    auditttldays: 90
+    piittldays: 90
+feedbackloop:
+  enabled: true
+  signal_weights:
+    enabled: true
+    recalculation_cadence_days: 30
+    min_outcomes_for_recalculation: 100
+    baseline_weight: 1.0
+    max_weight: 3.0
+    min_weight: 0.1
+    frequency_adjustment: true
+    confidence_dampening: true
+    penalty_threshold: 0.5
+    penalty_factor: 0.3
+  propagation_boost_factor: 1.15
+  propagation_similarity_threshold: 0.4
+  outcome_edge_type: RESULTED_IN
+  outcome_node_label: Outcome
+  drift_threshold: 0.15
+  drift_window_days: 30
+causal:
+  enabled: false
+  causal_edges: []
+  attribution_enabled: false
+  counterfactual_enabled: false
+  temporal_decay_enabled: false
+  chain_depth_limit: 5
+counterfactual:
+  enabled: false
+  max_scenarios_per_outcome: 3
+  min_confidence: 0.3
+  comparison_pool_size: 10
+semantic_registry:
+  enabled: true
+  entity_labels:
+  - Opportunity
+  - Rep
+  - Account
+  - Contact
+  similarity_threshold: 0.85
+  property_weight: 0.5
+  structural_weight: 0.3
+  behavioral_weight: 0.2
+  comparison_properties:
+  - id
+  max_candidates: 20
+outcome_signals:
+- signal: reply
+  calibration_label: true
+- signal: meeting_booked
+  calibration_label: true
+- signal: opportunity_progressed
+  calibration_label: true
+- signal: deal_won
+  calibration_label: true
+- signal: deal_lost
+  calibration_label: true
+- signal: account_renewed
+  calibration_label: true
+- signal: account_expanded
+  calibration_label: true
+- signal: payment_recovered
+  calibration_label: true
+- signal: winback_reactivated
+  calibration_label: true

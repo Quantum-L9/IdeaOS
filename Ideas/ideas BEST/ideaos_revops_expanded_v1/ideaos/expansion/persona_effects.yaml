@@ -1,0 +1,25 @@
+idea_id: l9-revops
+persona_effects:
+- lens: Fortune 100 CRO/CIO buyer + strategic systems lens
+  modification: Make shadow mode, deterministic policy admission, DecisionSnapshot
+    replay, tenant isolation, explicit evidence authority and model/version governance
+    part of the product identity rather than enterprise add-ons. Enterprise expansion
+    must not weaken the first Odoo wedge.
+  evidence_state: SUPPORTED_INFERENCE
+- lens: RevOps operator + pragmatic lens
+  modification: Optimize the output around ranked next actions with reason codes,
+    evidence gaps, expected utility and abstention, not around generic dashboards
+    or opaque lead scores. Preserve direct links to source-system entities and economic
+    consequences.
+  evidence_state: SUPPORTED_INFERENCE
+- lens: Systems architect + integrative lens
+  modification: Keep the graph as world model and Cypher as deterministic eligibility/traversal,
+    but keep workflow state, retries, approvals and side effects in l9-revops. Tensors
+    are optional predictors above graph context, never authority owners.
+  evidence_state: VERIFIED
+- lens: Skeptic / capital allocator + critical lens
+  modification: Require a baseline-comparison proof before broader autonomy or platform
+    expansion. Treat uncalibrated confidence as a reason to enrich, approve or abstain.
+    Delay cross-system, cross-tenant and digital-twin ambitions until the Odoo shadow
+    proof creates measurable value and transferable evidence.
+  evidence_state: SUPPORTED_INFERENCE

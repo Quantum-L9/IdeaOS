@@ -1,0 +1,91 @@
+schema_version: l9.revops.playbook/v2
+id: account-expansion
+version: 2.0.0-harvest
+description: Evaluate expansion signals through EIE/CEG and notify or act according to autonomy policy.
+triggers:
+- event: hiring
+  filters:
+    department: engineering
+autonomy:
+  initial: OBSERVE_AND_NOTIFY
+  promotion: trust->accelerate for low-risk actions only
+admission:
+  requires:
+  - tenant_authorized
+  - Gate SDK healthy
+suppression:
+  applies_to_outbound_customer_contact: false
+steps:
+- id: enrich_expansion_signal
+  capability: eie.converge
+  owner: EIE
+  side_effect: false
+  timeout_ms: 30000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: rank_expansion_opportunity
+  capability: ceg.match
+  owner: CEG
+  side_effect: false
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: notify_account_owner
+  capability: communications.notify
+  owner: communications_capability
+  side_effect: true
+  timeout_ms: 8000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+- id: record_signal_outcome
+  capability: ceg.outcomes
+  owner: CEG
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+transitions:
+- from: enrich_expansion_signal
+  on_success: rank_expansion_opportunity
+  on_fail: failed
+- from: rank_expansion_opportunity
+  on_success: notify_account_owner
+  on_fail: failed
+- from: notify_account_owner
+  on_success: record_signal_outcome
+  on_fail: failed
+- from: record_signal_outcome
+  on_success: completed
+  on_fail: failed
+terminals:
+- id: completed
+  outcome: COMPLETED
+- id: failed
+  outcome: FAILED
+- id: cancelled
+  outcome: CANCELLED
+- id: blocked
+  outcome: BLOCKED
+donor_trace:
+- detect_expansion_signal
+- notify_account_owner

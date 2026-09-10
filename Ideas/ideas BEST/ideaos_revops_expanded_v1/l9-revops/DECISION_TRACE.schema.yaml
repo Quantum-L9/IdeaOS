@@ -1,0 +1,32 @@
+schema: l9.revops.decision-trace/v2
+required:
+- trace_id
+- tenant
+- playbook
+- execution
+- packet_refs
+- steps
+- terminal
+fields:
+  trace_id: uuid/string
+  tenant: tenant identifier
+  playbook:
+    id: string
+    version: string
+  execution:
+    execution_id: string
+    trigger: object
+    started_at: datetime
+    completed_at: datetime|null
+  packet_refs:
+    root_packet_id: string
+    child_packet_ids: list[string]
+    authority: Gate SDK; l9-revops stores references only
+  steps: list of step evidence including capability owner, input digest, evidence refs, candidate/ranking result refs, policy,
+    approval, idempotency digest, attempts, duration, result and error class
+  terminal: COMPLETED|FAILED|CANCELLED|BLOCKED
+  business_outcomes: list of measured downstream outcomes linked after execution
+must_not_store:
+- raw secrets
+- duplicate TransportPacket authority
+- unredacted sensitive payloads unless explicitly required and protected

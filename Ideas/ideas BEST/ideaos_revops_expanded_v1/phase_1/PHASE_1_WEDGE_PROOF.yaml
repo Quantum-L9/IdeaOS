@@ -1,0 +1,24 @@
+schema: l9.revops.phase-1-wedge-proof/v1
+status: LOCKED
+thesis: A continuously updated probabilistic commercial world model feeding a reproducible
+  deterministic action machine.
+invariant: Predictions may be probabilistic. Decisions and execution must be reproducible.
+first_domain: cryptoxdog/IB-Odoo_19
+mode: OBSERVE_ONLY
+wedge: Shadow-mode Revenue Action Auditor
+decision_target: Action x Entity x Context
+proof_obligations:
+- strict DecisionSnapshot replay for every material recommendation
+- deterministic Cypher eligibility before probabilistic ranking
+- confidence envelopes and evidence provenance for uncertain material claims
+- abstention or enrichment when material uncertainty exceeds policy
+- comparison against a named deterministic baseline
+- operator usefulness or economic-materiality review
+- action-to-outcome binding with original model and policy identity
+- no Odoo mutation during Phase 1 proof
+promotion_requires:
+- measured correctness
+- acceptable calibration
+- acceptable abstention and false-action rate
+- replay integrity
+- policy approval for the target action class

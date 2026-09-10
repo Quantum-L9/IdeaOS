@@ -1,0 +1,381 @@
+{
+  "analysis_graph_ref": "ANALYSIS-CARP-001",
+  "currency": "USD",
+  "decision_id": "STRATEGY-CARP-001",
+  "horizon_months": 36,
+  "pareto_frontier": [
+    "PATH-001",
+    "PATH-002"
+  ],
+  "plan_mode": "exemplary",
+  "ranked_paths": [
+    {
+      "analysis_graph_ref": "ANALYSIS-CARP-001",
+      "analysis_node_refs": [
+        "N-003",
+        "N-005",
+        "N-006",
+        "N-007"
+      ],
+      "capital_stack_id": "STACK-REC",
+      "disconfirming_evidence": [
+        "No venture-specific paid cohort yet.",
+        "Final co-packer economics and regulatory review are not complete."
+      ],
+      "eligible": true,
+      "evidence_factor": 0.8,
+      "evidence_quality": "medium",
+      "evidence_refs": [
+        "USER-IDEA-001",
+        "ICRCC-2025",
+        "FDA-ANIMAL-FOOD-2026",
+        "FINANCING-CARP-001",
+        "INCENTIVE-CARP-001"
+      ],
+      "fallback": {
+        "path": "PATH-002 treats-only validation",
+        "trigger": "Kibble landed gross margin is below 35 percent, regulatory readiness misses the gate, or 60-day treat repeat is below 20 percent."
+      },
+      "financing_analysis_ref": "FINANCING-CARP-001",
+      "hard_gate_failures": [],
+      "id": "PATH-001",
+      "incentive_analysis_ref": "INCENTIVE-CARP-001",
+      "location_id": "LOC-IL-PEORIA",
+      "metrics": {
+        "capital_at_risk": 230000.0,
+        "downside_loss": 145000.0,
+        "expected_36m_operating_profit": 620000.0,
+        "expected_risk_adjusted_profit": 226780.0,
+        "gross_margin_percent": 47.0,
+        "risk_adjusted_roi": 0.986,
+        "success_probability": 0.58,
+        "time_to_breakeven_months": 18.0,
+        "time_to_first_revenue_months": 5.0
+      },
+      "missing_or_invalid_metrics": [],
+      "name": "Treats-first plus one co-packed dog kibble SKU",
+      "on_pareto_frontier": true,
+      "rank": 1,
+      "stakeholder_analysis_ref": "TOM-CARP-001",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C1",
+        "HYP-L1",
+        "HYP-R1"
+      ],
+      "swot_basis_ids": [
+        "S-01",
+        "S-02",
+        "W-01",
+        "W-03",
+        "O-03",
+        "T-02",
+        "T-03"
+      ],
+      "tows_option_ids": [
+        "TOWS-01",
+        "TOWS-02",
+        "TOWS-03",
+        "TOWS-04"
+      ],
+      "unknowns": [
+        "Approved formula and label",
+        "Signed co-packer and supply contracts",
+        "Approved financing"
+      ]
+    },
+    {
+      "analysis_graph_ref": "ANALYSIS-CARP-001",
+      "analysis_node_refs": [
+        "N-003",
+        "N-005",
+        "N-006",
+        "N-007"
+      ],
+      "capital_stack_id": "STACK-LOW",
+      "disconfirming_evidence": [
+        "Lower absolute profit ceiling and weaker recurring revenue than kibble."
+      ],
+      "eligible": true,
+      "evidence_factor": 0.8,
+      "evidence_quality": "medium",
+      "evidence_refs": [
+        "USER-IDEA-001",
+        "ICRCC-2025",
+        "FDA-ANIMAL-FOOD-2026",
+        "FINANCING-CARP-001",
+        "INCENTIVE-CARP-001"
+      ],
+      "fallback": {
+        "path": "Pause commercial launch",
+        "trigger": "Paid conversion or contaminant/quality gates fail."
+      },
+      "financing_analysis_ref": "FINANCING-CARP-001",
+      "hard_gate_failures": [],
+      "id": "PATH-002",
+      "incentive_analysis_ref": "INCENTIVE-CARP-001",
+      "location_id": "LOC-IL-PEORIA",
+      "metrics": {
+        "capital_at_risk": 130000.0,
+        "downside_loss": 65000.0,
+        "expected_36m_operating_profit": 170000.0,
+        "expected_risk_adjusted_profit": 71680.00000000001,
+        "gross_margin_percent": 52.0,
+        "risk_adjusted_roi": 0.5513846153846155,
+        "success_probability": 0.68,
+        "time_to_breakeven_months": 14.0,
+        "time_to_first_revenue_months": 4.0
+      },
+      "missing_or_invalid_metrics": [],
+      "name": "Treats-only validation business",
+      "on_pareto_frontier": true,
+      "rank": 2,
+      "stakeholder_analysis_ref": "TOM-CARP-001",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C1",
+        "HYP-L1",
+        "HYP-R1"
+      ],
+      "swot_basis_ids": [
+        "S-01",
+        "W-01",
+        "O-03",
+        "T-02"
+      ],
+      "tows_option_ids": [
+        "TOWS-02",
+        "TOWS-04"
+      ],
+      "unknowns": [
+        "Repeat-purchase ceiling"
+      ]
+    },
+    {
+      "analysis_graph_ref": "ANALYSIS-CARP-001",
+      "analysis_node_refs": [
+        "N-003",
+        "N-005",
+        "N-006",
+        "N-007"
+      ],
+      "capital_stack_id": "STACK-LOW",
+      "disconfirming_evidence": [
+        "Modeled incentives do not overcome the lower combined operating score."
+      ],
+      "eligible": false,
+      "evidence_factor": 0.8,
+      "evidence_quality": "medium",
+      "evidence_refs": [
+        "USER-IDEA-001",
+        "ICRCC-2025",
+        "FDA-ANIMAL-FOOD-2026",
+        "FINANCING-CARP-001",
+        "INCENTIVE-CARP-001"
+      ],
+      "fallback": {
+        "path": "PATH-001 Illinois corridor",
+        "trigger": "Kentucky supply, incentive, or co-packer package is not superior after diligence."
+      },
+      "financing_analysis_ref": "FINANCING-CARP-001",
+      "hard_gate_failures": [
+        "financing_and_capital_stack_analyzed"
+      ],
+      "id": "PATH-003",
+      "incentive_analysis_ref": "INCENTIVE-CARP-001",
+      "location_id": "LOC-KY-PADUCAH",
+      "metrics": {
+        "capital_at_risk": 250000.0,
+        "downside_loss": 175000.0,
+        "expected_36m_operating_profit": 650000.0,
+        "expected_risk_adjusted_profit": 144700.0,
+        "gross_margin_percent": 49.0,
+        "risk_adjusted_roi": 0.5788,
+        "success_probability": 0.46,
+        "time_to_breakeven_months": 22.0,
+        "time_to_first_revenue_months": 6.0
+      },
+      "missing_or_invalid_metrics": [],
+      "name": "Kentucky co-packed regional hub",
+      "on_pareto_frontier": false,
+      "rank": null,
+      "stakeholder_analysis_ref": "TOM-CARP-001",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C1",
+        "HYP-L1",
+        "HYP-R1"
+      ],
+      "swot_basis_ids": [
+        "S-01",
+        "W-02",
+        "O-02",
+        "T-03"
+      ],
+      "tows_option_ids": [
+        "TOWS-01",
+        "TOWS-03"
+      ],
+      "unknowns": [
+        "Kentucky lender and supplier terms",
+        "No Kentucky-specific capital stack was underwritten in the financing model"
+      ]
+    },
+    {
+      "analysis_graph_ref": "ANALYSIS-CARP-001",
+      "analysis_node_refs": [
+        "N-003",
+        "N-005",
+        "N-006",
+        "N-007"
+      ],
+      "capital_stack_id": "STACK-MAX",
+      "disconfirming_evidence": [
+        "Owned equipment creates utilization, quality, staffing, and refinancing risk before demand proof."
+      ],
+      "eligible": false,
+      "evidence_factor": 0.6,
+      "evidence_quality": "low",
+      "evidence_refs": [
+        "USER-IDEA-001",
+        "ICRCC-2025",
+        "FDA-ANIMAL-FOOD-2026",
+        "FINANCING-CARP-001",
+        "INCENTIVE-CARP-001"
+      ],
+      "fallback": {
+        "path": "PATH-001 asset-light launch",
+        "trigger": "Capital, utilization, or demand proof is insufficient."
+      },
+      "financing_analysis_ref": "FINANCING-CARP-001",
+      "hard_gate_failures": [
+        "customer_problem_evidence",
+        "within_capital_constraint"
+      ],
+      "id": "PATH-004",
+      "incentive_analysis_ref": "INCENTIVE-CARP-001",
+      "location_id": "LOC-IL-PEORIA",
+      "metrics": {
+        "capital_at_risk": 1700000.0,
+        "downside_loss": 1100000.0,
+        "expected_36m_operating_profit": 1800000.0,
+        "expected_risk_adjusted_profit": -380599.9999999999,
+        "gross_margin_percent": 60.0,
+        "risk_adjusted_roi": -0.2238823529411764,
+        "success_probability": 0.33,
+        "time_to_breakeven_months": 30.0,
+        "time_to_first_revenue_months": 12.0
+      },
+      "missing_or_invalid_metrics": [],
+      "name": "Owned extrusion and national portfolio",
+      "on_pareto_frontier": false,
+      "rank": null,
+      "stakeholder_analysis_ref": "TOM-CARP-001",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C1",
+        "HYP-L1",
+        "HYP-R1"
+      ],
+      "swot_basis_ids": [
+        "S-01",
+        "W-01",
+        "W-02",
+        "O-01",
+        "T-03"
+      ],
+      "tows_option_ids": [
+        "TOWS-01"
+      ],
+      "unknowns": [
+        "Utilization",
+        "Plant permits",
+        "National distribution"
+      ]
+    }
+  ],
+  "risk_adjusted_roi_formula": "(expected_36m_operating_profit * success_probability * evidence_factor - downside_loss * (1 - success_probability)) / capital_at_risk",
+  "schema": "business-plan.strategy-decision.v1",
+  "selected_path": {
+    "analysis_graph_ref": "ANALYSIS-CARP-001",
+    "analysis_node_refs": [
+      "N-003",
+      "N-005",
+      "N-006",
+      "N-007"
+    ],
+    "capital_stack_id": "STACK-REC",
+    "disconfirming_evidence": [
+      "No venture-specific paid cohort yet.",
+      "Final co-packer economics and regulatory review are not complete."
+    ],
+    "eligible": true,
+    "evidence_factor": 0.8,
+    "evidence_quality": "medium",
+    "evidence_refs": [
+      "USER-IDEA-001",
+      "ICRCC-2025",
+      "FDA-ANIMAL-FOOD-2026",
+      "FINANCING-CARP-001",
+      "INCENTIVE-CARP-001"
+    ],
+    "fallback": {
+      "path": "PATH-002 treats-only validation",
+      "trigger": "Kibble landed gross margin is below 35 percent, regulatory readiness misses the gate, or 60-day treat repeat is below 20 percent."
+    },
+    "financing_analysis_ref": "FINANCING-CARP-001",
+    "hard_gate_failures": [],
+    "id": "PATH-001",
+    "incentive_analysis_ref": "INCENTIVE-CARP-001",
+    "location_id": "LOC-IL-PEORIA",
+    "metrics": {
+      "capital_at_risk": 230000.0,
+      "downside_loss": 145000.0,
+      "expected_36m_operating_profit": 620000.0,
+      "expected_risk_adjusted_profit": 226780.0,
+      "gross_margin_percent": 47.0,
+      "risk_adjusted_roi": 0.986,
+      "success_probability": 0.58,
+      "time_to_breakeven_months": 18.0,
+      "time_to_first_revenue_months": 5.0
+    },
+    "missing_or_invalid_metrics": [],
+    "name": "Treats-first plus one co-packed dog kibble SKU",
+    "on_pareto_frontier": true,
+    "rank": 1,
+    "stakeholder_analysis_ref": "TOM-CARP-001",
+    "stakeholder_hypothesis_ids": [
+      "HYP-C1",
+      "HYP-L1",
+      "HYP-R1"
+    ],
+    "swot_basis_ids": [
+      "S-01",
+      "S-02",
+      "W-01",
+      "W-03",
+      "O-03",
+      "T-02",
+      "T-03"
+    ],
+    "tows_option_ids": [
+      "TOWS-01",
+      "TOWS-02",
+      "TOWS-03",
+      "TOWS-04"
+    ],
+    "unknowns": [
+      "Approved formula and label",
+      "Signed co-packer and supply contracts",
+      "Approved financing"
+    ]
+  },
+  "selected_path_id": "PATH-001",
+  "selection_reason": "Selected economically, with validation gates required because evidence quality is medium.",
+  "selection_rule": [
+    "pass_all_hard_gates",
+    "remain_on_pareto_frontier",
+    "highest_risk_adjusted_roi",
+    "shortest_time_to_breakeven",
+    "lowest_capital_at_risk",
+    "lowest_downside_loss"
+  ],
+  "stakeholder_analysis_ref": "TOM-CARP-001",
+  "status": "SELECTED_WITH_GATES"
+}

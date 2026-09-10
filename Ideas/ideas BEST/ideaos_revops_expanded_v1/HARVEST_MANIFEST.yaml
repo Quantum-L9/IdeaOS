@@ -1,0 +1,87 @@
+schema: l9.ideaos.harvest-pack/v2
+artifact_id: l9-revops-full-harvest-v2.2
+artifact_name: L9 RevOps Full Harvest - Action Graph + Bayesian Confidence + Enterprise Replay
+status: READY_FOR_DOWNSTREAM
+supersedes: l9-revops-harvest-current-architecture-v1
+strict_superset_of_prior_baseline: true
+donor_classes:
+- id: donor-eie-pack2
+  name: l9_revops_enrichment_engine_pack2
+  role: intelligence_and_domain_donor
+  source: Dropbox
+  source_path: /Downloads (DBOX)/06-XX-2026/CEG & EIE + GATE/CEG & EIE/ENRICHMENT ENGINE/l9_revops_enrichment_engine_pack2
+  files_scanned: 23
+  folders_scanned: 7
+- id: donor-cypher-playbooks
+  name: L9 Constellation - revops_cypher_playbooks
+  role: execution_semantics_donor
+  source: Dropbox
+  source_path: /L9 Constellation - NODES/L9 Constellation - revops_cypher_playbooks
+  files_scanned: 21
+  folders_scanned: 2
+  duplicate_files_detected:
+  - revops/compiler.py == compiler.py
+  - revops/spec.yaml == spec.yaml
+current_authority:
+  transport_and_routing: Quantum-L9/Gate_SDK + Constellation.Gate
+  enrichment_and_inference: Quantum-L9/Enrichment.Inference.Engine
+  graph_matching_scoring_feedback: Quantum-L9/Cognitive.Engine.Graphs
+  revops_orchestration: new l9-revops node
+  source_of_record: operational systems such as Odoo / CRM / billing / communications
+harvest_policy:
+- donor evidence is not authority
+- preserve useful semantics while rewriting topology to current Constellation law
+- generic intelligence belongs to EIE or CEG, not l9-revops
+- Gate SDK owns packet construction, routing, lineage and node runtime
+- execution semantics are preserved independently of the historical Cypher encoding
+- heuristics remain provisional until calibrated by measured outcomes
+required_v1_capabilities_preserved:
+- EIE<->CEG convergence loop
+- schema discovery mechanics
+- RevOps ontology concepts
+- scoring dimensions
+- routing factors
+- graph edge/outcome taxonomy
+- play lifecycle
+- pipeline hygiene
+- collections
+- dark funnel
+- winback
+- event-trigger semantics
+- idempotency
+- suppression
+- approvals
+- decision traces
+- pilot proof structure
+- benchmark requirements
+- trust->accelerate autonomy
+new_v2_harvest:
+- four-entity RevOps field ontology from historical EIE pack
+- field acquisition and difficulty semantics
+- safe deterministic-transform vs heuristic-rule disposition
+- current EIE domain-spec candidate
+- Odoo semantic mapping candidate with verification flags
+- playbook DSL extracted from Cypher execution pack
+- six canonical historical plays translated to current capabilities
+- execution state machine, retry exhaustion, compensation, approval and idempotency contracts
+- historical validation gates promoted into compiler admission law
+- historical execution observability promoted into runtime + business outcome metrics
+- explicit donor-defect ledger preventing resurrection of invalid topology
+- first concrete node-consumable RevOps consumer-domain example grounded to live IB-Odoo_19 Staging
+consumer_examples:
+- id: scrap-management-plasticos
+  path: examples/IB-Odoo_19/spec.yaml
+  target: cryptoxdog/IB-Odoo_19@Staging
+  purpose: first live l9-revops pilot and reusable consumer-domain example
+new_v2_2_architecture:
+- Action Graph as first-class next-best-action candidate model
+- Action x Entity x Context ranking semantics
+- predictions probabilistic; decisions/execution reproducible invariant
+- Bayesian belief-update contract with anti-fake-Bayes controls
+- confidence envelope for material uncertain claims
+- truth/inferred/behavioral/action/outcome edge planes
+- temporal validity and belief decay/re-enrichment semantics
+- frozen DecisionSnapshot and strict enterprise replay
+- drift taxonomy and versioned promotion controls
+- IB-Odoo_19 observe-only action-graph seed and replay test
+

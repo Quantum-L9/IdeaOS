@@ -1,0 +1,73 @@
+schema: l9.revops.decision-trace/v3
+required:
+  - trace_id
+  - tenant
+  - decision_snapshot
+  - playbook
+  - action_candidates
+  - selected_action
+  - policy_result
+  - execution
+  - packet_refs
+  - terminal
+fields:
+  trace_id: uuid/string
+  tenant: tenant identifier
+  decision_snapshot:
+    snapshot_id: string
+    evidence_cutoff: datetime
+    source_snapshot_refs: list[string]
+    eie_artifact_refs: list[string]
+    graph_version: string
+    ontology_version: string
+    query_bundle_version: string
+    feature_pipeline_version: string
+    model_artifact_ref: string
+    calibration_version: string
+    prior_version: string|null
+    scoring_weight_version: string
+    policy_version: string
+    action_catalog_version: string
+    canonical_input_digest: string
+  playbook:
+    id: string
+    version: string
+  action_candidates:
+    type: list
+    item_fields:
+      - action_id
+      - eligibility
+      - failed_gates
+      - evidence_refs
+      - prediction_refs
+      - confidence_envelope_refs
+      - feature_contributions
+      - expected_utility
+      - rank
+  selected_action:
+    action_id: string|null
+    reason_codes: list[string]
+    abstained: bool
+  policy_result:
+    class: AUTO_EXECUTE|REQUIRE_APPROVAL|ESCALATE|OBSERVE_ONLY|BLOCK
+    approval_ref: string|null
+  execution:
+    execution_id: string|null
+    planned_steps: list
+    idempotency_digests: list[string]
+    attempts: list
+  packet_refs:
+    root_packet_id: string
+    child_packet_ids: list[string]
+    authority: Gate SDK; l9-revops stores references only
+  terminal: COMPLETED|FAILED|CANCELLED|BLOCKED|ABSTAINED
+  business_outcomes: list of measured downstream outcomes linked after execution
+must_not_store:
+  - raw_secrets
+  - duplicate_TransportPacket_authority
+  - unredacted_sensitive_payloads_unless_explicitly_required_and_protected
+strict_replay:
+  - use_recorded_prediction_artifacts
+  - no_external_LLM_or_web_calls
+  - no_latest_model_substitution
+  - no_latest_ontology_substitution

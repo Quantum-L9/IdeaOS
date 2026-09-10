@@ -1,0 +1,42 @@
+schema: l9.revops.execution-state-machine/v2
+states:
+- id: RECEIVED
+  terminal: false
+- id: ADMITTED
+  terminal: false
+- id: RUNNING
+  terminal: false
+- id: STEP_RUNNING
+  terminal: false
+- id: WAITING_APPROVAL
+  terminal: false
+- id: RETRYING
+  terminal: false
+- id: COMPENSATING
+  terminal: false
+- id: ESCALATED
+  terminal: false
+- id: COMPLETED
+  terminal: true
+- id: FAILED
+  terminal: true
+- id: CANCELLED
+  terminal: true
+- id: BLOCKED
+  terminal: true
+donor_terminal_mapping:
+  terminal_success: COMPLETED
+  terminal_error: FAILED
+  terminal_cancelled: CANCELLED
+required_transition_classes:
+- on_success
+- on_fail
+- on_timeout
+- on_gate_fail
+- on_retry_exhausted
+- on_cancel
+- on_compensation_failure
+law:
+- failure routing is separate from compensation routing
+- every execution reaches a terminal or a human escalation state with durable evidence
+- resume occurs from the last safely completed/idempotent boundary

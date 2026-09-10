@@ -1,0 +1,51 @@
+schema: l9.revops.compiler-admission-gates/v2
+source: harvested and strengthened from donor generated validators
+fail_closed: true
+gates:
+- id: G01
+  name: no_happy_path_cycles
+  origin: donor
+- id: G02
+  name: no_orphan_steps
+  origin: donor
+- id: G03
+  name: all_steps_reach_terminal_or_escalation
+  origin: donor
+- id: G04
+  name: retry_exhaustion_explicit
+  origin: donor
+  strengthened: true
+- id: G05
+  name: all_capabilities_resolve_to_current_owner
+  origin: donor_action_resolution
+  strengthened: true
+- id: G06
+  name: every_side_effect_has_business_idempotency
+  origin: current_architecture
+- id: G07
+  name: every_protected_side_effect_has_approval_or_explicit_autonomy_policy
+  origin: current_architecture
+- id: G08
+  name: compensation_separate_from_failure_routing
+  origin: harvest_repair
+- id: G09
+  name: compensation_capabilities_resolve_and_are_idempotent
+  origin: harvest_repair
+- id: G10
+  name: no_direct_peer_urls_or_neo4j_access_from_l9_revops
+  origin: Gate/CEG law
+- id: G11
+  name: no_local_generic_inference_or_ranking_owner
+  origin: EIE/CEG law
+- id: G12
+  name: terminal_state_explicit_for_cancel_timeout_gate_failure_and_compensation_failure
+  origin: harvest_repair
+- id: G13
+  name: decision_trace_fields_complete
+  origin: current_architecture
+- id: G14
+  name: suppression_and_duplicate_contact_policy_bound_before_outbound_steps
+  origin: v1 harvest
+- id: G15
+  name: source_mutations_identify_source_of_record_and authority
+  origin: current_architecture

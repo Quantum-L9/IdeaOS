@@ -1,0 +1,426 @@
+name: revops
+version: 0.1.0-harvest
+description: RevOps evidence and inference domain for EIE. Ranking, gates and match scoring are owned by CEG; orchestration
+  is owned by l9-revops.
+authority:
+  owns:
+  - feature evidence extraction
+  - enrichment target schema
+  - confidence/provenance
+  - gap targeting
+  - schema discovery
+  - deterministic/provisional inference
+  - entity resolution hints
+  does_not_own:
+  - candidate ranking
+  - graph match gates/scoring
+  - RevOps workflow orchestration
+  - business side-effect sequencing
+ontology:
+  nodes:
+  - label: Company
+    description: Prospecting organization evidence
+    properties:
+    - name: company_id
+      type: string
+    - name: company_name
+      type: string
+      required: true
+    - name: company_domain
+      type: string
+      required: true
+    - name: company_description
+      type: string
+    - name: company_industry
+      type: string
+    - name: company_sub_industry
+      type: string
+    - name: company_vertical
+      type: string
+    - name: company_type
+      type: string
+    - name: company_ticker_symbol
+      type: string
+    - name: company_is_public
+      type: bool
+    - name: company_founded_year
+      type: int
+    - name: company_age_years
+      type: int
+    - name: employee_count
+      type: int
+    - name: employee_range
+      type: string
+    - name: annual_revenue
+      type: int
+    - name: revenue_range
+      type: string
+    - name: company_funding_total
+      type: int
+    - name: company_funding_stage
+      type: string
+    - name: company_location_city
+      type: string
+    - name: company_location_state
+      type: string
+    - name: company_location_country
+      type: string
+    - name: company_phone
+      type: string
+    - name: company_linkedin_url
+      type: string
+    - name: company_technologies
+      type: list
+    - name: company_icp_score
+      type: float
+    - name: company_intent_score
+      type: float
+    - name: enrichment_timestamp
+      type: datetime
+      required: true
+    - name: enrichment_sources_used
+      type: list
+      required: true
+    - name: enrichment_quality_score
+      type: float
+      required: true
+    enrichment_hints:
+      objective_template: Enrich company evidence for RevOps decisions
+      priority_fields:
+      - company_domain
+      - company_industry
+      - employee_count
+      - annual_revenue
+      - company_technologies
+      - company_icp_score
+      - company_intent_score
+      min_confidence: 0.75
+      max_variations_discovery: 5
+      max_variations_targeted: 3
+  - label: Contact
+    description: Revenue stakeholder evidence
+    properties:
+    - name: contact_id
+      type: string
+    - name: contact_email
+      type: string
+      required: true
+    - name: contact_email_domain
+      type: string
+    - name: contact_first_name
+      type: string
+      required: true
+    - name: contact_last_name
+      type: string
+      required: true
+    - name: contact_full_name
+      type: string
+    - name: contact_title
+      type: string
+    - name: contact_level
+      type: string
+    - name: contact_department
+      type: string
+    - name: contact_function
+      type: string
+    - name: contact_seniority
+      type: string
+    - name: contact_phone
+      type: string
+    - name: contact_linkedin_url
+      type: string
+    - name: contact_location_city
+      type: string
+    - name: contact_location_state
+      type: string
+    - name: contact_location_country
+      type: string
+    - name: contact_company_id
+      type: string
+    - name: contact_company_name
+      type: string
+    - name: contact_company_domain
+      type: string
+    - name: contact_is_decision_maker
+      type: bool
+    - name: contact_engagement_score
+      type: float
+    - name: contact_intent_score
+      type: float
+    - name: contact_days_since_activity
+      type: int
+    - name: contact_owner_id
+      type: string
+    - name: enrichment_timestamp
+      type: datetime
+      required: true
+    - name: enrichment_sources_used
+      type: list
+      required: true
+    - name: enrichment_quality_score
+      type: float
+      required: true
+    enrichment_hints:
+      objective_template: Enrich stakeholder evidence and relationship role clues
+      priority_fields:
+      - contact_title
+      - contact_level
+      - contact_function
+      - contact_is_decision_maker
+      - contact_engagement_score
+      - contact_intent_score
+      - contact_days_since_activity
+      min_confidence: 0.75
+      max_variations_discovery: 5
+      max_variations_targeted: 3
+  - label: Account
+    description: Customer/prospect lifecycle evidence
+    properties:
+    - name: account_id
+      type: string
+    - name: account_name
+      type: string
+      required: true
+    - name: account_domain
+      type: string
+      required: true
+    - name: account_type
+      type: string
+    - name: account_segment
+      type: string
+    - name: account_industry
+      type: string
+    - name: account_sub_industry
+      type: string
+    - name: account_arr
+      type: float
+    - name: account_mrr
+      type: float
+    - name: account_ltv
+      type: float
+    - name: account_health_score
+      type: float
+    - name: account_nrr
+      type: float
+    - name: account_owner_id
+      type: string
+    - name: account_csm_id
+      type: string
+    - name: employee_count
+      type: int
+    - name: employee_range
+      type: string
+    - name: annual_revenue
+      type: int
+    - name: account_location_city
+      type: string
+    - name: account_location_state
+      type: string
+    - name: account_location_country
+      type: string
+    - name: account_phone
+      type: string
+    - name: account_linkedin_url
+      type: string
+    - name: account_contract_start_date
+      type: date
+    - name: account_contract_renewal_date
+      type: date
+    - name: account_days_to_renewal
+      type: int
+    - name: account_product_usage_score
+      type: float
+    - name: account_expansion_score
+      type: float
+    - name: account_churn_risk_score
+      type: float
+    - name: enrichment_timestamp
+      type: datetime
+      required: true
+    - name: enrichment_sources_used
+      type: list
+      required: true
+    - name: enrichment_quality_score
+      type: float
+      required: true
+    enrichment_hints:
+      objective_template: Enrich account health, renewal and expansion evidence
+      priority_fields:
+      - account_arr
+      - account_health_score
+      - account_nrr
+      - account_contract_renewal_date
+      - account_product_usage_score
+      - account_expansion_score
+      - account_churn_risk_score
+      min_confidence: 0.8
+      max_variations_discovery: 5
+      max_variations_targeted: 3
+  - label: Opportunity
+    description: Pipeline opportunity evidence
+    properties:
+    - name: opportunity_id
+      type: string
+    - name: opportunity_name
+      type: string
+      required: true
+    - name: opportunity_stage
+      type: string
+      required: true
+    - name: opportunity_stage_number
+      type: int
+    - name: opportunity_amount
+      type: float
+    - name: opportunity_arr
+      type: float
+    - name: opportunity_probability
+      type: float
+    - name: opportunity_close_date
+      type: date
+    - name: opportunity_days_to_close
+      type: int
+    - name: opportunity_created_date
+      type: date
+    - name: opportunity_age_days
+      type: int
+    - name: opportunity_account_id
+      type: string
+    - name: opportunity_account_name
+      type: string
+    - name: opportunity_owner_id
+      type: string
+    - name: opportunity_owner_name
+      type: string
+    - name: opportunity_type
+      type: string
+    - name: opportunity_lead_source
+      type: string
+    - name: opportunity_last_activity_date
+      type: date
+    - name: opportunity_days_since_activity
+      type: int
+    - name: opportunity_engagement_score
+      type: float
+    - name: opportunity_risk_score
+      type: float
+    - name: opportunity_win_probability_ai
+      type: float
+    - name: opportunity_is_stalled
+      type: bool
+    - name: opportunity_is_at_risk
+      type: bool
+    - name: opportunity_forecast_category
+      type: string
+    - name: enrichment_timestamp
+      type: datetime
+      required: true
+    - name: enrichment_sources_used
+      type: list
+      required: true
+    - name: enrichment_quality_score
+      type: float
+      required: true
+    enrichment_hints:
+      objective_template: Enrich opportunity evidence for prioritization and next-action reasoning
+      priority_fields:
+      - opportunity_stage
+      - opportunity_amount
+      - opportunity_close_date
+      - opportunity_days_since_activity
+      - opportunity_engagement_score
+      - opportunity_risk_score
+      - opportunity_win_probability_ai
+      min_confidence: 0.8
+      max_variations_discovery: 5
+      max_variations_targeted: 3
+queryschema:
+  fields:
+  - name: entity_type
+    type: string
+  - name: entity_id
+    type: string
+  - name: objective
+    type: string
+  - name: requested_fields
+    type: list
+gates: []
+scoring:
+  dimensions: []
+chassisbinding:
+  handleractions:
+  - name: enrich
+  - name: converge
+  - name: discover
+  - name: sync
+  - name: resolve
+  forbidden_actions:
+  - match
+  - outcomes
+semantic_registry:
+  enabled: true
+  canonical_entities:
+  - entity_type: Company
+    resolution_strategy: hybrid
+    resolution_threshold: 0.85
+    key_fields:
+    - company_domain
+    - company_name
+  - entity_type: Contact
+    resolution_strategy: hybrid
+    resolution_threshold: 0.85
+    key_fields:
+    - contact_email
+    - contact_full_name
+    - contact_company_domain
+  - entity_type: Account
+    resolution_strategy: hybrid
+    resolution_threshold: 0.85
+    key_fields:
+    - account_domain
+    - account_name
+  - entity_type: Opportunity
+    resolution_strategy: hybrid
+    resolution_threshold: 0.9
+    key_fields:
+    - opportunity_id
+    - opportunity_name
+    - opportunity_account_id
+inference_rules:
+- rule_id: contact-level-c-level
+  conditions:
+  - field: contact_title
+    operator: CONTAINS
+    value: chief
+  outputs:
+  - field: contact_level
+    value_expr: C-Level
+    derivation_type: classification
+  confidence: 0.75
+  priority: 20
+  domain: revops
+  description: Seed rule only; expand title vocabulary through calibrated rules.
+- rule_id: contact-level-vp
+  conditions:
+  - field: contact_title
+    operator: CONTAINS
+    value: vice president
+  outputs:
+  - field: contact_level
+    value_expr: VP
+    derivation_type: classification
+  confidence: 0.75
+  priority: 15
+  domain: revops
+- rule_id: opportunity-at-risk-high-risk-score
+  conditions:
+  - field: opportunity_risk_score
+    operator: GTE
+    value: 0.65
+  outputs:
+  - field: opportunity_is_at_risk
+    value_expr: true
+    derivation_type: classification
+  confidence: 0.7
+  priority: 10
+  domain: revops
+  description: Provisional threshold; calibration required.

@@ -1,0 +1,57 @@
+schema: l9.revops.acquisition-metadata/v2
+policy:
+  goal: maximize decision-sufficient evidence with minimum cost/latency
+  current_engine: EIE MetaPromptPlanner + inference unlock targeting
+  donor_strategies:
+  - derivation
+  - direct_lookup
+  - multi_source
+  - inference
+  - auto_populate
+  priority_order:
+  - gate_critical
+  - inference_unlock_value
+  - scoring_value
+  - confidence_gap
+  - freshness_gap
+  - cost_latency
+  provider_hints: historical only; current EIE provider policy wins
+entity_priority_fields:
+  Company:
+  - company_domain
+  - company_industry
+  - employee_count
+  - annual_revenue
+  - company_technologies
+  - company_icp_score
+  - company_intent_score
+  Contact:
+  - contact_title
+  - contact_level
+  - contact_function
+  - contact_is_decision_maker
+  - contact_engagement_score
+  - contact_intent_score
+  - contact_days_since_activity
+  Account:
+  - account_arr
+  - account_health_score
+  - account_nrr
+  - account_contract_renewal_date
+  - account_product_usage_score
+  - account_expansion_score
+  - account_churn_risk_score
+  Opportunity:
+  - opportunity_stage
+  - opportunity_amount
+  - opportunity_close_date
+  - opportunity_days_since_activity
+  - opportunity_engagement_score
+  - opportunity_risk_score
+  - opportunity_win_probability_ai
+stop_conditions:
+- decision-sufficiency threshold reached for requested play
+- all gate-critical evidence resolved above confidence threshold
+- no material inference unlock remains
+- marginal expected value of another pass falls below cost/latency threshold
+- maximum pass/budget policy reached

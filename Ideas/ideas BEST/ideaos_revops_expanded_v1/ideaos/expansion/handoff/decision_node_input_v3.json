@@ -1,0 +1,659 @@
+{
+  "schema": "ideaos.decision-node-input/v3",
+  "expansion_packet": {
+    "schema_version": 1,
+    "idea_id": "l9-revops",
+    "source_refs": [
+      "source-pack:l9_revops_full_harvest_v2_2.zip",
+      "github:Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647",
+      "github:cryptoxdog/IB-Odoo_19@7572940375fcf8691b36496c2c52a9d725d7e3ed",
+      "github:Quantum-L9/Enrichment.Inference.Engine@main",
+      "github:Quantum-L9/Cognitive.Engine.Graphs@main"
+    ],
+    "original_center": {
+      "dream": "Build l9-revops as a graph-native RevOps node that turns continuously updated commercial evidence into prioritized, explainable and executable sales actions while reusing EIE, CEG and Gate instead of rebuilding their functions.",
+      "invariant": "The graph remains the commercial world model; EIE owns enrichment, inference, confidence and provenance; CEG owns graph reasoning, ranking and learning; l9-revops owns deterministic play and side effects; predictions may be probabilistic, but every material decision and execution must be reproducible from frozen evidence and versioned policy.",
+      "wedge": "Use IB-Odoo_19 as the first OBSERVE_ONLY consumer domain: ingest actual transaction, margin, claims, commission and workflow state; build and reason over the Action Graph; rank next-best RevOps actions without mutating Odoo.",
+      "proof": "On a bounded live dataset, repeatedly produce next-action rankings whose inputs, confidence, graph paths, predictions and policy decisions replay exactly, whose recommendations are useful against operational ground truth, and whose later observed outcomes bind back to the original action snapshot."
+    },
+    "wide_discoveries": [
+      {
+        "id": "W01",
+        "title": "Shadow-mode Revenue Action Auditor",
+        "claim": "The strongest first product surface is a non-mutating action auditor that continuously ranks what should happen next, explains why, records abstentions, and can be compared with actual operator behavior before autonomy is granted.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip",
+          "github:cryptoxdog/IB-Odoo_19@7572940375fcf8691b36496c2c52a9d725d7e3ed"
+        ]
+      },
+      {
+        "id": "W02",
+        "title": "Enterprise decision-replay governance layer",
+        "claim": "Reproducible DecisionSnapshots, evidence lineage, policy versioning and historical replay can be a core enterprise adoption surface rather than back-office plumbing, especially where AI drift and auditability block deployment.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "W03",
+        "title": "Cross-system action layer",
+        "claim": "After the first Odoo proof, the same Action Graph could sit above heterogeneous CRM, ERP, billing, email and call systems so the product competes as a decision-and-action layer rather than as another system of record.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "W04",
+        "title": "Revenue incident command center",
+        "claim": "Stalled follow-up, missing documents, negative margin, unbilled delivery, unresolved claims and commission leakage can be represented as action-worthy revenue incidents and prioritized through the same Action x Entity x Context model.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "source_refs": [
+          "github:cryptoxdog/IB-Odoo_19@7572940375fcf8691b36496c2c52a9d725d7e3ed"
+        ]
+      },
+      {
+        "id": "W05",
+        "title": "Outcome-priced autonomous plays",
+        "claim": "Once action correctness and attribution are proven, pricing can shift from seats toward autonomous work, recovered revenue, avoided leakage or verified outcome value.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "W06",
+        "title": "PE portfolio operating layer",
+        "claim": "A normalized action ontology and replayable economic outcomes could eventually support portfolio-wide RevOps improvement across multiple operating companies without forcing them onto one CRM.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      },
+      {
+        "id": "W07",
+        "title": "Systems-integrator and RevOps partner channel",
+        "claim": "Implementation partners could distribute the node as an intelligence-and-action overlay for existing customer stacks once repeatable deployment contracts exist.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      },
+      {
+        "id": "W08",
+        "title": "Embedded decision-quality API",
+        "claim": "The action-ranking and evidence/replay surface could later be embedded by CRM, ERP, vertical SaaS or agent vendors that want governed next-best-action without building a full belief-and-graph substrate.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      },
+      {
+        "id": "W09",
+        "title": "RevOps action benchmark and evaluation product",
+        "claim": "Shadow mode creates a natural benchmark: compare graph-ranked actions, simple deterministic baselines, human choices and observed outcomes to measure action quality before production autonomy.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "W10",
+        "title": "Strategic acquisition optionality",
+        "claim": "If the system proves portable action intelligence, replay and economic outcome learning, it may become strategically valuable to CRM, RevOps, enterprise AI governance, ERP or automation buyers.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      },
+      {
+        "id": "W11",
+        "title": "Full CRM replacement",
+        "claim": "The node could theoretically expand into a complete CRM and system of record, owning contacts, pipeline, workflow, messaging and revenue analytics end to end.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      },
+      {
+        "id": "W12",
+        "title": "Full autonomy at first deployment",
+        "claim": "The system could skip shadow and approval stages and immediately send outreach, mutate CRM state and execute commercial actions autonomously.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      }
+    ],
+    "deep_discoveries": [
+      {
+        "id": "D01",
+        "title": "Action Graph as the canonical decision bridge",
+        "claim": "Action must be a first-class graph object. CEG should rank Action x Entity x Context, not stop at ranked accounts, leads or opportunities, while l9-revops alone owns side-effecting execution.",
+        "evidence_state": "VERIFIED",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D02",
+        "title": "Bayesian belief ledger",
+        "claim": "Uncertain commercial claims should carry explicit belief semantics, provenance, calibration state, evidence dependence and temporal validity so confidence becomes a governed input to action eligibility rather than decorative metadata.",
+        "evidence_state": "VERIFIED",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D03",
+        "title": "DecisionSnapshot as enterprise replay primitive",
+        "claim": "Every material decision should bind evidence cutoff, graph and ontology versions, query bundle, feature pipeline, prediction/model artifact, calibration, scoring, policy, action catalog and playbook identity so the decision can be reproduced later without rerunning mutable intelligence.",
+        "evidence_state": "VERIFIED",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D04",
+        "title": "Five-plane edge semantics",
+        "claim": "Truth, inferred, behavioral, action and outcome edges should remain authority-distinct; inferred relationships must never silently masquerade as source truth and outcomes must outrank predictions for learning.",
+        "evidence_state": "VERIFIED",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D05",
+        "title": "Tensor interaction model",
+        "claim": "After sufficient outcome volume exists, graph-conditioned models can estimate P(outcome | action, person, account, opportunity, rep, timing, context), capturing interactions that additive scoring misses.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D06",
+        "title": "Counterfactual shadow evaluation",
+        "claim": "Observe-only deployment can compare recommended actions with actual operator actions and later outcomes, enabling counterfactual or policy evaluation before the system is allowed to mutate revenue systems.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D07",
+        "title": "Outcome-calibration flywheel",
+        "claim": "Executed or observed actions linked to economic outcomes can recalibrate heuristics, model probabilities and CEG weights, improving later action ranking while preserving historical replay.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D08",
+        "title": "Evidence acquisition loop",
+        "claim": "When action eligibility or ranking is blocked by uncertain material evidence, CEG can identify the uncertainty, EIE can target the missing field, and the graph can rerank after enrichment rather than guessing through the gap.",
+        "evidence_state": "VERIFIED",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip",
+          "github:Quantum-L9/Enrichment.Inference.Engine@main"
+        ]
+      },
+      {
+        "id": "D09",
+        "title": "Policy packs as enterprise control surface",
+        "claim": "Autonomy classes, approval thresholds, suppression, protected actions, evidence requirements and abstention rules can become versioned policy packs per customer or risk class, separating learned prediction from deterministic authority.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D10",
+        "title": "Provenance and replay as diligence asset",
+        "claim": "The same evidence lineage, decision snapshots and measured outcome links needed for enterprise trust also create unusually strong diligence artifacts for strategic buyers, investors and customer security review.",
+        "evidence_state": "SUPPORTED_INFERENCE",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D11",
+        "title": "Portable action and play ontology",
+        "claim": "A stable action catalog plus semantic playbook DSL could evolve into a portable RevOps interoperability contract shared across source systems and execution adapters.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D12",
+        "title": "Cross-tenant empirical priors",
+        "claim": "With strong privacy boundaries, aggregated outcomes across tenants could eventually improve priors, calibration or model initialization without sharing raw customer data.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      },
+      {
+        "id": "D13",
+        "title": "Commercial digital twin",
+        "claim": "The combined belief graph, action graph, policy surface and outcome history could eventually support simulation of commercial interventions before execution, approaching a revenue digital twin.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      },
+      {
+        "id": "D14",
+        "title": "Neo4j as the workflow runtime",
+        "claim": "Because playbooks can be represented as graphs, Neo4j could also become the authoritative workflow executor for retries, approvals, side effects and compensation.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": [
+          "source-pack:l9_revops_full_harvest_v2_2.zip"
+        ]
+      },
+      {
+        "id": "D15",
+        "title": "LLM as final policy authority",
+        "claim": "The reasoning model could directly decide whether a commercial action is allowed, using natural-language judgment instead of deterministic policy admission.",
+        "evidence_state": "HYPOTHESIS",
+        "source_refs": []
+      }
+    ],
+    "compounding_loops": [
+      {
+        "id": "L01",
+        "title": "Belief refinement loop",
+        "mechanism": "Action ranking exposes decision-critical uncertainty; CEG identifies the missing or weak evidence; EIE targets enrichment; the updated belief graph unlocks better gates and rankings. Limiting factor: evidence availability and source dependence. Proof: fewer abstentions or materially changed rankings after targeted enrichment.",
+        "evidence_state": "SUPPORTED_INFERENCE"
+      },
+      {
+        "id": "L02",
+        "title": "Outcome calibration loop",
+        "mechanism": "Each recommended or executed action binds to later outcomes; those outcomes calibrate heuristics, probabilities and weights; improved calibration produces better future action ordering. Limiting factor: outcome volume and attribution quality. Proof: prospective calibration and ranking metrics improve out of sample.",
+        "evidence_state": "SUPPORTED_INFERENCE"
+      },
+      {
+        "id": "L03",
+        "title": "Trust to autonomy loop",
+        "mechanism": "Replayable decisions and shadow-mode correctness increase operator trust; policy can grant narrowly broader authority; broader but bounded execution creates more outcome evidence; evidence supports further promotion or rollback. Limiting factor: error severity and operator confidence. Proof: autonomy expands without worsening violation, rollback or correction rates.",
+        "evidence_state": "SUPPORTED_INFERENCE"
+      },
+      {
+        "id": "L04",
+        "title": "Integration embeddedness loop",
+        "mechanism": "More sanctioned source-system connections enrich the commercial world model; better context improves action quality; useful actions justify more workflow integration, increasing embeddedness and switching cost. Limiting factor: integration cost and customer architecture. Proof: action quality or workflow coverage rises as authoritative sources are added.",
+        "evidence_state": "HYPOTHESIS"
+      },
+      {
+        "id": "L05",
+        "title": "Action ontology reuse loop",
+        "mechanism": "Each new play reuses action types, evidence contracts, policy classes and outcome edges; reuse lowers the marginal cost of the next play and increases comparable outcome data. Limiting factor: ontology discipline. Proof: later plays require fewer net-new primitives and reach proof faster.",
+        "evidence_state": "SUPPORTED_INFERENCE"
+      },
+      {
+        "id": "L06",
+        "title": "Proof to liquidity loop",
+        "mechanism": "Measured economic outcomes, replayable governance and repeatable deployment increase strategic credibility; stronger proof improves pricing, fundraising and acquisition optionality; capital or buyer attention can fund broader proof. Limiting factor: actual willingness to pay and strategic fit. Proof: external commercial terms improve at higher proof states.",
+        "evidence_state": "HYPOTHESIS"
+      }
+    ],
+    "persona_effects": [
+      {
+        "lens": "Fortune 100 CRO/CIO buyer + strategic systems lens",
+        "modification": "Make shadow mode, deterministic policy admission, DecisionSnapshot replay, tenant isolation, explicit evidence authority and model/version governance part of the product identity rather than enterprise add-ons. Enterprise expansion must not weaken the first Odoo wedge.",
+        "evidence_state": "SUPPORTED_INFERENCE"
+      },
+      {
+        "lens": "RevOps operator + pragmatic lens",
+        "modification": "Optimize the output around ranked next actions with reason codes, evidence gaps, expected utility and abstention, not around generic dashboards or opaque lead scores. Preserve direct links to source-system entities and economic consequences.",
+        "evidence_state": "SUPPORTED_INFERENCE"
+      },
+      {
+        "lens": "Systems architect + integrative lens",
+        "modification": "Keep the graph as world model and Cypher as deterministic eligibility/traversal, but keep workflow state, retries, approvals and side effects in l9-revops. Tensors are optional predictors above graph context, never authority owners.",
+        "evidence_state": "VERIFIED"
+      },
+      {
+        "lens": "Skeptic / capital allocator + critical lens",
+        "modification": "Require a baseline-comparison proof before broader autonomy or platform expansion. Treat uncalibrated confidence as a reason to enrich, approve or abstain. Delay cross-system, cross-tenant and digital-twin ambitions until the Odoo shadow proof creates measurable value and transferable evidence.",
+        "evidence_state": "SUPPORTED_INFERENCE"
+      }
+    ],
+    "substrate_assessment": {
+      "classification": "foundational_substrate_with_direct_commercial_wedge",
+      "scores_0_to_5": {
+        "reuse_frequency": 5,
+        "workflows_improved": 5,
+        "recurring_friction_removed": 5,
+        "future_option_value": 5,
+        "switching_cost_embeddedness_created": 4,
+        "downstream_acceleration": 5
+      },
+      "score_total": 29,
+      "score_max": 30,
+      "compounding_mechanism": "The same belief, Action Graph, policy, replay and outcome primitives are reusable across many revenue plays, while each new play adds comparable action/outcome evidence.",
+      "direct_commercial_wedge": "Shadow-mode Revenue Action Auditor on IB-Odoo_19.",
+      "smallest_safe_pilot": "Observe-only ranking and replay on live Odoo transaction economics and workflow state with zero external mutation.",
+      "discipline": "Do not turn substrate strength into permission to build a generic platform before the direct wedge proves measurable value."
+    },
+    "candidate_dispositions": [
+      {
+        "candidate_id": "W01",
+        "disposition": "integrate_now",
+        "reason": "It strengthens the existing observe-first wedge and creates a safe proof surface."
+      },
+      {
+        "candidate_id": "W02",
+        "disposition": "integrate_now",
+        "reason": "Replay and drift control are core to the differentiated enterprise thesis and already locked as architecture."
+      },
+      {
+        "candidate_id": "W03",
+        "disposition": "sequence_later",
+        "reason": "Portability is valuable but should follow proof on one truth-bearing system."
+      },
+      {
+        "candidate_id": "W04",
+        "disposition": "integrate_now",
+        "reason": "IB-Odoo_19 already exposes concrete revenue incidents suitable for action ranking without scope explosion."
+      },
+      {
+        "candidate_id": "W05",
+        "disposition": "sequence_later",
+        "reason": "Outcome pricing needs trustworthy attribution, value proof and customer willingness-to-pay evidence."
+      },
+      {
+        "candidate_id": "W06",
+        "disposition": "sequence_later",
+        "reason": "Portfolio value is plausible but depends on cross-system portability and repeatable deployment."
+      },
+      {
+        "candidate_id": "W07",
+        "disposition": "sequence_later",
+        "reason": "Channel leverage matters after the deployment contract is stable and demonstrably valuable."
+      },
+      {
+        "candidate_id": "W08",
+        "disposition": "sequence_later",
+        "reason": "OEM embedding should follow a stable action contract and external demand evidence."
+      },
+      {
+        "candidate_id": "W09",
+        "disposition": "integrate_now",
+        "reason": "A benchmark is part of proof, not a separate platform, and prevents self-congratulatory evaluation."
+      },
+      {
+        "candidate_id": "W10",
+        "disposition": "preserve_option",
+        "reason": "Strategic exit optionality should influence evidence capture, not current product scope."
+      },
+      {
+        "candidate_id": "W11",
+        "disposition": "discard",
+        "reason": "Replacing source systems contradicts the current thin-node thesis and destroys leverage from existing systems."
+      },
+      {
+        "candidate_id": "W12",
+        "disposition": "discard",
+        "reason": "Immediate full autonomy contradicts trust-to-accelerate and enterprise fail-closed policy."
+      },
+      {
+        "candidate_id": "D01",
+        "disposition": "integrate_now",
+        "reason": "This is the missing decision bridge and is now the Phase 1 core."
+      },
+      {
+        "candidate_id": "D02",
+        "disposition": "integrate_now",
+        "reason": "Confidence and evidence quality must influence every material action from the first proof."
+      },
+      {
+        "candidate_id": "D03",
+        "disposition": "integrate_now",
+        "reason": "Replay is required for the reproducibility invariant and enterprise-grade drift control."
+      },
+      {
+        "candidate_id": "D04",
+        "disposition": "integrate_now",
+        "reason": "Authority-distinct edge classes prevent inference from becoming fabricated truth."
+      },
+      {
+        "candidate_id": "D05",
+        "disposition": "sequence_later",
+        "reason": "Tensor interactions are promising but require enough labeled outcomes to justify complexity and calibration."
+      },
+      {
+        "candidate_id": "D06",
+        "disposition": "integrate_now",
+        "reason": "Shadow comparison is the safest route to evidence before side effects are permitted."
+      },
+      {
+        "candidate_id": "D07",
+        "disposition": "integrate_now",
+        "reason": "Outcome binding is essential to prove that the system learns from economic truth."
+      },
+      {
+        "candidate_id": "D08",
+        "disposition": "integrate_now",
+        "reason": "The EIE-CEG convergence loop is already a locked capability and directly improves decision sufficiency."
+      },
+      {
+        "candidate_id": "D09",
+        "disposition": "integrate_now",
+        "reason": "Policy separation is necessary for reproducible decisions and enterprise authority boundaries."
+      },
+      {
+        "candidate_id": "D10",
+        "disposition": "integrate_now",
+        "reason": "Provenance serves trust, audit and future diligence without materially expanding current runtime scope."
+      },
+      {
+        "candidate_id": "D11",
+        "disposition": "sequence_later",
+        "reason": "Standardization value is real only after multiple systems and plays prove a stable common contract."
+      },
+      {
+        "candidate_id": "D12",
+        "disposition": "preserve_option",
+        "reason": "Potentially powerful, but privacy, legal, data-volume and calibration constraints are unresolved."
+      },
+      {
+        "candidate_id": "D13",
+        "disposition": "sequence_later",
+        "reason": "Simulation is a long-horizon consequence of a mature graph/outcome substrate, not a Phase 1 requirement."
+      },
+      {
+        "candidate_id": "D14",
+        "disposition": "discard",
+        "reason": "It reintroduces a graph-native workflow runtime and violates the current owner boundary."
+      },
+      {
+        "candidate_id": "D15",
+        "disposition": "discard",
+        "reason": "Probabilistic reasoning must not become final policy authority; decisions must remain reproducible and deterministic."
+      }
+    ],
+    "revised_center": {
+      "dream": "Create an enterprise-grade commercial decision-and-action layer: a continuously updated probabilistic commercial world model that converts evidence into reproducible, policy-governed next-best actions and learns from economic outcomes across existing revenue systems.",
+      "invariant": "Predictions may be probabilistic; decisions and execution must be reproducible. The graph is the commercial world model, Cypher provides deterministic eligibility and relational reasoning, confidence is evidence-governed, CEG ranks Action x Entity x Context, EIE reduces uncertainty, Gate preserves authority and lineage, and l9-revops alone owns deterministic policy-bound side effects.",
+      "wedge": "Phase 1 is a Shadow-mode Revenue Action Auditor for IB-Odoo_19: continuously construct or update beliefs and action candidates from real Odoo economic and workflow data; use Cypher to fail-close eligibility, CEG to rank Action x Entity x Context, and l9-revops to emit replayable OBSERVE_ONLY recommendations with reason codes, confidence envelopes, abstention and outcome linkage.",
+      "proof": "Over a defined live observation window, show that every recommendation replays exactly from its DecisionSnapshot; uncertain material claims are calibrated or explicitly uncalibrated; high-risk uncertainty causes enrichment, approval or abstention rather than improvisation; ranked actions materially outperform simple deterministic baselines or surface high-value issues operators confirm; and later outcomes bind back to the original action and improve calibration without changing historical replay."
+    },
+    "evidence_register": [
+      {
+        "claim": "Current IdeaOS expansion requires Dream, Invariant, Wedge and Proof plus Wide, Deep, compounding loops, candidate dispositions and a validated decision-node handoff.",
+        "evidence_state": "VERIFIED",
+        "source_ref": "github:Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647"
+      },
+      {
+        "claim": "The source pack already locks the Action Graph, Bayesian belief contract, five edge planes, DecisionSnapshot replay and the invariant that predictions may be probabilistic while decisions and execution remain reproducible.",
+        "evidence_state": "VERIFIED",
+        "source_ref": "source-pack:l9_revops_full_harvest_v2_2.zip"
+      },
+      {
+        "claim": "IB-Odoo_19 exposes transaction revenue, purchase/freight cost, recoveries, gross margin, net margin, commission, claims, state and close preconditions suitable for a truth-bearing first RevOps test.",
+        "evidence_state": "VERIFIED",
+        "source_ref": "github:cryptoxdog/IB-Odoo_19@7572940375fcf8691b36496c2c52a9d725d7e3ed"
+      },
+      {
+        "claim": "Current EIE supports YAML-driven domain schemas, enrichment hints and deterministic inference rules, making RevOps evidence acquisition and belief updates compatible with the existing engine boundary.",
+        "evidence_state": "VERIFIED",
+        "source_ref": "github:Quantum-L9/Enrichment.Inference.Engine@main"
+      },
+      {
+        "claim": "Current CEG domain specs support graph ontology, gates, scoring, feedback loops and outcome signals, providing an existing substrate for RevOps graph reasoning instead of a new graph engine.",
+        "evidence_state": "VERIFIED",
+        "source_ref": "github:Quantum-L9/Cognitive.Engine.Graphs@main"
+      },
+      {
+        "claim": "Fortune 100 buyers will value replay and policy control enough to make them a purchase differentiator.",
+        "evidence_state": "HYPOTHESIS",
+        "source_ref": null
+      },
+      {
+        "claim": "Action-level tensor interaction models will outperform well-designed deterministic and additive graph scoring after enough outcome data exists.",
+        "evidence_state": "HYPOTHESIS",
+        "source_ref": null
+      },
+      {
+        "claim": "Cross-tenant priors can create defensibility without unacceptable privacy or contractual risk.",
+        "evidence_state": "UNKNOWN",
+        "source_ref": null
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "U01",
+        "question": "What exact live Odoo dataset size, history depth and field completeness are available for the first shadow test?",
+        "impact": "Determines whether the first proof can test only deterministic action ranking or also calibration and learned interaction models."
+      },
+      {
+        "id": "U02",
+        "question": "What deterministic baseline should the Action Graph beat in Phase 1?",
+        "impact": "Without a baseline, recommendation quality can look impressive without proving incremental value."
+      },
+      {
+        "id": "U03",
+        "question": "What action-quality metric and operator acceptance threshold counts as material proof?",
+        "impact": "Defines whether the wedge actually increases confidence rather than merely producing activity."
+      },
+      {
+        "id": "U04",
+        "question": "Which CEG domain DSL extensions, if any, are required to represent Action candidates and Action x Entity x Context ranking natively?",
+        "impact": "Could create a small CEG beneficiary patch or reveal that current semantics are already sufficient."
+      },
+      {
+        "id": "U05",
+        "question": "What Gate SDK version and exact capability identifiers will the first l9-revops runtime pin?",
+        "impact": "Required before executable integration and deterministic packet lineage can be considered stable."
+      },
+      {
+        "id": "U06",
+        "question": "Which node or adapter owns outbound communication actions such as email and messaging in the final Constellation?",
+        "impact": "Prevents l9-revops from accidentally becoming a generic communications platform when autonomy expands."
+      },
+      {
+        "id": "U07",
+        "question": "How much labeled action and outcome volume is required before tensor interaction models are statistically useful and calibratable?",
+        "impact": "Controls when D05 can move from sequence_later to integrate_now."
+      },
+      {
+        "id": "U08",
+        "question": "What confidence and calibration thresholds apply to each action risk class?",
+        "impact": "High-impact autonomy must fail closed, but thresholds need evidence rather than arbitrary numbers."
+      },
+      {
+        "id": "U09",
+        "question": "What enterprise requirements for SSO, tenant isolation, data residency, retention, legal hold and immutable audit storage will first external buyers require?",
+        "impact": "Determines the actual enterprise product boundary and implementation burden."
+      },
+      {
+        "id": "U10",
+        "question": "Can outcome attribution distinguish the effect of a recommended action from rep skill, seasonality and concurrent activity?",
+        "impact": "Affects pricing, learning validity and claims of causal value."
+      },
+      {
+        "id": "U11",
+        "question": "What business model produces the best combination of adoption speed, margin and buyer optionality: platform fee, action volume, outcome share or hybrid?",
+        "impact": "Should be tested after proof rather than assumed during Phase 1."
+      },
+      {
+        "id": "U12",
+        "question": "What privacy and contractual constraints would govern any future cross-tenant empirical priors or federated learning?",
+        "impact": "Could preserve or eliminate D12 as a defensibility path."
+      }
+    ],
+    "modifications": [
+      {
+        "target": "phase_1/PHASE_1_LOCK.md",
+        "change": "Promote the continuously updated probabilistic commercial world model feeding a reproducible deterministic action machine to the canonical Phase 1 thesis.",
+        "reason": "The Action Graph closes the missing reasoning-to-execution seam."
+      },
+      {
+        "target": "phase_1/PHASE_1_WEDGE_PROOF.yaml",
+        "change": "Define the IB-Odoo_19 Shadow-mode Revenue Action Auditor as the Phase 1 wedge and proof surface.",
+        "reason": "It provides real economic truth while preserving zero-mutation safety."
+      },
+      {
+        "target": "architecture/ACTION_GRAPH_CONTRACT.yaml",
+        "change": "Treat Action x Entity x Context ranking as Phase 1 terminal decision output from CEG.",
+        "reason": "Entity ranking alone does not produce an executable revenue decision."
+      },
+      {
+        "target": "intelligence/BAYESIAN_BELIEF_UPDATE_CONTRACT.md",
+        "change": "Bind confidence directly to action eligibility, abstention and replay semantics.",
+        "reason": "Confidence must alter decisions rather than decorate them."
+      },
+      {
+        "target": "governance/REPRODUCIBILITY_AND_DRIFT_CONTROL.md",
+        "change": "Promote strict DecisionSnapshot replay to an enterprise product invariant.",
+        "reason": "It prevents drift from silently changing historical decision logic."
+      },
+      {
+        "target": "examples/IB-Odoo_19/",
+        "change": "Make the first consumer example the canonical Phase 1 proof environment and preserve OBSERVE_ONLY authority until proof criteria are met.",
+        "reason": "The live repo already exposes financial and operational ground truth."
+      },
+      {
+        "target": "proof/",
+        "change": "Add baseline comparison, action-quality, abstention, calibration and outcome-binding proof obligations.",
+        "reason": "The next-best-action thesis needs falsifiable evidence, not only runtime correctness."
+      },
+      {
+        "target": "FINAL_IDEA_PACK_INCLUDE.md",
+        "change": "Require this validated IdeaOS expansion packet, gate receipt and decision-node input in the eventual final idea pack.",
+        "reason": "Prevents downstream execution from reverting to the pre-Action-Graph thesis."
+      }
+    ],
+    "decision_node_handoff": {
+      "status": "READY",
+      "blockers": [],
+      "notes": [
+        "Expansion stage only. No GO, CONDITIONAL_GO, HOLD or NO_GO decision is made here.",
+        "Phase 1 thesis is locked in the source pack, but implementation planning remains downstream of decision authorization.",
+        "Material commercial and enterprise-adoption claims remain HYPOTHESIS or UNKNOWN where not verified."
+      ]
+    }
+  },
+  "expansion_gate_receipt": {
+    "schema": "ideaos.expansion-gate-receipt/v1",
+    "idea_id": "l9-revops",
+    "status": "READY",
+    "blockers": [],
+    "input_digest": "sha256:2140d48676ad3549706826742ff1f7e3251b887c454c635dc24ee505d52a6819",
+    "gate_policy_digest": "sha256:d4503c6c3a021400b25b6fbecbbedd4d5a7471c6e45f19086ce63a7a56f253db",
+    "decision_node_handoff_allowed": true
+  },
+  "decision_context": {
+    "authority_rules": [
+      "Explicit current user intent and Phase 1 lock outrank prior proposals.",
+      "Current EIE, CEG and Gate repository contracts outrank historical donor topology.",
+      "Source systems remain authoritative for business records.",
+      "Predictions may be probabilistic; decisions and execution must be reproducible.",
+      "Donor evidence is not authority.",
+      "Unknown rather than invention."
+    ],
+    "constraints": [
+      "Phase 1 consumer is cryptoxdog/IB-Odoo_19.",
+      "Phase 1 autonomy is OBSERVE_ONLY.",
+      "No direct peer URLs or direct graph-driver ownership in l9-revops.",
+      "No final investment/business decision is made by the expander.",
+      "No implementation plan is authorized by this expansion artifact.",
+      "No full CRM replacement, graph workflow runtime or LLM policy authority."
+    ],
+    "capability_refs": [
+      "EIE: enrichment, inference, confidence, provenance, schema discovery and convergence",
+      "CEG: graph ontology, Cypher gates/traversal, ranking, outcome learning and action graph extension",
+      "Gate SDK: inter-node routing and packet lineage",
+      "l9-revops: play lifecycle, policy admission, approval, idempotent side effects and outcome capture"
+    ]
+  }
+}

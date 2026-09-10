@@ -1,0 +1,20 @@
+idea_id: l9-revops
+substrate_assessment:
+  classification: foundational_substrate_with_direct_commercial_wedge
+  scores_0_to_5:
+    reuse_frequency: 5
+    workflows_improved: 5
+    recurring_friction_removed: 5
+    future_option_value: 5
+    switching_cost_embeddedness_created: 4
+    downstream_acceleration: 5
+  score_total: 29
+  score_max: 30
+  compounding_mechanism: The same belief, Action Graph, policy, replay and outcome
+    primitives are reusable across many revenue plays, while each new play adds comparable
+    action/outcome evidence.
+  direct_commercial_wedge: Shadow-mode Revenue Action Auditor on IB-Odoo_19.
+  smallest_safe_pilot: Observe-only ranking and replay on live Odoo transaction economics
+    and workflow state with zero external mutation.
+  discipline: Do not turn substrate strength into permission to build a generic platform
+    before the direct wedge proves measurable value.

@@ -1,0 +1,51 @@
+schema: l9.revops.play/v1
+id: event_triggers
+version: 1.0.0
+objective: Turn external account/contact events into bounded revenue actions with
+  confidence, decay, dedupe, and historical context.
+triggers:
+- type: provider_event
+  events:
+  - funding
+  - champion_change
+  - hiring
+  - competitor_outage
+  - leadership_change
+intelligence:
+  eie:
+  - verify event
+  - research account/contact
+  - source confidence
+  - event-to-revenue relevance
+  ceg:
+  - rank affected accounts/opportunities
+  - relationship context
+  - priority lift
+eligibility:
+- recognized_event_type
+- source_confidence >= threshold
+- entity_resolution_sufficient
+suppression:
+- event_duplicate
+- quiet_period
+- recent_contact
+- manual_hold
+- low_source_confidence
+approval:
+  default: A1
+  requires_human_for:
+  - external outreach for high-risk event types until earned autonomy
+actions:
+- create_or_update_signal
+- create_internal_activity
+- priority_boost
+- draft_contextual_outreach
+outcomes:
+- reply
+- meeting_booked
+- opportunity_created
+- stage_advanced
+- no_response
+idempotency: tenant:provider:provider_event_id_or_hash
+default_autonomy_class: A1
+decision_trace: required

@@ -1,0 +1,344 @@
+schema: l9.revops.harvest-matrix/v1
+rule: donor evidence not authority; every listed donor was inspected and assigned
+  a disposition
+sources:
+- source: eie_ceg/EIE--CEG Revops Integration/ENRICHMENT_GRAPH_INTEGRATION.md
+  sha256: ee4410263d38d6706ab683c2bf45b0141880645f623298b1b6bc1b83f119ad42
+  size: 16552
+  disposition: integrated_now
+  harvested_into:
+  - intelligence/EIE_CEG_CONVERGENCE_LOOP.md
+  - intelligence/SCHEMA_DISCOVERY_MECHANICS.md
+- source: eie_ceg/EIE--CEG Revops Integration/REVOPSOS_DOMAIN_SPEC_v1.0.0.md
+  sha256: 456f93719a21508625265cd96f7d6d17ad99a6ca62f53e9abe50953d9d5a5a67
+  size: 30810
+  disposition: integrated_now
+  harvested_into:
+  - intelligence/CEG_REVOPS_DOMAIN_SPEC.yaml
+  - intelligence/SCORING_DIMENSIONS.md
+  - intelligence/ROUTING_FACTORS.md
+  - intelligence/GRAPH_EDGE_OUTCOME_TAXONOMY.yaml
+- source: eie_ceg/EIE--CEG Revops Integration/COMPLETE REVENUE LOOP (ENRICH + GRAPH).md
+  sha256: af9774e5073ee75ce52cb50638e5bd8a261dbe4cc03aaf94a53c693e2abfa566
+  size: 40959
+  disposition: integrated_now
+  harvested_into:
+  - intelligence/CEG_REVOPS_DOMAIN_SPEC.yaml
+  - intelligence/SCORING_DIMENSIONS.md
+  - intelligence/ROUTING_FACTORS.md
+  - intelligence/GRAPH_EDGE_OUTCOME_TAXONOMY.yaml
+- source: eie_ceg/EIE--CEG Revops Integration/ROUTE ENGINE — Intelligent Lead & Deal
+    Router (ENRICH + GRAPH).md
+  sha256: dc4340bef51a095fad61949770ace588e32a9fe479e13995357369b20d2664fd
+  size: 22617
+  disposition: integrated_now
+  harvested_into:
+  - intelligence/CEG_REVOPS_DOMAIN_SPEC.yaml
+  - intelligence/SCORING_DIMENSIONS.md
+  - intelligence/ROUTING_FACTORS.md
+  - intelligence/GRAPH_EDGE_OUTCOME_TAXONOMY.yaml
+- source: eie_ceg/EIE--CEG Revops Integration/Three-Layer Stack (ENRICH + GRAPH).md
+  sha256: e6ca25010d4dbaec35ab86604945ce94847440e997b702ceb5f7868e4524d140
+  size: 16423
+  disposition: integrated_now
+  harvested_into:
+  - intelligence/EIE_CEG_CONVERGENCE_LOOP.md
+  - intelligence/SCHEMA_DISCOVERY_MECHANICS.md
+- source: eie_ceg/EIE--CEG Revops Integration/SCHEMA_DISCOVERY_LOOP (INFERENCE).md
+  sha256: d10bec9905e11d80c3a6ac8252c6a5b7b5de2fd2568487f546fdea29118f7ef1
+  size: 22623
+  disposition: integrated_now
+  harvested_into:
+  - intelligence/EIE_CEG_CONVERGENCE_LOOP.md
+  - intelligence/SCHEMA_DISCOVERY_MECHANICS.md
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/odoo_prerequisites.csv
+  sha256: 452292efe6b4808d3c486e2f96795b34bc75fb4ff3aac6924168c48342302e4d
+  size: 2100
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/phase1_backlog.csv
+  sha256: 44d6c1a754c1d77f6e0e4b00c5b6b8f2f28b9360ee591f14ee15305f68ec75b8
+  size: 2751
+  disposition: integrated_now
+  harvested_into:
+  - orchestration/PLAY_LIFECYCLE.md
+  - plays/
+  - orchestration/IDEMPOTENCY.md
+  - orchestration/SUPPRESSION_POLICY.yaml
+  - orchestration/APPROVAL_POLICY.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/README.md
+  sha256: 39523fbaceecab8668497577b2c169f355f119848a9cde89c680ca038fe1fa5f
+  size: 1316
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/README copy.md
+  sha256: 44a5fda706a445260d9eaa8f74a3c0e21f66ca867b38a0882a7f892c383d3d35
+  size: 423
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/03-phase-1-implementation-plan.md
+  sha256: d738f8666973affd5aaee0de429d6ac7ef3e7977a4433f8d6b2e63092ad5d5e0
+  size: 5758
+  disposition: integrated_now
+  harvested_into:
+  - orchestration/PLAY_LIFECYCLE.md
+  - plays/
+  - orchestration/IDEMPOTENCY.md
+  - orchestration/SUPPRESSION_POLICY.yaml
+  - orchestration/APPROVAL_POLICY.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/README-phase 4.md
+  sha256: 58757357d5d25cdc46f44c60cdf5592362c5b13da7a5362cb9b5ce43c9fde080
+  size: 651
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/play_inventory.csv
+  sha256: fe091c1b7abc511f9d6a80cb29dde0fda5b01a93efd03c0e1407e5220bcace8a
+  size: 603
+  disposition: integrated_now
+  harvested_into:
+  - orchestration/PLAY_LIFECYCLE.md
+  - plays/
+  - orchestration/IDEMPOTENCY.md
+  - orchestration/SUPPRESSION_POLICY.yaml
+  - orchestration/APPROVAL_POLICY.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/README-Phase 3.md
+  sha256: 7c8c57f7e7b3260e517d213572b494273fb043dee55d8f7adaddb8cedb503dc4
+  size: 746
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/02-repository-structure.md
+  sha256: 850a27ac64a0235594853d797473c47fe985e9d8b416b4aa31d5fe71afedb82d
+  size: 5506
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/01-production-architecture.md
+  sha256: ee83de0ac7e3f3eb1ffb202702f950659b74d5b095622e49ac9e44af3f261ea4
+  size: 9677
+  disposition: integrated_now
+  harvested_into:
+  - orchestration/PLAY_LIFECYCLE.md
+  - plays/
+  - orchestration/IDEMPOTENCY.md
+  - orchestration/SUPPRESSION_POLICY.yaml
+  - orchestration/APPROVAL_POLICY.yaml
+- source: nested/revops_bundle_frontier/revops_bundle_frontier/04-deployment-runbook.md
+  sha256: 9db95eebc87febec7395301491e690bf6e39521a7e06068e7a809e0c0425206d
+  size: 3164
+  disposition: integrated_now
+  harvested_into:
+  - orchestration/PLAY_LIFECYCLE.md
+  - plays/
+  - orchestration/IDEMPOTENCY.md
+  - orchestration/SUPPRESSION_POLICY.yaml
+  - orchestration/APPROVAL_POLICY.yaml
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/README.md
+  sha256: 5c7ac82283e1850e2ea6aa09a6070437ccae8c291005fc269decd89a20e6ebc2
+  size: 2110
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/MANIFEST.json
+  sha256: 2dce374ed35786907f650c5dd04c29843cf8a7113c4f968604e0b40fd46c271a
+  size: 4380
+  disposition: integrated_now
+  harvested_into:
+  - proof/BENCHMARK_REQUIREMENTS.yaml
+  - proof/PILOT_PROOF_STRUCTURE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_4_agentexchange_mcp/openapi_spec.yaml
+  sha256: ae1e451f8a40b0ade12b55a61b839eea939f769ff79d54ef8dc7192c8e791cba
+  size: 6505
+  disposition: proof_semantics_only_topology_superseded
+  harvested_into:
+  - proof/PILOT_PROOF_STRUCTURE.md
+  - transforms/ARCHITECTURE_REWRITE_MAP.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_4_agentexchange_mcp/mcp_server.ts
+  sha256: 2faa970d266624aa7cb279956cfde40c05ff853d6ee652752cbddb1a733efb83
+  size: 4628
+  disposition: proof_semantics_only_topology_superseded
+  harvested_into:
+  - proof/PILOT_PROOF_STRUCTURE.md
+  - transforms/ARCHITECTURE_REWRITE_MAP.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_4_agentexchange_mcp/agentexchange_listing_draft.md
+  sha256: ddff660c55fe291be0f116555700de051332daf40051a7085ef3e7d55c87d049
+  size: 3392
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_2_demo_stack/synthetic_sfdc_dataset_schema.json
+  sha256: 3783c4ebe37ccb179dd8676f4574efb34cfcecf3b147296feb31f127c00931e0
+  size: 1593
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_2_demo_stack/bootstrap.sh
+  sha256: 5630051876ba0550c6b676740dd08f6402af385cc6825c2890f8779142348026
+  size: 1835
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_2_demo_stack/docker-compose.yml
+  sha256: 4759740c8bf1410d74b968a1442af7c7df47836ac85e74aa47c82e6f736ff130
+  size: 2447
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_5_benchmarks/ci_benchmark_workflow.yml
+  sha256: 8f422ac74d7d76433d194fd0bb43884f3bb3da2e554d2e58b1f9a3236cedff7e
+  size: 2178
+  disposition: integrated_now
+  harvested_into:
+  - proof/BENCHMARK_REQUIREMENTS.yaml
+  - proof/PILOT_PROOF_STRUCTURE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_5_benchmarks/benchmark_runner.py
+  sha256: 972710ba0ebc3db7e8f1fcf70ef5d234f503dcc0ce81943fb02ed884d0850b69
+  size: 6568
+  disposition: integrated_now
+  harvested_into:
+  - proof/BENCHMARK_REQUIREMENTS.yaml
+  - proof/PILOT_PROOF_STRUCTURE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_6_pilots/pilot_outbound_targets.csv
+  sha256: 92c92cb316a4373d8a5b33fc065320fb1f6b8a93bcc36d7b996b1b1da6b53fba
+  size: 2750
+  disposition: integrated_now
+  harvested_into:
+  - proof/PILOT_PROOF_STRUCTURE.md
+  - proof/BUYER_READY_EVIDENCE_PACKAGE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_6_pilots/leave_behind_brief.md
+  sha256: a31a9630020ae53b65789bc52ed84ab60a1bf10a375ab1f565e8c52c8b493cc6
+  size: 2538
+  disposition: integrated_now
+  harvested_into:
+  - proof/PILOT_PROOF_STRUCTURE.md
+  - proof/BUYER_READY_EVIDENCE_PACKAGE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_6_pilots/weekly_review_template.md
+  sha256: 51c4316f1765331b0d65329972d121797042cf5e75666817d36d3e904dc7ad31
+  size: 1518
+  disposition: integrated_now
+  harvested_into:
+  - proof/PILOT_PROOF_STRUCTURE.md
+  - proof/BUYER_READY_EVIDENCE_PACKAGE.md
+- source: nested/L9_RevenueGraphIntelligenceEngine_Sprint01/move_6_pilots/pilot_LOI_template.md
+  sha256: 19100ce37c10c2f5b03648974a677bf0c35e63482404f1fc9a83e89af5be1c1e
+  size: 2398
+  disposition: integrated_now
+  harvested_into:
+  - proof/PILOT_PROOF_STRUCTURE.md
+  - proof/BUYER_READY_EVIDENCE_PACKAGE.md
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase2_architecture/rao_data_platform_interaction.md
+  sha256: 7bad93ca88d16cce23f7bcdc27a0272ae40a3813955448a2c5bc3306b549f887
+  size: 7572
+  disposition: reviewed_no_unique_runtime_authority
+  harvested_into:
+  - harvest/SOURCE_HARVEST_MATRIX.yaml
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase2_architecture/revops_stack_blueprint.md
+  sha256: f92021ab8575fe5df4c070069458d99dd6e3fafcbef52d7e3596d6f721ccf091
+  size: 6203
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase1_landscape/agentforce_revops_components.md
+  sha256: 580dba5a52b16c875aaf4318c7a12a69532355bfe50e5ec1f1c184ad786c6f47
+  size: 3261
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase1_landscape/mcp_revops_framework.md
+  sha256: 5e3f666733cb7c233f135e2fe01107b91336c308b5589b071d3bb6f0aeaf0349
+  size: 4885
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase1_landscape/gong_clari_pipeline_management.md
+  sha256: 36311a085609e5acbc20a2c3ff569830a1ead6438310ee7cfcd97cbe2c793772
+  size: 3322
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase4_risks/failure_modes_governance.md
+  sha256: 0b2585f180b35462dd3a958a1626542ec05b5214536246d48e1a2dd0e24ada61
+  size: 7529
+  disposition: integrated_now
+  harvested_into:
+  - proof/TRUST_ACCELERATE_AUTONOMY.yaml
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase3_roadmap/90_day_sprint_roadmap.md
+  sha256: 750b140ac79566d60e32e198f11436ef00b28d964c57139f2a447c0b716e5382
+  size: 9630
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase3_roadmap/trust_accelerate_pattern.md
+  sha256: 238ebb209646f4cdd3321ce353b14e3dd9f81ddc096ddf6c31b78ad58a786929
+  size: 7542
+  disposition: integrated_now
+  harvested_into:
+  - proof/TRUST_ACCELERATE_AUTONOMY.yaml
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase6_insights/10x_revops_stack.md
+  sha256: cf624307b4926ef42d24976667dd27a1a6ea5cf46567b6ba740bb95948b0b520
+  size: 5742
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase6_insights/maturity_model.md
+  sha256: 1c8284e6a9db4a0f5f83786311df0e270e8219a503e2eb4edcc797dbe7798954
+  size: 6803
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: nested/l9_labs_revops_pack/l9_labs_revops_pack/phase6_insights/top10_insights.md
+  sha256: 4b73037bbb363143971382eb8c77894b2658fdc3c0d0b8da724bf88699205d94
+  size: 8966
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: spec(20260908-140302).yaml
+  sha256: 98807e0d27e2be4ea3a0aa8ec971d2cff65857f4aaeddb8c10228e98ff7219a0
+  size: 14844
+  disposition: integrated_now
+  harvested_into:
+  - orchestration/PLAYBOOK_COMPILER_CONTRACT.md
+  - plays/EXISTING_SPEC_PLAYBOOK_HARVEST.md
+- source: compiler(20260908-140303).py
+  sha256: ddaface501a80b839eadffcfe911c7ba65655af33300b4e42afbbfad7d1402a4
+  size: 36003
+  disposition: integrated_now
+  harvested_into:
+  - orchestration/PLAYBOOK_COMPILER_CONTRACT.md
+  - plays/EXISTING_SPEC_PLAYBOOK_HARVEST.md
+- source: L9-RevOps-Implementation-Pack.md
+  sha256: 6c62237dd9f269b425d6e13e052ebd8abb7478fd5dfe9eecd477d3f133094da2
+  size: 42147
+  disposition: donor_code_semantics_not_authority
+  harvested_into:
+  - transforms/ARCHITECTURE_REWRITE_MAP.md
+  - intelligence/EIE_REVOPS_INFERENCE_RULES.yaml
+- source: Autonomous RevOps Agent Platform — Nuclear Deep Re(20260908-140420).md
+  sha256: 0cb41bf1872867fb9f0868d808050b0257b85a956ffdaae08b2b1bde9bea21f7
+  size: 36329
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md
+- source: RevOps Autonomous Execution TAM Analysis.md
+  sha256: dacec5a549eeec12384ec416dd01f65a39256884acc215199454038e5352188e
+  size: 34125
+  disposition: research_harvest
+  harvested_into:
+  - research/RESEARCH_CORPUS_NOT_AUTHORITY.md
+  - proof/COMMERCIALIZATION_LIQUIDITY_GATE.md

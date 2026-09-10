@@ -1,0 +1,23 @@
+schema: l9.revops.suppression-policy/v1
+principles:
+- suppress_before_send
+- reason_code_required
+- alternate_action_when_possible
+- suppression_is_not_negative_outcome
+reason_codes:
+- duplicate_business_window
+- recent_contact
+- active_opportunity_conflict
+- open_dispute
+- open_support_escalation
+- do_not_contact
+- approval_required
+- insufficient_confidence
+- quiet_period
+- event_duplicate
+- rate_limit
+- manual_hold
+default_behavior:
+  external_side_effect: block
+  internal_logging: allow
+  feedback_label: suppressed
