@@ -36,6 +36,7 @@ where = ["src"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+extend-exclude = ["Ideas", ".cursor"]
 
 [tool.ruff.lint]
 select = ["E", "F", "B", "I", "UP"]

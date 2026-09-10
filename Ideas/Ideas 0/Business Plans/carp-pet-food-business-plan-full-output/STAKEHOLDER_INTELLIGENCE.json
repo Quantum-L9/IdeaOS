@@ -1,0 +1,864 @@
+{
+  "analysis_id": "TOM-CARP-001",
+  "decision_context": "Select the product, location, financing, proof sequence, and stakeholder evidence required for a silver-carp pet-food launch.",
+  "decision_outputs": {
+    "belief_goal_intention_hypothesis_register": [
+      "HYP-C1",
+      "HYP-C2",
+      "HYP-L1",
+      "HYP-L2",
+      "HYP-R1",
+      "HYP-R2"
+    ],
+    "business_plan_section_updates": [
+      "Customer wedge",
+      "Location and operations",
+      "Financing strategy",
+      "Regulatory plan",
+      "Risk register",
+      "ToTH paths"
+    ],
+    "evidence_and_cue_matrix": [
+      "CUE-C1",
+      "CUE-C2",
+      "CUE-L1",
+      "CUE-L2",
+      "CUE-R1",
+      "CUE-R2"
+    ],
+    "key_misunderstanding_risks": [
+      "Customers may hear invasive species and infer unsafe or low-quality food.",
+      "Lenders may treat public-removal activity as guaranteed supply or revenue when it is not."
+    ],
+    "negotiation_and_adoption_implications": [
+      "Lead with tested nutrition, safety, palatability, and value; use sustainability as reinforcement rather than the only reason to buy.",
+      "Use staged capital, transparent downside cases, and written pre-commitment checklists."
+    ],
+    "stakeholder_map": [
+      "Customers control trial and repeat purchase; lenders control debt terms; regulators control food-safety and labeling readiness."
+    ],
+    "stakeholder_response_scenarios": [
+      "SCN-BASE",
+      "SCN-SKEPTICAL",
+      "SCN-SUPPORTIVE",
+      "SCN-MISUNDERSTOOD",
+      "SCN-CONFLICT",
+      "SCN-TRUST",
+      "SCN-DELAY",
+      "SCN-NO-PARTNER"
+    ],
+    "trust_and_credibility_requirements": [
+      "Batch contaminant evidence, complete-and-balanced substantiation, traceable sourcing, transparent claims, and written commitments."
+    ],
+    "validation_interviews_or_experiments": [
+      "Paid treat test and repeat-purchase cohort",
+      "Co-packer and supplier term-sheet process",
+      "Lender pre-application meeting",
+      "FDA/state feed counsel and label review"
+    ]
+  },
+  "depth_policy": {
+    "conditional_max_order": 2,
+    "default_max_order": 1,
+    "exceptional_max_order": 3,
+    "maximum_hypotheses_per_stakeholder": 4
+  },
+  "final": {
+    "confidence": "MEDIUM",
+    "material_unknowns": [
+      "Paid customer repeat purchase",
+      "Lender underwriting response",
+      "Regulatory label and food-safety review",
+      "Supplier and co-packer commitments"
+    ],
+    "next_action": "Run paid product tests, lender pre-application review, regulator/label review, and supplier/co-packer diligence before irreversible commitment.",
+    "status": "CONSOLIDATED"
+  },
+  "material_stakeholder_ids": [
+    "STK-CUSTOMER",
+    "STK-LENDER",
+    "STK-REGULATOR"
+  ],
+  "plan_mode": "exemplary",
+  "safety_review": {
+    "high_stakes_human_review_required": true,
+    "manipulation_or_deception_guidance": false,
+    "private_chain_of_thought": false,
+    "protected_trait_inference": false,
+    "psychological_diagnosis": false
+  },
+  "scenarios": [
+    {
+      "assumptions": [
+        "Only the named stakeholder condition changes; financial and operational baselines remain fixed unless specified."
+      ],
+      "business_impact": "Customers trial treats, lenders request standard diligence, and regulators require ordinary food-safety and label evidence.",
+      "early_warning_indicators": [
+        "Written commitments, conversion, approval timing, or evidence quality falls below the plan threshold."
+      ],
+      "mitigation": [
+        "Use staged commitments, transparent evidence, alternative suppliers/co-packers, conservative financing, and human review."
+      ],
+      "predicted_actions": [
+        "Stakeholders act according to the referenced hypotheses, subject to validation."
+      ],
+      "scenario_id": "SCN-BASE",
+      "scenario_type": "baseline_stakeholder_response",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C1",
+        "HYP-L1",
+        "HYP-R1"
+      ],
+      "validation_evidence": [
+        "Paid purchase and repeat data, signed commercial documents, written lender feedback, or regulatory checklist."
+      ]
+    },
+    {
+      "assumptions": [
+        "Only the named stakeholder condition changes; financial and operational baselines remain fixed unless specified."
+      ],
+      "business_impact": "Customers resist the invasive-fish framing or lenders discount unproven demand.",
+      "early_warning_indicators": [
+        "Written commitments, conversion, approval timing, or evidence quality falls below the plan threshold."
+      ],
+      "mitigation": [
+        "Use staged commitments, transparent evidence, alternative suppliers/co-packers, conservative financing, and human review."
+      ],
+      "predicted_actions": [
+        "Stakeholders act according to the referenced hypotheses, subject to validation."
+      ],
+      "scenario_id": "SCN-SKEPTICAL",
+      "scenario_type": "skeptical_stakeholder",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C2",
+        "HYP-L2",
+        "HYP-R2"
+      ],
+      "validation_evidence": [
+        "Paid purchase and repeat data, signed commercial documents, written lender feedback, or regulatory checklist."
+      ]
+    },
+    {
+      "assumptions": [
+        "Only the named stakeholder condition changes; financial and operational baselines remain fixed unless specified."
+      ],
+      "business_impact": "Retailers and public agencies amplify the ecological benefit after safety and product proof are established.",
+      "early_warning_indicators": [
+        "Written commitments, conversion, approval timing, or evidence quality falls below the plan threshold."
+      ],
+      "mitigation": [
+        "Use staged commitments, transparent evidence, alternative suppliers/co-packers, conservative financing, and human review."
+      ],
+      "predicted_actions": [
+        "Stakeholders act according to the referenced hypotheses, subject to validation."
+      ],
+      "scenario_id": "SCN-SUPPORTIVE",
+      "scenario_type": "supportive_stakeholder",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C1",
+        "HYP-L1",
+        "HYP-R1"
+      ],
+      "validation_evidence": [
+        "Paid purchase and repeat data, signed commercial documents, written lender feedback, or regulatory checklist."
+      ]
+    },
+    {
+      "assumptions": [
+        "Only the named stakeholder condition changes; financial and operational baselines remain fixed unless specified."
+      ],
+      "business_impact": "The sustainability story is heard as low-quality waste conversion rather than premium nutrition.",
+      "early_warning_indicators": [
+        "Written commitments, conversion, approval timing, or evidence quality falls below the plan threshold."
+      ],
+      "mitigation": [
+        "Use staged commitments, transparent evidence, alternative suppliers/co-packers, conservative financing, and human review."
+      ],
+      "predicted_actions": [
+        "Stakeholders act according to the referenced hypotheses, subject to validation."
+      ],
+      "scenario_id": "SCN-MISUNDERSTOOD",
+      "scenario_type": "misunderstood_value_proposition",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C2",
+        "HYP-L2"
+      ],
+      "validation_evidence": [
+        "Paid purchase and repeat data, signed commercial documents, written lender feedback, or regulatory checklist."
+      ]
+    },
+    {
+      "assumptions": [
+        "Only the named stakeholder condition changes; financial and operational baselines remain fixed unless specified."
+      ],
+      "business_impact": "Removal programs want volume while the brand requires consistent quality, timing, and specifications.",
+      "early_warning_indicators": [
+        "Written commitments, conversion, approval timing, or evidence quality falls below the plan threshold."
+      ],
+      "mitigation": [
+        "Use staged commitments, transparent evidence, alternative suppliers/co-packers, conservative financing, and human review."
+      ],
+      "predicted_actions": [
+        "Stakeholders act according to the referenced hypotheses, subject to validation."
+      ],
+      "scenario_id": "SCN-CONFLICT",
+      "scenario_type": "conflicting_incentives",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C1",
+        "HYP-L1",
+        "HYP-R1"
+      ],
+      "validation_evidence": [
+        "Paid purchase and repeat data, signed commercial documents, written lender feedback, or regulatory checklist."
+      ]
+    },
+    {
+      "assumptions": [
+        "Only the named stakeholder condition changes; financial and operational baselines remain fixed unless specified."
+      ],
+      "business_impact": "A contaminant, sourcing, or claim discrepancy damages retailer, consumer, and lender trust.",
+      "early_warning_indicators": [
+        "Written commitments, conversion, approval timing, or evidence quality falls below the plan threshold."
+      ],
+      "mitigation": [
+        "Use staged commitments, transparent evidence, alternative suppliers/co-packers, conservative financing, and human review."
+      ],
+      "predicted_actions": [
+        "Stakeholders act according to the referenced hypotheses, subject to validation."
+      ],
+      "scenario_id": "SCN-TRUST",
+      "scenario_type": "trust_breakdown",
+      "stakeholder_hypothesis_ids": [
+        "HYP-L2",
+        "HYP-R2"
+      ],
+      "validation_evidence": [
+        "Paid purchase and repeat data, signed commercial documents, written lender feedback, or regulatory checklist."
+      ]
+    },
+    {
+      "assumptions": [
+        "Only the named stakeholder condition changes; financial and operational baselines remain fixed unless specified."
+      ],
+      "business_impact": "Regulatory review, co-packer setup, supply, or financing delays first revenue.",
+      "early_warning_indicators": [
+        "Written commitments, conversion, approval timing, or evidence quality falls below the plan threshold."
+      ],
+      "mitigation": [
+        "Use staged commitments, transparent evidence, alternative suppliers/co-packers, conservative financing, and human review."
+      ],
+      "predicted_actions": [
+        "Stakeholders act according to the referenced hypotheses, subject to validation."
+      ],
+      "scenario_id": "SCN-DELAY",
+      "scenario_type": "downside_or_delay",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C2",
+        "HYP-L2",
+        "HYP-R2"
+      ],
+      "validation_evidence": [
+        "Paid purchase and repeat data, signed commercial documents, written lender feedback, or regulatory checklist."
+      ]
+    },
+    {
+      "assumptions": [
+        "Only the named stakeholder condition changes; financial and operational baselines remain fixed unless specified."
+      ],
+      "business_impact": "The business proceeds without public incentives or one supply/co-packing partner using the Illinois base and staged launch.",
+      "early_warning_indicators": [
+        "Written commitments, conversion, approval timing, or evidence quality falls below the plan threshold."
+      ],
+      "mitigation": [
+        "Use staged commitments, transparent evidence, alternative suppliers/co-packers, conservative financing, and human review."
+      ],
+      "predicted_actions": [
+        "Stakeholders act according to the referenced hypotheses, subject to validation."
+      ],
+      "scenario_id": "SCN-NO-PARTNER",
+      "scenario_type": "counterfactual_without_key_incentive_or_partner",
+      "stakeholder_hypothesis_ids": [
+        "HYP-C1",
+        "HYP-L1"
+      ],
+      "validation_evidence": [
+        "Paid purchase and repeat data, signed commercial documents, written lender feedback, or regulatory checklist."
+      ]
+    }
+  ],
+  "schema": "business-plan.stakeholder-intelligence.v1",
+  "stakeholders": [
+    {
+      "business_impact": "Controls trial, repeat purchase, price realization, and brand credibility.",
+      "contradictions": [
+        "Stated interest in sustainable products may not predict purchase when price, palatability, or safety concerns appear."
+      ],
+      "evidence_and_cues": [
+        {
+          "conflicts_with_hypothesis_ids": [],
+          "cue_id": "CUE-C1",
+          "cue_type": "observed_action",
+          "evidence_ref": "CHIPPIN-2026",
+          "status": "OBSERVED",
+          "supports_hypothesis_ids": [
+            "HYP-C1"
+          ],
+          "value": "Existing brands sell invasive-fish products.",
+          "weighted_reliability": 0.8429,
+          "weights": {
+            "consistency": 0.8,
+            "contextual_fit": 0.9,
+            "directness": 0.9,
+            "incentive_to_misrepresent": 0.2,
+            "recency": 0.9,
+            "sample_adequacy": 0.7,
+            "source_reliability": 0.9
+          }
+        },
+        {
+          "conflicts_with_hypothesis_ids": [
+            "HYP-C1"
+          ],
+          "cue_id": "CUE-C2",
+          "cue_type": "evidence_gap",
+          "evidence_ref": "USER-IDEA-001",
+          "status": "OBSERVED",
+          "supports_hypothesis_ids": [
+            "HYP-C2"
+          ],
+          "value": "No venture-specific paid cohort exists.",
+          "weighted_reliability": 0.9857,
+          "weights": {
+            "consistency": 1,
+            "contextual_fit": 1,
+            "directness": 1,
+            "incentive_to_misrepresent": 0,
+            "recency": 1,
+            "sample_adequacy": 0.9,
+            "source_reliability": 1
+          }
+        }
+      ],
+      "expected_actions": [
+        {
+          "action_id": "ACT-C1",
+          "based_on_hypothesis_ids": [
+            "HYP-C1"
+          ],
+          "business_impact": "Enables low-capital proof and first revenue.",
+          "description": "Purchase a low-commitment treat trial and repeat if the dog accepts it and evidence is credible.",
+          "early_warning_indicator": "Paid trial does not convert into a second order.",
+          "probability_band": "MEDIUM"
+        },
+        {
+          "action_id": "ACT-C2",
+          "based_on_hypothesis_ids": [
+            "HYP-C2"
+          ],
+          "business_impact": "Increases CAC and slows kibble adoption.",
+          "description": "Decline or delay purchase when the ingredient is framed without quality evidence.",
+          "early_warning_indicator": "Safety or quality objections dominate interviews and returns.",
+          "probability_band": "MEDIUM"
+        }
+      ],
+      "hypotheses": [
+        {
+          "business_impact": "Supports treats-first acquisition and evidence-led messaging.",
+          "confidence": {
+            "assumption_count_penalty": 0.15,
+            "calculation_validation": 0.8,
+            "model_consistency": 0.8,
+            "overall": 0.84,
+            "source_agreement": 0.75,
+            "source_quality": 0.84,
+            "source_recency": 0.85,
+            "unresolved_unknown_penalty": 0.2
+          },
+          "disconfirming_evidence_refs": [
+            "OBS-C2"
+          ],
+          "expected_action_ids": [
+            "ACT-C1"
+          ],
+          "hypothesis_id": "HYP-C1",
+          "inference_status": "PLAUSIBLE",
+          "inferred_beliefs": [
+            "A tested invasive-fish product can be premium and safe."
+          ],
+          "inferred_constraints": [
+            "Price premium, trust, label clarity, and veterinarian confidence."
+          ],
+          "inferred_desires": [
+            "Healthy food that solves allergy or protein-variety needs without sacrificing palatability."
+          ],
+          "inferred_intentions": [
+            "Trial through a treat before committing to kibble."
+          ],
+          "order": 1,
+          "possible_emotional_appraisals": [
+            "Curiosity if the environmental benefit is credible; caution if invasive species sounds unsafe."
+          ],
+          "supporting_evidence_refs": [
+            "OBS-C1",
+            "STATED-C1"
+          ],
+          "validation_method": "Measure paid trial and 60-day repeat purchase."
+        },
+        {
+          "business_impact": "Could suppress conversion unless safety, nutrition, and palatability proof lead the story.",
+          "confidence": {
+            "assumption_count_penalty": 0.15,
+            "calculation_validation": 0.8,
+            "model_consistency": 0.8,
+            "overall": 0.62,
+            "source_agreement": 0.75,
+            "source_quality": 0.62,
+            "source_recency": 0.85,
+            "unresolved_unknown_penalty": 0.2
+          },
+          "disconfirming_evidence_refs": [
+            "OBS-C1"
+          ],
+          "expected_action_ids": [
+            "ACT-C2"
+          ],
+          "hypothesis_id": "HYP-C2",
+          "inference_status": "PLAUSIBLE",
+          "inferred_beliefs": [
+            "Invasive carp may be a low-status or risky ingredient despite sustainability claims."
+          ],
+          "inferred_constraints": [
+            "Limited familiarity and no direct proof from this brand."
+          ],
+          "inferred_desires": [
+            "Avoid feeding risk and social regret."
+          ],
+          "inferred_intentions": [
+            "Reject, delay, or require stronger testing and guarantees."
+          ],
+          "order": 1,
+          "possible_emotional_appraisals": [
+            "Disgust, distrust, or uncertainty are possible but not facts."
+          ],
+          "supporting_evidence_refs": [
+            "OBS-C2"
+          ],
+          "validation_method": "Interview non-buyers and test alternative naming, proof, and price."
+        }
+      ],
+      "max_order_used": 1,
+      "observable_facts": [
+        {
+          "evidence_refs": [
+            "CHIPPIN-2026"
+          ],
+          "id": "OBS-C1",
+          "statement": "Comparable brands currently sell invasive-fish dog treats and food, demonstrating category existence but not this venture\u2019s conversion rate.",
+          "status": "OBSERVED"
+        },
+        {
+          "evidence_refs": [
+            "USER-IDEA-001"
+          ],
+          "id": "OBS-C2",
+          "statement": "The source plan contains no paid customer cohort, repeat-purchase, or product palatability evidence for this venture.",
+          "status": "OBSERVED"
+        }
+      ],
+      "role_in_business_outcome": "Determines whether novel-protein and ecological positioning convert into durable paid demand.",
+      "stakeholder_id": "STK-CUSTOMER",
+      "stakeholder_type": "customer",
+      "stated_positions": [
+        {
+          "evidence_refs": [
+            "USER-IDEA-001"
+          ],
+          "id": "STATED-C1",
+          "statement": "Target customers are described as seeking novel, hypoallergenic, high-protein, and sustainable pet food.",
+          "status": "STATED"
+        }
+      ],
+      "validation_method": "Run blinded palatability, paid conversion, repeat-purchase, and price-sensitivity tests with dog owners and independent retailers."
+    },
+    {
+      "business_impact": "Controls debt amount, covenants, guarantee exposure, closing time, and liquidity.",
+      "contradictions": [
+        "Program fit and favorable modeled DSCR do not equal credit approval."
+      ],
+      "evidence_and_cues": [
+        {
+          "conflicts_with_hypothesis_ids": [],
+          "cue_id": "CUE-L1",
+          "cue_type": "calculation",
+          "evidence_ref": "FINANCING-CARP-001",
+          "status": "OBSERVED",
+          "supports_hypothesis_ids": [
+            "HYP-L1"
+          ],
+          "value": "Modeled downside DSCR remains above 1.7.",
+          "weighted_reliability": 0.9571,
+          "weights": {
+            "consistency": 0.95,
+            "contextual_fit": 1,
+            "directness": 1,
+            "incentive_to_misrepresent": 0.1,
+            "recency": 1,
+            "sample_adequacy": 0.9,
+            "source_reliability": 0.95
+          }
+        },
+        {
+          "conflicts_with_hypothesis_ids": [],
+          "cue_id": "CUE-L2",
+          "cue_type": "commitment_status",
+          "evidence_ref": "FINANCING-CARP-001",
+          "status": "OBSERVED",
+          "supports_hypothesis_ids": [
+            "HYP-L1",
+            "HYP-L2"
+          ],
+          "value": "Debt is not approved or committed.",
+          "weighted_reliability": 1.0,
+          "weights": {
+            "consistency": 1,
+            "contextual_fit": 1,
+            "directness": 1,
+            "incentive_to_misrepresent": 0,
+            "recency": 1,
+            "sample_adequacy": 1,
+            "source_reliability": 1
+          }
+        }
+      ],
+      "expected_actions": [
+        {
+          "action_id": "ACT-L1",
+          "based_on_hypothesis_ids": [
+            "HYP-L1"
+          ],
+          "business_impact": "Could close the recommended stack.",
+          "description": "Advance underwriting after paid demand, co-packer terms, supply agreements, and owner-equity proof are documented.",
+          "early_warning_indicator": "The lender repeats requests for the same missing commercial evidence.",
+          "probability_band": "MEDIUM"
+        },
+        {
+          "action_id": "ACT-L2",
+          "based_on_hypothesis_ids": [
+            "HYP-L2"
+          ],
+          "business_impact": "Raises investor equity or delays launch.",
+          "description": "Reduce the amount or add covenants when first-revenue timing, collateral, or supply remains uncertain.",
+          "early_warning_indicator": "Credit discussion shifts from cash flow to sponsor support and guarantees.",
+          "probability_band": "MEDIUM"
+        }
+      ],
+      "hypotheses": [
+        {
+          "business_impact": "Supports STACK-REC with closing gates and staged draws.",
+          "confidence": {
+            "assumption_count_penalty": 0.15,
+            "calculation_validation": 0.8,
+            "model_consistency": 0.8,
+            "overall": 0.88,
+            "source_agreement": 0.75,
+            "source_quality": 0.88,
+            "source_recency": 0.85,
+            "unresolved_unknown_penalty": 0.2
+          },
+          "disconfirming_evidence_refs": [],
+          "expected_action_ids": [
+            "ACT-L1"
+          ],
+          "hypothesis_id": "HYP-L1",
+          "inference_status": "STRONGLY_SUPPORTED",
+          "inferred_beliefs": [
+            "A staged co-packed launch is less risky than funding owned extrusion before demand proof."
+          ],
+          "inferred_constraints": [
+            "Pre-revenue demand uncertainty, co-packer dependence, and uncommitted supply."
+          ],
+          "inferred_desires": [
+            "Repayment capacity, liquidity, collateral clarity, and owner commitment."
+          ],
+          "inferred_intentions": [
+            "Request owner equity, guarantees, evidence milestones, and conservative covenants."
+          ],
+          "order": 1,
+          "possible_emotional_appraisals": [
+            "Caution is likely given pre-revenue execution risk."
+          ],
+          "supporting_evidence_refs": [
+            "OBS-L1",
+            "OBS-L2",
+            "STATED-L1"
+          ],
+          "validation_method": "Obtain written lender screening and term sheets."
+        },
+        {
+          "activation_reason": "trust_or_credibility",
+          "business_impact": "Keeps incentive value outside guaranteed debt-service assumptions.",
+          "confidence": {
+            "assumption_count_penalty": 0.15,
+            "calculation_validation": 0.8,
+            "model_consistency": 0.8,
+            "overall": 0.7,
+            "source_agreement": 0.75,
+            "source_quality": 0.7,
+            "source_recency": 0.85,
+            "unresolved_unknown_penalty": 0.2
+          },
+          "confidence_penalty": 0.15,
+          "disconfirming_evidence_refs": [],
+          "expected_action_ids": [
+            "ACT-L2"
+          ],
+          "hypothesis_id": "HYP-L2",
+          "inference_status": "PLAUSIBLE",
+          "inferred_beliefs": [
+            "Grant and incentive headlines may be mistaken for guaranteed repayment support."
+          ],
+          "inferred_constraints": [
+            "Competitive awards, timing, and pre-commitment rules."
+          ],
+          "inferred_desires": [
+            "Avoid reliance on uncertain or delayed non-dilutive capital."
+          ],
+          "inferred_intentions": [
+            "Exclude unawarded benefits from base repayment and require bridge treatment for reimbursements."
+          ],
+          "order": 2,
+          "possible_emotional_appraisals": [
+            "Skepticism toward brochure economics is possible."
+          ],
+          "supporting_evidence_refs": [
+            "OBS-L2"
+          ],
+          "validation_method": "Present incentives-excluded and conservative cases to lenders."
+        }
+      ],
+      "max_order_used": 2,
+      "observable_facts": [
+        {
+          "evidence_refs": [
+            "FINANCING-CARP-001"
+          ],
+          "id": "OBS-L1",
+          "statement": "The recommended model shows base DSCR 2.90, downside DSCR 1.76, and $86,000 delayed-revenue liquidity.",
+          "status": "OBSERVED"
+        },
+        {
+          "evidence_refs": [
+            "FINANCING-CARP-001"
+          ],
+          "id": "OBS-L2",
+          "statement": "Advantage Illinois and SBA program fit remain indicative or verified-program-fit rather than approved financing.",
+          "status": "OBSERVED"
+        }
+      ],
+      "role_in_business_outcome": "Determines whether the recommended capital stack can close without excessive investor equity or fragile debt service.",
+      "stakeholder_id": "STK-LENDER",
+      "stakeholder_type": "lender",
+      "stated_positions": [
+        {
+          "evidence_refs": [
+            "SBA-7A-2026",
+            "ADVANTAGE-IL-2026"
+          ],
+          "id": "STATED-L1",
+          "statement": "Official program pages describe eligible financing uses and program mechanics, not approval of this borrower.",
+          "status": "STATED"
+        }
+      ],
+      "validation_method": "Use lender pre-application meetings, written eligibility feedback, term sheets, and downside underwriting."
+    },
+    {
+      "business_impact": "Controls facility registration, food-safety responsibilities, product claims, state feed registrations, and launch timing.",
+      "contradictions": [
+        "A co-packer may handle manufacturing controls, but the brand still owns claims, specifications, supplier approval, and recall responsibilities."
+      ],
+      "evidence_and_cues": [
+        {
+          "conflicts_with_hypothesis_ids": [],
+          "cue_id": "CUE-R1",
+          "cue_type": "official_rule",
+          "evidence_ref": "FDA-ANIMAL-FOOD-2026",
+          "status": "STATED",
+          "supports_hypothesis_ids": [
+            "HYP-R1"
+          ],
+          "value": "FDA animal-food and labeling rules apply.",
+          "weighted_reliability": 1.0,
+          "weights": {
+            "consistency": 1,
+            "contextual_fit": 1,
+            "directness": 1,
+            "incentive_to_misrepresent": 0,
+            "recency": 1,
+            "sample_adequacy": 1,
+            "source_reliability": 1
+          }
+        },
+        {
+          "conflicts_with_hypothesis_ids": [],
+          "cue_id": "CUE-R2",
+          "cue_type": "official_rule",
+          "evidence_ref": "ILLINOIS-FEED-2026",
+          "status": "STATED",
+          "supports_hypothesis_ids": [
+            "HYP-R1"
+          ],
+          "value": "Illinois feed licensing and registration apply.",
+          "weighted_reliability": 1.0,
+          "weights": {
+            "consistency": 1,
+            "contextual_fit": 1,
+            "directness": 1,
+            "incentive_to_misrepresent": 0,
+            "recency": 1,
+            "sample_adequacy": 1,
+            "source_reliability": 1
+          }
+        }
+      ],
+      "expected_actions": [
+        {
+          "action_id": "ACT-R1",
+          "based_on_hypothesis_ids": [
+            "HYP-R1"
+          ],
+          "business_impact": "Sets the launch critical path.",
+          "description": "Require complete registrations, safety documentation, specifications, and compliant labels before market entry.",
+          "early_warning_indicator": "Critical checklist items remain open near the planned commercial batch.",
+          "probability_band": "HIGH"
+        },
+        {
+          "action_id": "ACT-R2",
+          "based_on_hypothesis_ids": [
+            "HYP-R2"
+          ],
+          "business_impact": "Could force relabeling or delay.",
+          "description": "Challenge unsupported low-mercury, hypoallergenic, complete-and-balanced, or ecosystem claims.",
+          "early_warning_indicator": "Review feedback requests claim removal or additional substantiation.",
+          "probability_band": "MEDIUM"
+        }
+      ],
+      "hypotheses": [
+        {
+          "business_impact": "Creates a mandatory validation-first regulatory workstream.",
+          "confidence": {
+            "assumption_count_penalty": 0.15,
+            "calculation_validation": 0.8,
+            "model_consistency": 0.8,
+            "overall": 0.86,
+            "source_agreement": 0.75,
+            "source_quality": 0.86,
+            "source_recency": 0.85,
+            "unresolved_unknown_penalty": 0.2
+          },
+          "disconfirming_evidence_refs": [],
+          "expected_action_ids": [
+            "ACT-R1"
+          ],
+          "hypothesis_id": "HYP-R1",
+          "inference_status": "STRONGLY_SUPPORTED",
+          "inferred_beliefs": [
+            "A novel-protein sustainability product is acceptable only if ordinary food-safety, ingredient, nutrition, and label rules are satisfied."
+          ],
+          "inferred_constraints": [
+            "Ingredient definitions, co-packer controls, contaminant specifications, and state registrations."
+          ],
+          "inferred_desires": [
+            "Accurate claims, traceability, hazard controls, and consumer protection."
+          ],
+          "inferred_intentions": [
+            "Require substantiation and reject unsupported health or environmental claims."
+          ],
+          "order": 1,
+          "possible_emotional_appraisals": [
+            "No emotion is inferred; institutional priorities are modeled from published rules."
+          ],
+          "supporting_evidence_refs": [
+            "OBS-R1",
+            "OBS-R2",
+            "STATED-R1"
+          ],
+          "validation_method": "Complete regulatory matrix and label review before commercial production."
+        },
+        {
+          "activation_reason": "regulatory_interpretation",
+          "business_impact": "Allows public-benefit positioning but prevents regulatory overreach.",
+          "confidence": {
+            "assumption_count_penalty": 0.15,
+            "calculation_validation": 0.8,
+            "model_consistency": 0.8,
+            "overall": 0.68,
+            "source_agreement": 0.75,
+            "source_quality": 0.68,
+            "source_recency": 0.85,
+            "unresolved_unknown_penalty": 0.2
+          },
+          "confidence_penalty": 0.15,
+          "disconfirming_evidence_refs": [],
+          "expected_action_ids": [
+            "ACT-R2"
+          ],
+          "hypothesis_id": "HYP-R2",
+          "inference_status": "PLAUSIBLE",
+          "inferred_beliefs": [
+            "The ecological benefit may support agency alignment but does not waive pet-food regulation."
+          ],
+          "inferred_constraints": [
+            "Jurisdictional overlap and program-specific requirements."
+          ],
+          "inferred_desires": [
+            "Public benefit without unsafe shortcuts or misleading claims."
+          ],
+          "inferred_intentions": [
+            "Support removal-market development while enforcing ordinary compliance."
+          ],
+          "order": 2,
+          "possible_emotional_appraisals": [
+            "Possible support is a policy hypothesis, not approval."
+          ],
+          "supporting_evidence_refs": [
+            "OBS-R1"
+          ],
+          "validation_method": "Hold pre-submission discussions and document claim boundaries."
+        }
+      ],
+      "max_order_used": 2,
+      "observable_facts": [
+        {
+          "evidence_refs": [
+            "FDA-ANIMAL-FOOD-2026"
+          ],
+          "id": "OBS-R1",
+          "statement": "FDA requirements include animal-food facility registration where applicable, CGMP, preventive-controls duties, and compliant labeling and claims.",
+          "status": "OBSERVED"
+        },
+        {
+          "evidence_refs": [
+            "ILLINOIS-FEED-2026"
+          ],
+          "id": "OBS-R2",
+          "statement": "Illinois requires commercial feed licensing and product registration for distribution in the state.",
+          "status": "OBSERVED"
+        }
+      ],
+      "role_in_business_outcome": "Determines whether the product can be lawfully manufactured, labeled, and sold.",
+      "stakeholder_id": "STK-REGULATOR",
+      "stakeholder_type": "regulator",
+      "stated_positions": [
+        {
+          "evidence_refs": [
+            "FDA-PET-FOOD-LABEL-2026"
+          ],
+          "id": "STATED-R1",
+          "statement": "Complete-and-balanced claims require an accepted nutrient-profile or feeding-trial basis, and disease claims can create drug-regulatory risk.",
+          "status": "STATED"
+        }
+      ],
+      "validation_method": "Document FDA/state requirements, obtain qualified feed-regulatory review, and confirm co-packer responsibility allocation in writing."
+    }
+  ]
+}

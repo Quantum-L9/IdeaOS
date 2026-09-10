@@ -19,8 +19,12 @@ CREATE
   -> modules/idea-expander-decision-node
   -> IdeaDecisionPacket
   -> promotion / execution packet
-  -> l9-idea-execute
+  -> skills/l9-idea-execute
 ```
+
+`Ideas/` at the repository root is the first-class idea corpus. Ingest from
+there. The execute and foundry packs live in `skills/l9-idea-execute` and
+`skills/l9-idea-foundry`.
 
 ## What 11.4 closes
 
@@ -51,5 +55,7 @@ that own those shapes — [L9-Node-Template](https://github.com/Quantum-L9/L9-No
 for nodes, [Constellation.PackageTemplate](https://github.com/Quantum-L9/Constellation.PackageTemplate)
 for deps.
 
-Execution topology is likewise not owned here: an authorized decision leaves via
-`IdeaExecutionPacket` to `l9-idea-execute`.
+An authorized decision leaves via `IdeaExecutionPacket` to
+`skills/l9-idea-execute`. A new unowned product repository is born through
+`skills/l9-idea-foundry`. Website-Bot and Program Execution stay downstream
+owners; this repository does not implement them.

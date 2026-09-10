@@ -17,6 +17,9 @@ boundaries:
     - idea lifecycle create -> expand -> decide -> execute
     - expansion gate and decision handoff
     - IdeaExecutionPacket emission
+    - first-class Ideas/ corpus
+    - skills/l9-idea-execute
+    - skills/l9-idea-foundry
   does_not_own:
     - Constellation node birth / Gate routing / TransportPacket handlers
     - constellation_* dependency package factory
