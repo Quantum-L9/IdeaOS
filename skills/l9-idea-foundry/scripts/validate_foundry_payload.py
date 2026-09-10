@@ -85,6 +85,8 @@ PLACEHOLDER_PATTERNS = [
     re.compile(r"placeholder[-_ ]only", re.IGNORECASE),
 ]
 GIT_SHA_RE = re.compile(r"[0-9a-f]{40}")
+PASSING_VALIDATION_RESULTS = frozenset({"PASS", "PASSED", "OK", "SUCCESS"})
+BIRTH_READY_REFUSED_STATUSES = frozenset({"INTAKE", "MODELED", "PLANNED", "QUARANTINED", "BLOCKED"})
 
 
 def fail_if(condition: bool, message: str, failures: list[str]) -> None:
@@ -108,6 +110,15 @@ def sequence(
     if nonempty and not value:
         failures.append(f"{label} must not be empty")
     return value
+
+
+def validation_result_is_passing(result: object) -> bool:
+    if isinstance(result, dict):
+        status = result.get("status")
+        return isinstance(status, str) and status.strip().upper() in PASSING_VALIDATION_RESULTS
+    if not isinstance(result, str):
+        return False
+    return result.strip().upper() in PASSING_VALIDATION_RESULTS
 
 
 def nonempty_string(value: object, label: str, failures: list[str]) -> str:
@@ -478,7 +489,7 @@ def validate_receipt(
     bad_results = [
         result
         for result in (validation.get("results") or [])
-        if str(result).upper() in {"FAILED", "FAIL", "ERROR", "BLOCKED"}
+        if not validation_result_is_passing(result)
     ]
     fail_if(
         bool(bad_results),
@@ -764,6 +775,9 @@ def main() -> int:
         if rc != 0 or inside != "true":
             failures.append("birth-ready payload is not a git working tree")
         else:
+            rc, toplevel = git_output(root, "rev-parse", "--show-toplevel")
+            if rc != 0 or Path(toplevel).resolve() != root:
+                failures.append("birth-ready payload is not the Git worktree root")
             rc, head = git_output(root, "rev-parse", "HEAD")
             if rc != 0 or not GIT_SHA_RE.fullmatch(head):
                 failures.append("birth-ready payload has no resolvable 40-hex HEAD commit")
@@ -826,7 +840,7 @@ def main() -> int:
 
     if args.birth_ready:
         run_status = str((receipt.get("run") or {}).get("status") or "")
-        if run_status in {"INTAKE", "PLANNED", "QUARANTINED", "BLOCKED"}:
+        if run_status in BIRTH_READY_REFUSED_STATUSES:
             failures.append(
                 f"--birth-ready refused when FOUNDRY_RECEIPT.run.status is {run_status}"
             )

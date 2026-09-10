@@ -11,6 +11,7 @@ import tarfile
 import tempfile
 import zipfile
 from pathlib import Path
+from typing import Protocol
 
 TEXT_EXTENSIONS = {
     ".md",
@@ -46,6 +47,23 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def sha256_file_stream(path: Path) -> tuple[int, str]:
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(1024 * 1024)
+            if not chunk:
+                break
+            size += len(chunk)
+            digest.update(chunk)
+    return size, digest.hexdigest()
+
+
+class _Readable(Protocol):
+    def read(self, size: int = -1) -> bytes: ...
+
+
 def path_kind(path: Path) -> str:
     if path.is_symlink():
         return "symlink"
@@ -75,12 +93,12 @@ def record_path(records: list[dict], root: Path, path: Path, prefix: str = "") -
         )
         return
 
-    data = path.read_bytes()
+    size, digest = sha256_file_stream(path)
     records.append(
         {
             "path": f"{prefix}{rel}",
-            "size": len(data),
-            "sha256": sha256_bytes(data),
+            "size": size,
+            "sha256": digest,
             "kind": kind,
         }
     )
@@ -103,11 +121,11 @@ MAX_ARCHIVE_BYTES = 128 * 1024 * 1024
 _EXTRACT_CHUNK = 1024 * 1024
 
 
-def _copy_bounded(src_fh: object, dest: Path, *, remaining: list[int], name: str) -> None:
+def _copy_bounded(src_fh: _Readable, dest: Path, *, remaining: list[int], name: str) -> None:
     written = 0
     with dest.open("wb") as out_fh:
         while True:
-            chunk = src_fh.read(_EXTRACT_CHUNK)  # type: ignore[attr-defined]
+            chunk = src_fh.read(_EXTRACT_CHUNK)
             if not chunk:
                 break
             written += len(chunk)
@@ -242,6 +260,14 @@ def main() -> int:
     source = args.source.resolve()
     if not source.exists():
         raise SystemExit(f"source not found: {source}")
+    if args.out and source.is_dir():
+        out = args.out.resolve()
+        try:
+            out.relative_to(source)
+        except ValueError:
+            pass
+        else:
+            raise SystemExit("--out must not be inside a source directory")
 
     issues: list[dict] = []
     if source.is_dir():
@@ -274,12 +300,12 @@ def main() -> int:
                 }
             ]
         else:
-            data = source.read_bytes()
+            size, digest = sha256_file_stream(source)
             records = [
                 {
                     "path": source.name,
-                    "size": len(data),
-                    "sha256": sha256_bytes(data),
+                    "size": size,
+                    "sha256": digest,
                     "kind": path_kind(source),
                 }
             ]
@@ -299,8 +325,16 @@ def main() -> int:
     }
     text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
     if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(text, encoding="utf-8")
+        out = args.out.resolve()
+        if source.is_dir():
+            try:
+                out.relative_to(source)
+            except ValueError:
+                pass
+            else:
+                raise SystemExit("--out must not be inside a source directory")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
     else:
         print(text, end="")
     return 0

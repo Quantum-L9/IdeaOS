@@ -267,6 +267,9 @@ Allowed run statuses:
 
 `INTAKE | MODELED | PLANNED | CODE_REALIZED_LOCAL | BIRTH_READY | LOCAL_BIRTH_PASS | PROVISIONAL_REPOSITORY | QUARANTINED | BLOCKED`
 
+`--birth-ready` refuses `INTAKE`, `MODELED`, `PLANNED`, `QUARANTINED`, and `BLOCKED`.
+`validation.results` must be an allowlist of passing tokens (`PASS`, `PASSED`, `OK`, `SUCCESS`) or mappings with those `status` values.
+
 There is no `DEPLOYED` state.
 
 ## 6. FoundryIndex

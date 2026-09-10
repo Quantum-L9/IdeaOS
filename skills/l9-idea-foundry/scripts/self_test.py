@@ -352,6 +352,19 @@ def main() -> int:
             expect=1,
         )
 
+        # Inventory output cannot live inside the inventoried directory.
+        inventory_src = base / "inventory-src"
+        inventory_src.mkdir()
+        write(inventory_src / "note.md", "hello\n")
+        run(
+            PYTHON,
+            str(SCRIPT_DIR / "inventory_idea_pack.py"),
+            str(inventory_src),
+            "--out",
+            str(inventory_src / "INVENTORY.json"),
+            expect=1,
+        )
+
         # Source archive traversal is fail-closed.
         unsafe = base / "unsafe.zip"
         with zipfile.ZipFile(unsafe, "w") as zf:

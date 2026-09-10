@@ -193,7 +193,7 @@
 
 - **Error handling**:
 
-  - All errors trigger WhatsApp alert to dev (980-266-9595 via Twilio)
+  - All errors trigger WhatsApp alert to dev (+1-555-0100 via Twilio)
 
   - Retry logic (max attempts: \_\_\_)
 

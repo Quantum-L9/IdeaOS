@@ -163,6 +163,42 @@ def main() -> int:
         raise AssertionError("cyclic requirements were accepted")
     checks.append("dependency_cycle_rejected=PASS")
 
+    # CONDITIONAL_GO is a first-class authorizing decision
+    e = envelope([req("ER-001", "website", "new")])
+    e["idea"]["decision_status"] = "CONDITIONAL_GO"
+    validate_envelope(e)
+    checks.append("conditional_go_accepted=PASS")
+
+    # Reserved aggregate unit IDs cannot collide with requirement-derived units
+    reserved = envelope(
+        [
+            req("existing-repo-change", "product_repository", "new"),
+            req("ER-002", "repository_change", "modify", repo="Quantum-L9/example"),
+        ],
+        repos=["Quantum-L9/example"],
+    )
+    try:
+        route_envelope(validate_envelope(reserved), registry)
+    except ContractError:
+        pass
+    else:
+        raise AssertionError("reserved aggregate requirement id was accepted")
+    checks.append("reserved_unit_id_rejected=PASS")
+
+    # Single-repo envelopes cannot claim a cross-repository campaign
+    inconsistent = envelope(
+        [req("ER-001", "repository_change", "modify", repo="Quantum-L9/example")],
+        cross=True,
+        repos=["Quantum-L9/example"],
+    )
+    try:
+        route_envelope(validate_envelope(inconsistent), registry)
+    except ContractError:
+        pass
+    else:
+        raise AssertionError("single-repo campaign envelope was accepted")
+    checks.append("single_repo_campaign_rejected=PASS")
+
     # Deterministic routing bytes for same semantic input
     e = envelope([req("ER-001", "website", "new")])
     g1 = dump_yaml(route_envelope(validate_envelope(copy.deepcopy(e)), registry))

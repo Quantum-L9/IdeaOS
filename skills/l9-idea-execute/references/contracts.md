@@ -61,7 +61,7 @@ existing_execution:
 
 Rules:
 
-- `decision_status` must be `GO` or `CONDITIONAL` to route execution.
+- `decision_status` must be `GO` or `CONDITIONAL_GO` to route execution.
 - Every requirement has a stable unique ID.
 - `dependencies` refer to requirement IDs.
 - `capability` expresses the needed outcome, not a skill/tool name.

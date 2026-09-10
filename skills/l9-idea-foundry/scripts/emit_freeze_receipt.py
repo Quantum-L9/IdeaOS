@@ -65,6 +65,12 @@ def main() -> int:
         inside = git_require(root, "rev-parse", "--is-inside-work-tree").strip()
         if inside != "true":
             raise FoundryContractError("payload is not a git working tree")
+        toplevel = Path(git_require(root, "rev-parse", "--show-toplevel").strip()).resolve()
+        if toplevel != root:
+            raise FoundryContractError(
+                "payload must be the Git worktree root, not a subdirectory "
+                "of an enclosing repository"
+            )
         dirty = git_require(root, "status", "--porcelain", "--untracked-files=all")
         if dirty.strip():
             raise FoundryContractError("payload git tree is not clean")

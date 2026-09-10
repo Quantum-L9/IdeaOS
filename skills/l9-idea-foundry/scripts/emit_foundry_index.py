@@ -50,6 +50,14 @@ def _mapping(value: object, label: str) -> dict[str, Any]:
     return value
 
 
+def _strict_bool(value: object, label: str) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        return False
+    raise SystemExit(f"{label} must be a boolean, not {type(value).__name__}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -152,7 +160,10 @@ def main() -> int:
                 "plan_digest": args.plan_digest,
                 "validation_status": "PASSED",
                 "plan_handoff": handoff,
-                "compatibility_fallback": bool(planning.get("compatibility_fallback", False)),
+                "compatibility_fallback": _strict_bool(
+                    planning.get("compatibility_fallback", False),
+                    "FOUNDRY_RECEIPT planning.compatibility_fallback",
+                ),
             },
         },
         "artifacts": artifacts,
