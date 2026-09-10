@@ -1,5 +1,5 @@
 schema: ideaos.lifecycle/v1
-version: 11.4.0
+version: 12.0.0
 canonical_flow:
   - stage: create
     owner: IdeaOS core
@@ -36,15 +36,26 @@ canonical_flow:
     input: IdeaExpanderDecisionNodeInput
     output: IdeaDecisionPacket
     decisions: [GO, CONDITIONAL_GO, HOLD, NO_GO]
-    next_when_authorized: execute
+    next_when_authorized: execution_assurance
+  - stage: execution_assurance
+    owner: IdeaOS runtime
+    operation: execution_packet
+    input: IdeaDecisionPacket
+    assurance_schema: execution_assurance.schema.json
+    invariants:
+      - decision authority remains modules/idea-expander-decision-node
+      - UNKNOWN, DISPUTED, or VIOLATED material assurance blocks execution
+      - protected actions require action + target + scope and a valid approval reference when SATISFIED
+      - assurance may narrow or block execution but never widen the decision
+    fail_closed: true
+    next_when_ready: execute
   - stage: execute
     owner: skills/l9-idea-execute
-    input: IdeaDecisionPacket
-    output: IdeaExecutionPacket
+    input: IdeaExecutionPacket
     downstream: skills/l9-idea-execute
     foundry: skills/l9-idea-foundry
 
-canonical_shorthand: create -> expand -> decide -> execute
+canonical_shorthand: create -> expand -> decide -> assure -> execute
 
 bypass_policy:
   direct_decide:
@@ -56,5 +67,6 @@ bypass_policy:
   direct_execute:
     allowed_only_when:
       - valid IdeaDecisionPacket authorizes execution
+      - execution assurance passes
       - promotion gates pass
     otherwise: BLOCK
