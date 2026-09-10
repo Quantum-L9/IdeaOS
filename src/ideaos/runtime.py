@@ -10,7 +10,9 @@ from .digests import semantic_digest
 from .engine import IdeaOSEngine
 from .errors import IdeaOSError
 from .expansion import gate_expansion
+from .learning import gate_learning
 from .lifecycle import build_decision_node_input
+from .source_resolution import resolve_sources
 from .version import __version__
 
 
@@ -26,35 +28,14 @@ class OperationSpec:
 
 
 _OPERATIONS = (
+    OperationSpec("resolve_sources", "source_resolution_request.schema.json", "source_resolution_receipt.schema.json"),
     OperationSpec("route", "idea_classification.schema.json", "route_decision.schema.json"),
-    OperationSpec(
-        "evaluate",
-        "idea_decision_packet.schema.json",
-        "idea_evaluation.schema.json",
-        allowed_options=("require_ready",),
-    ),
-    OperationSpec(
-        "execution_packet",
-        "idea_decision_packet.schema.json",
-        "idea_execution_packet.schema.json",
-        allowed_options=("decision_ref", "produced_at", "require_execution"),
-    ),
-    OperationSpec(
-        "commercial_research",
-        "commercial_evidence_request.schema.json",
-        "commercial_evidence_packet.schema.json",
-        provider_required=True,
-        side_effect_class="external_read",
-        deterministic=False,
-    ),
-    OperationSpec(
-        "expansion_gate", "expansion_packet.schema.json", "expansion_gate_receipt.schema.json"
-    ),
-    OperationSpec(
-        "decision_handoff",
-        "decision_handoff_request.schema.json",
-        "decision_node_input.schema.json",
-    ),
+    OperationSpec("evaluate", "idea_decision_packet.schema.json", "idea_evaluation.schema.json", allowed_options=("require_ready",)),
+    OperationSpec("execution_packet", "idea_decision_packet.schema.json", "idea_execution_packet.schema.json", allowed_options=("decision_ref", "produced_at", "require_execution")),
+    OperationSpec("commercial_research", "commercial_evidence_request.schema.json", "commercial_evidence_packet.schema.json", provider_required=True, side_effect_class="external_read", deterministic=False),
+    OperationSpec("expansion_gate", "expansion_packet.schema.json", "expansion_gate_receipt.schema.json"),
+    OperationSpec("decision_handoff", "decision_handoff_request.schema.json", "decision_node_input.schema.json"),
+    OperationSpec("learning_gate", "learning_gate_request.schema.json", "learning_gate_receipt.schema.json"),
 )
 _OPERATION_BY_MODE = {x.mode: x for x in _OPERATIONS}
 
@@ -68,26 +49,22 @@ def _assert_operation_registry() -> None:
     declared = set(req["properties"]["mode"]["enum"])
     registered = set(_OPERATION_BY_MODE)
     if declared != registered:
-        raise IdeaOSError(
-            f"IdeaOS runtime registry modes do not match request schema: declared={sorted(declared)!r} registered={sorted(registered)!r}"
-        )
+        raise IdeaOSError(f"IdeaOS runtime registry modes do not match request schema: declared={sorted(declared)!r} registered={sorted(registered)!r}")
     declared_options = set(req["properties"]["options"]["properties"])
     registered_options = {o for op in _OPERATIONS for o in op.allowed_options}
     if declared_options != registered_options:
         raise IdeaOSError("IdeaOS runtime registry options do not match request schema")
     for op in _OPERATIONS:
-        for s in (op.input_schema, op.output_schema):
-            if s not in schemas:
-                raise IdeaOSError(f"runtime operation {op.mode} references unknown schema {s}")
+        for schema in (op.input_schema, op.output_schema):
+            if schema not in schemas:
+                raise IdeaOSError(f"runtime operation {op.mode} references unknown schema {schema}")
 
 
 def runtime_capabilities() -> dict[str, Any]:
     _assert_operation_registry()
     schemas = schema_documents()
-
-    def dg(n: str) -> str:
-        return semantic_digest(schemas[n])
-
+    def dg(name: str) -> str:
+        return semantic_digest(schemas[name])
     doc = {
         "schema": "ideaos.runtime-capabilities/v1",
         "runtime_version": __version__,
@@ -99,52 +76,26 @@ def runtime_capabilities() -> dict[str, Any]:
             "receipt_schema": "ideaos_run_receipt.schema.json",
             "receipt_schema_digest": dg("ideaos_run_receipt.schema.json"),
         },
-        "operations": [
-            {
-                "mode": x.mode,
-                "input_schema": x.input_schema,
-                "input_schema_digest": dg(x.input_schema),
-                "output_schema": x.output_schema,
-                "output_schema_digest": dg(x.output_schema),
-                "provider_required": x.provider_required,
-                "allowed_options": list(x.allowed_options),
-                "side_effect_class": x.side_effect_class,
-                "deterministic": x.deterministic,
-            }
-            for x in _OPERATIONS
-        ],
+        "operations": [{
+            "mode": x.mode,
+            "input_schema": x.input_schema,
+            "input_schema_digest": dg(x.input_schema),
+            "output_schema": x.output_schema,
+            "output_schema_digest": dg(x.output_schema),
+            "provider_required": x.provider_required,
+            "allowed_options": list(x.allowed_options),
+            "side_effect_class": x.side_effect_class,
+            "deterministic": x.deterministic,
+        } for x in _OPERATIONS],
         "utilities": ["ideaos render-business-plan", "ideaos validate"],
         "handoffs": [
-            {
-                "artifact": "ExpandedIdeaDossierPacket",
-                "schema_name": "expansion_packet.schema.json",
-                "schema_digest": dg("expansion_packet.schema.json"),
-                "consumer_role": "expansion_gate",
-            },
-            {
-                "artifact": "ExpansionGateReceipt",
-                "schema_name": "expansion_gate_receipt.schema.json",
-                "schema_digest": dg("expansion_gate_receipt.schema.json"),
-                "consumer_role": "decision_handoff",
-            },
-            {
-                "artifact": "IdeaExpanderDecisionNodeInput",
-                "schema_name": "decision_node_input.schema.json",
-                "schema_digest": dg("decision_node_input.schema.json"),
-                "consumer_role": "idea-expander-decision-node",
-            },
-            {
-                "artifact": "IdeaExecutionPacket",
-                "schema_name": "idea_execution_packet.schema.json",
-                "schema_digest": dg("idea_execution_packet.schema.json"),
-                "consumer_role": "external execution topology compiler",
-            },
-            {
-                "artifact": "CommercialEvidencePacket",
-                "schema_name": "commercial_evidence_packet.schema.json",
-                "schema_digest": dg("commercial_evidence_packet.schema.json"),
-                "consumer_role": "IdeaOS semantic evaluation and human projections",
-            },
+            {"artifact": "SourceResolutionReceipt", "schema_name": "source_resolution_receipt.schema.json", "schema_digest": dg("source_resolution_receipt.schema.json"), "consumer_role": "IdeaOS create/expand ingress"},
+            {"artifact": "ExpandedIdeaDossierPacket", "schema_name": "expansion_packet.schema.json", "schema_digest": dg("expansion_packet.schema.json"), "consumer_role": "expansion_gate"},
+            {"artifact": "ExpansionGateReceipt", "schema_name": "expansion_gate_receipt.schema.json", "schema_digest": dg("expansion_gate_receipt.schema.json"), "consumer_role": "decision_handoff"},
+            {"artifact": "IdeaExpanderDecisionNodeInput", "schema_name": "decision_node_input.schema.json", "schema_digest": dg("decision_node_input.schema.json"), "consumer_role": "idea-expander-decision-node"},
+            {"artifact": "IdeaExecutionPacket", "schema_name": "idea_execution_packet.schema.json", "schema_digest": dg("idea_execution_packet.schema.json"), "consumer_role": "external execution topology compiler"},
+            {"artifact": "CommercialEvidencePacket", "schema_name": "commercial_evidence_packet.schema.json", "schema_digest": dg("commercial_evidence_packet.schema.json"), "consumer_role": "IdeaOS semantic evaluation and human projections"},
+            {"artifact": "LearningGateReceipt", "schema_name": "learning_gate_receipt.schema.json", "schema_digest": dg("learning_gate_receipt.schema.json"), "consumer_role": "human/policy-owner learning promotion"},
         ],
     }
     validate(doc, "runtime_capabilities.schema.json")
@@ -152,12 +103,7 @@ def runtime_capabilities() -> dict[str, Any]:
 
 
 class IdeaOSRuntime:
-    def __init__(
-        self,
-        *,
-        engine: IdeaOSEngine | None = None,
-        commercial_provider: CommercialResearchProvider | None = None,
-    ):
+    def __init__(self, *, engine: IdeaOSEngine | None = None, commercial_provider: CommercialResearchProvider | None = None):
         self.engine = engine or IdeaOSEngine()
         self.commercial_provider = commercial_provider
 
@@ -172,88 +118,45 @@ class IdeaOSRuntime:
         options = dict(request.get("options") or {})
         unexpected = sorted(set(options) - set(spec.allowed_options))
         if unexpected:
-            raise IdeaOSError(
-                f"runtime mode {mode} does not accept options: {', '.join(unexpected)}"
-            )
+            raise IdeaOSError(f"runtime mode {mode} does not accept options: {', '.join(unexpected)}")
         requested = request["output_contract"]["schema_name"]
         if requested != spec.output_schema:
-            raise IdeaOSError(
-                f"runtime mode {mode} output contract must be {spec.output_schema}, got {requested}"
-            )
+            raise IdeaOSError(f"runtime mode {mode} output contract must be {spec.output_schema}, got {requested}")
         validate(artifact, spec.input_schema)
         output = self._execute_operation(spec, artifact, options)
         validate(output, spec.output_schema)
-        status = "succeeded"
-        stop = None
-        if (
-            mode == "evaluate"
-            and options.get("require_ready")
-            and output["computed_promotion"]["state"] != "execution_ready"
-        ):
-            status = "blocked"
-            stop = "PROMOTION_NOT_READY"
-        if (
-            mode == "execution_packet"
-            and options.get("require_execution")
-            and output["status"] == "no_execution_required"
-        ):
-            status = "blocked"
-            stop = "NO_EXECUTION_REQUIRED"
+        status, stop = "succeeded", None
+        if mode == "evaluate" and options.get("require_ready") and output["computed_promotion"]["state"] != "execution_ready":
+            status, stop = "blocked", "PROMOTION_NOT_READY"
+        if mode == "execution_packet" and options.get("require_execution") and output["status"] == "no_execution_required":
+            status, stop = "blocked", "NO_EXECUTION_REQUIRED"
         if mode == "expansion_gate" and output["status"] != "READY":
-            status = "blocked"
-            stop = "EXPANSION_NOT_READY"
+            status, stop = "blocked", "EXPANSION_NOT_READY"
+        if mode == "resolve_sources" and output["status"] != "RESOLVED":
+            status, stop = "blocked", "SOURCE_AUTHORITY_UNRESOLVED"
+        if mode == "learning_gate" and output["decision"] != "PROMOTE":
+            status, stop = "blocked", "LEARNING_GATE_BLOCKED"
         receipt = {
-            "schema": "ideaos.run-receipt/v1",
-            "request_id": request["request_id"],
-            "trace_id": request["trace_id"],
-            "mode": mode,
-            "objective": request["objective"],
-            "status": status,
+            "schema": "ideaos.run-receipt/v1", "request_id": request["request_id"], "trace_id": request["trace_id"],
+            "mode": mode, "objective": request["objective"], "status": status,
             **({"stop_reason": stop} if stop else {}),
-            "input_digest": semantic_digest(artifact),
-            "output_digest": semantic_digest(output),
-            "output_schema": spec.output_schema,
-            "output": output,
-            "validation": {
-                "profile": "strict",
-                "input_schema": spec.input_schema,
-                "output_schema": spec.output_schema,
-            },
-            "constraints": list(request["constraints"]),
-            "context_refs": list(request["context_refs"]),
-            "authority_rules": list(request["authority_rules"]),
-            "provenance": {
-                "producer": "ideaos.runtime",
-                "runtime_version": __version__,
-                "request_digest": semantic_digest(request),
-            },
+            "input_digest": semantic_digest(artifact), "output_digest": semantic_digest(output), "output_schema": spec.output_schema, "output": output,
+            "validation": {"profile": "strict", "input_schema": spec.input_schema, "output_schema": spec.output_schema},
+            "constraints": list(request["constraints"]), "context_refs": list(request["context_refs"]), "authority_rules": list(request["authority_rules"]),
+            "provenance": {"producer": "ideaos.runtime", "runtime_version": __version__, "request_digest": semantic_digest(request)},
         }
         validate(receipt, "ideaos_run_receipt.schema.json")
         return receipt
 
-    def _execute_operation(
-        self, spec: OperationSpec, artifact: dict[str, Any], options: dict[str, Any]
-    ) -> dict[str, Any]:
-        if spec.mode == "route":
-            return self.engine.route(artifact)
-        if spec.mode == "evaluate":
-            return self.engine.evaluate_packet(artifact)
-        if spec.mode == "execution_packet":
-            return self.engine.build_execution_packet(
-                artifact,
-                decision_ref=options.get("decision_ref"),
-                produced_at=options.get("produced_at"),
-            )
+    def _execute_operation(self, spec: OperationSpec, artifact: dict[str, Any], options: dict[str, Any]) -> dict[str, Any]:
+        if spec.mode == "resolve_sources": return resolve_sources(artifact)
+        if spec.mode == "route": return self.engine.route(artifact)
+        if spec.mode == "evaluate": return self.engine.evaluate_packet(artifact)
+        if spec.mode == "execution_packet": return self.engine.build_execution_packet(artifact, decision_ref=options.get("decision_ref"), produced_at=options.get("produced_at"))
         if spec.mode == "commercial_research":
-            if self.commercial_provider is None:
-                raise IdeaOSError("commercial_research requires a CommercialResearchProvider")
+            if self.commercial_provider is None: raise IdeaOSError("commercial_research requires a CommercialResearchProvider")
             return CommercialEvidenceService(self.commercial_provider).run(artifact)
-        if spec.mode == "expansion_gate":
-            return gate_expansion(artifact)
-        if spec.mode == "decision_handoff":
-            return build_decision_node_input(
-                artifact["expansion_packet"],
-                artifact["expansion_gate_receipt"],
-                artifact["decision_context"],
-            )
+        if spec.mode == "expansion_gate": return gate_expansion(artifact)
+        if spec.mode == "decision_handoff": return build_decision_node_input(artifact["expansion_packet"], artifact["expansion_gate_receipt"], artifact["decision_context"])
+        if spec.mode == "learning_gate": return gate_learning(artifact)
         raise IdeaOSError(f"unsupported IdeaOS runtime mode: {spec.mode}")
