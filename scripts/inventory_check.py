@@ -141,8 +141,7 @@ MENTION_CHECKS = (
 GATE_SDK_REPOSITORY = "Quantum-L9/Gate_SDK"
 GATE_SDK_REVISION = "69c6c67060b08440734a61473c03663423709964"
 GATE_SDK_DEPENDENCY = (
-    "constellation-node-sdk @ "
-    f"git+https://github.com/{GATE_SDK_REPOSITORY}.git@{GATE_SDK_REVISION}"
+    f"constellation-node-sdk @ git+https://github.com/{GATE_SDK_REPOSITORY}.git@{GATE_SDK_REVISION}"
 )
 
 
