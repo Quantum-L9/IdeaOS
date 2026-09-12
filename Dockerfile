@@ -1,7 +1,8 @@
 # Quantum-L9 museum template — uv + Python 3.12
 FROM python:3.12-slim AS base
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends curl \
+# curl serves the healthcheck; git is required for the immutable Gate_SDK git dependency.
+RUN apt-get update && apt-get install -y --no-install-recommends curl git \
   && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:0.8.4 /uv /usr/local/bin/uv
 
