@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from collections.abc import Awaitable, Callable, Mapping
+from collections.abc import Callable, Coroutine, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Protocol
 
@@ -49,7 +49,7 @@ class GateExecutor(Protocol):
     ) -> Any: ...
 
 
-def _run_sync[T](factory: Callable[[], Awaitable[T]]) -> T:
+def _run_sync[T](factory: Callable[[], Coroutine[Any, Any, T]]) -> T:
     """Run one async Gate call without changing IdeaOS's synchronous runtime API."""
 
     try:
