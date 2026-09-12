@@ -245,9 +245,15 @@ class IdeaOSRuntime:
                 produced_at=options.get("produced_at"),
             )
         if spec.mode == "commercial_research":
-            if self.commercial_provider is None:
-                raise IdeaOSError("commercial_research requires a CommercialResearchProvider")
-            return CommercialEvidenceService(self.commercial_provider).run(artifact)
+            provider = self.commercial_provider
+            if provider is None:
+                # The default provider is imported only when this external-read
+                # operation is invoked. Pure IdeaOS operations therefore remain
+                # free of transport construction and network configuration.
+                from .eie_provider import EIECommercialResearchProvider
+
+                provider = EIECommercialResearchProvider()
+            return CommercialEvidenceService(provider).run(artifact)
         if spec.mode == "expansion_gate":
             return gate_expansion(artifact)
         if spec.mode == "decision_handoff":
