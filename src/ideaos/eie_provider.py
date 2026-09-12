@@ -84,9 +84,7 @@ def _question_alias(index: int) -> str:
     return f"question_{index:03d}"
 
 
-def _research_objective(
-    request: dict[str, Any], aliases: list[tuple[str, dict[str, Any]]]
-) -> str:
+def _research_objective(request: dict[str, Any], aliases: list[tuple[str, dict[str, Any]]]) -> str:
     lines = [
         "Answer each requested commercial-research question with current, evidence-based facts.",
         "Use the target field name exactly. If evidence is insufficient, omit that field rather than inventing an answer.",
@@ -295,17 +293,13 @@ class EIECommercialResearchProvider:
         findings: list[dict[str, Any]] = []
         for alias, question in aliases:
             answer = _as_answer(fields.get(alias))
-            score = per_field_confidence.get(
-                alias, aggregate_confidence if answer else 0.0
-            )
+            score = per_field_confidence.get(alias, aggregate_confidence if answer else 0.0)
             findings.append(
                 {
                     "question_id": question["id"],
                     "answer": answer,
                     "sources": list(sources),
-                    "confidence": _confidence_label(
-                        score, answered=bool(answer.strip())
-                    ),
+                    "confidence": _confidence_label(score, answered=bool(answer.strip())),
                 }
             )
         return findings
