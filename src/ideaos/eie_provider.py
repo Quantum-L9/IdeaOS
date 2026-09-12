@@ -12,7 +12,7 @@ import asyncio
 import json
 from collections.abc import Awaitable, Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Protocol, TypeVar
+from typing import Any, Protocol
 
 from constellation_node_sdk.gate import (
     GateClient,
@@ -27,7 +27,6 @@ from .settings import get_example_config
 IDEAOS_GATE_IDENTITY = "ideaos"
 EIE_ACTION = "converge"
 EIE_OBJECT_TYPE = "ideaos.commercial_evidence"
-_T = TypeVar("_T")
 
 
 class GateExecutor(Protocol):
@@ -50,7 +49,7 @@ class GateExecutor(Protocol):
     ) -> Any: ...
 
 
-def _run_sync(factory: Callable[[], Awaitable[_T]]) -> _T:
+def _run_sync[T](factory: Callable[[], Awaitable[T]]) -> T:
     """Run one async Gate call without changing IdeaOS's synchronous runtime API."""
 
     try:
