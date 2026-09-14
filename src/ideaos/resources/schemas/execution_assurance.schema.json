@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/execution_assurance.schema.json",
+  "title": "ExecutionAssurance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["architectural_integrity", "epistemic_integrity", "protected_actions"],
+  "properties": {
+    "architectural_integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["complexity_earned", "ownership_explicit", "material_assumptions_supported"],
+      "properties": {
+        "complexity_earned": {"$ref": "#/$defs/gate"},
+        "ownership_explicit": {"$ref": "#/$defs/gate"},
+        "material_assumptions_supported": {"$ref": "#/$defs/gate"}
+      }
+    },
+    "epistemic_integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material_unknowns_closed", "validation_is_discriminating"],
+      "properties": {
+        "material_unknowns_closed": {"$ref": "#/$defs/gate"},
+        "validation_is_discriminating": {"$ref": "#/$defs/gate"}
+      }
+    },
+    "protected_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action", "target", "scope", "approval_state"],
+        "properties": {
+          "action": {"type": "string", "minLength": 1},
+          "target": {"type": "string", "minLength": 1},
+          "scope": {"type": "string", "minLength": 1},
+          "approval_state": {"type": "string", "enum": ["SATISFIED", "NOT_REQUIRED", "VIOLATED", "UNKNOWN", "DISPUTED"]},
+          "approval_ref": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "evidence_refs"],
+      "properties": {
+        "state": {"type": "string", "enum": ["SATISFIED", "NOT_APPLICABLE", "VIOLATED", "UNKNOWN", "DISPUTED"]},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

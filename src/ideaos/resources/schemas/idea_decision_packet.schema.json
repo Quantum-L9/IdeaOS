@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://quantum-l9.local/ideaos/schemas/idea_decision_packet.schema.json",
   "title": "IdeaDecisionPacket",
-  "description": "The decide stage's runtime-consumable output. Decision authorization and realization depth are separate axes; IdeaOS consumes this packet and must not widen the selected realization strategy.",
+  "description": "The decide stage's runtime-consumable output, produced by modules/idea-expander-decision-node. IdeaOS consumes it and never authors it. Decision authorization and realization depth are separate axes; IdeaOS must not widen the selected realization strategy. Execution assurance is optional at decision time but required by promotion when execution is requested.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "idea_id", "decision", "realization", "produced_at"],
@@ -26,6 +26,7 @@
       "description": "Meaningful for CONDITIONAL_GO: promotion waits on every condition being met."
     },
     "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "execution_assurance": {"$ref": "execution_assurance.schema.json"},
     "produced_at": {"type": "string", "format": "date-time"}
   },
   "allOf": [

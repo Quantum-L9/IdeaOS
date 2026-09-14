@@ -9,7 +9,7 @@ from ideaos.settings import get_example_config
 
 
 def test_version() -> None:
-    assert __version__ == "11.4.1"
+    assert __version__ == "12.0.0"
 
 
 def test_app_routes_exist() -> None:
