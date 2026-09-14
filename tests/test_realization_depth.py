@@ -4,6 +4,29 @@ from ideaos.engine import IdeaOSEngine
 from ideaos.errors import ContractValidationError
 
 
+def _satisfied_assurance():
+    """Execution assurance that clears every gate.
+
+    These tests exercise the realization-depth axis. Promotion is separately
+    gated by the execution-assurance contract, so a packet that is meant to
+    reach `execution_authorized` has to clear that gate too; otherwise the
+    assertions here would be measuring assurance rather than depth.
+    """
+    gate = {"state": "SATISFIED", "evidence_refs": ["evidence:test"]}
+    return {
+        "architectural_integrity": {
+            "complexity_earned": dict(gate),
+            "ownership_explicit": dict(gate),
+            "material_assumptions_supported": dict(gate),
+        },
+        "epistemic_integrity": {
+            "material_unknowns_closed": dict(gate),
+            "validation_is_discriminating": dict(gate),
+        },
+        "protected_actions": [],
+    }
+
+
 def decision_packet(decision="GO", mode="BUILD_TO_PROVE", *, met=True):
     realization = {
         "mode": mode,
@@ -19,6 +42,7 @@ def decision_packet(decision="GO", mode="BUILD_TO_PROVE", *, met=True):
         "idea_id": "fixture-idea",
         "decision": decision,
         "realization": realization,
+        "execution_assurance": _satisfied_assurance(),
         "produced_at": "2026-09-10T17:00:00Z",
     }
     if decision == "CONDITIONAL_GO":

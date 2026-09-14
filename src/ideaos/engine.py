@@ -11,12 +11,17 @@ defines and answers three mechanical questions:
 `modules/idea-expander-decision-node`, and `expansion.py` already fails closed on
 an upstream artifact that tries to carry a decision. This module consumes the
 decision and its separately selected realization depth; it never widens either.
+
+Promotion to execution is additionally gated by `evaluate_execution_assurance`:
+an authorizing decision at an authorized depth still does not cross the boundary
+until the execution-assurance contract is satisfied.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
+from .assurance import evaluate_execution_assurance
 from .contracts import validate
 from .digests import semantic_digest
 from .errors import IdeaOSError
@@ -44,27 +49,16 @@ class IdeaOSEngine:
                 "expansion_gate",
                 "expansion dossier is not gated READY yet",
             ),
-            (
-                "has_decision_node_input",
-                "decision_handoff",
-                "no IdeaExpanderDecisionNodeInput yet",
-            ),
-            (
-                "has_authorizing_decision_packet",
-                "decide",
-                "no authorizing IdeaDecisionPacket yet",
-            ),
+            ("has_decision_node_input", "decision_handoff", "no IdeaExpanderDecisionNodeInput yet"),
+            ("has_authorizing_decision_packet", "decide", "no authorizing IdeaDecisionPacket yet"),
         )
-
         next_stage = "execute"
         rationale = ["every lifecycle artifact is present; the idea is ready to execute"]
         for key, stage, why in ladder:
             if not evidence.get(key, False):
-                next_stage = stage
-                rationale = [why]
+                next_stage, rationale = stage, [why]
                 break
-
-        decision: dict[str, Any] = {
+        decision = {
             "schema": "ideaos.route-decision/v1",
             "idea_id": artifact["idea_id"],
             "next_stage": next_stage,
@@ -81,7 +75,6 @@ class IdeaOSEngine:
         realization_mode = artifact["realization"]["mode"]
         conditions = artifact.get("conditions") or []
         unmet = [c["id"] for c in conditions if not c["met"]]
-
         if decision == "GO":
             state, reasons = (
                 "execution_ready",
@@ -96,15 +89,13 @@ class IdeaOSEngine:
                 ],
             )
         elif decision == "CONDITIONAL_GO":
-            state = "conditional"
-            reasons = [f"{len(unmet)} condition(s) not met"]
+            state, reasons = "conditional", [f"{len(unmet)} condition(s) not met"]
         elif decision == "HOLD":
             state, reasons = "blocked", ["decision node returned HOLD"]
         elif decision == "NO_GO":
             state, reasons = "rejected", ["decision node returned NO_GO"]
         else:  # pragma: no cover - schema enum forbids this
             raise IdeaOSError(f"unsupported decision: {decision}")
-
         promotion: dict[str, Any] = {"state": state, "reasons": reasons}
         if unmet:
             promotion["unmet_conditions"] = unmet
@@ -129,9 +120,11 @@ class IdeaOSEngine:
     ) -> dict[str, Any]:
         """Turn a decision into a depth-bounded execute-stage packet.
 
-                The realization object is copied verbatim from the decision packet and is
+        The realization object is copied verbatim from the decision packet and is
         a maximum downstream depth. Reaching a BUILD_TO_PROVE target does not authorize
         BUILD_TO_SCALE; a new IdeaOS decision is required after the reassessment trigger.
+
+        Promotion is additionally gated by the execution-assurance contract.
         """
         evaluation = self.evaluate_packet(artifact)
         state = evaluation["computed_promotion"]["state"]
@@ -140,10 +133,21 @@ class IdeaOSEngine:
         realization_mode = realization["mode"]
 
         if state == "execution_ready":
-            status = "execution_authorized"
-            reasons = [
-                f"{decision} promotes to execution_ready at maximum depth {realization_mode}"
-            ]
+            assurance_ok, assurance_reasons = evaluate_execution_assurance(
+                artifact.get("execution_assurance")
+            )
+            if assurance_ok:
+                status = "execution_authorized"
+                reasons = [
+                    f"{decision} promotes to execution_ready at maximum depth "
+                    f"{realization_mode} and execution assurance is satisfied"
+                ]
+            else:
+                status = "blocked"
+                reasons = [
+                    "decision authorizes promotion but execution assurance blocks it",
+                    *assurance_reasons,
+                ]
         elif decision in REFUSING_DECISIONS:
             status = "no_execution_required"
             reasons = [f"{decision} authorizes no realization"]
@@ -163,7 +167,6 @@ class IdeaOSEngine:
             packet["decision_ref"] = decision_ref
         if produced_at is not None:
             packet["produced_at"] = produced_at
-
         validate(packet, "idea_execution_packet.schema.json")
         return packet
 
