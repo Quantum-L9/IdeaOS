@@ -227,8 +227,8 @@ wheels = [
 
 [[package]]
 name = "constellation-node-sdk"
-version = "1.0.1"
-source = { git = "https://github.com/Quantum-L9/Gate_SDK.git?rev=69c6c67060b08440734a61473c03663423709964#69c6c67060b08440734a61473c03663423709964" }
+version = "1.1.0"
+source = { git = "https://github.com/Quantum-L9/Gate_SDK.git?rev=e20f6c4ef71cd82f3a4cf6152b1090286e9970c4#e20f6c4ef71cd82f3a4cf6152b1090286e9970c4" }
 dependencies = [
     { name = "cryptography" },
     { name = "fastapi" },
@@ -503,7 +503,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "constellation-node-sdk", git = "https://github.com/Quantum-L9/Gate_SDK.git?rev=69c6c67060b08440734a61473c03663423709964" },
+    { name = "constellation-node-sdk", git = "https://github.com/Quantum-L9/Gate_SDK.git?rev=e20f6c4ef71cd82f3a4cf6152b1090286e9970c4" },
     { name = "fastapi", specifier = ">=0.115.0" },
     { name = "httpx", marker = "extra == 'dev'", specifier = ">=0.27.0" },
     { name = "jsonschema", specifier = "==4.26.0" },
