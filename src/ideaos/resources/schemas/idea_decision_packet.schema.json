@@ -2,14 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://quantum-l9.local/ideaos/schemas/idea_decision_packet.schema.json",
   "title": "IdeaDecisionPacket",
-  "description": "The decide stage's output, produced by modules/idea-expander-decision-node. IdeaOS consumes it; IdeaOS never authors it. Execution assurance is optional at decision time but required by promotion when execution is requested.",
+  "description": "The decide stage's runtime-consumable output, produced by modules/idea-expander-decision-node. IdeaOS consumes it and never authors it. Decision authorization and realization depth are separate axes; IdeaOS must not widen the selected realization strategy. Execution assurance is optional at decision time but required by promotion when execution is requested.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "idea_id", "decision", "produced_at"],
+  "required": ["schema", "idea_id", "decision", "realization", "produced_at"],
   "properties": {
-    "schema": {"const": "ideaos.idea-decision-packet/v1"},
+    "schema": {"const": "ideaos.idea-decision-packet/v2"},
     "idea_id": {"type": "string", "minLength": 1},
-    "decision": {"type": "string", "enum": ["GO", "CONDITIONAL_GO", "HOLD", "NO_GO"]},
+    "decision": {"enum": ["GO", "CONDITIONAL_GO", "HOLD", "NO_GO"]},
+    "realization": {"$ref": "#/$defs/realization"},
     "conditions": {
       "type": "array",
       "items": {
@@ -27,5 +28,34 @@
     "evidence_refs": {"type": "array", "items": {"type": "string"}},
     "execution_assurance": {"$ref": "execution_assurance.schema.json"},
     "produced_at": {"type": "string", "format": "date-time"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decision": {"enum": ["HOLD", "NO_GO"]}}, "required": ["decision"]},
+      "then": {"properties": {"realization": {"properties": {"mode": {"const": "NO_REALIZATION"}}, "required": ["mode"]}}}
+    },
+    {
+      "if": {"properties": {"decision": {"enum": ["GO", "CONDITIONAL_GO"]}}, "required": ["decision"]},
+      "then": {"properties": {"realization": {"properties": {"mode": {"enum": ["BLUEPRINT_ONLY", "BUILD_TO_PROVE", "BUILD_TO_SCALE"]}}, "required": ["mode"]}}}
+    }
+  ],
+  "$defs": {
+    "realization_mode": {"enum": ["NO_REALIZATION", "BLUEPRINT_ONLY", "BUILD_TO_PROVE", "BUILD_TO_SCALE"]},
+    "realization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "rationale"],
+      "properties": {
+        "mode": {"$ref": "#/$defs/realization_mode"},
+        "rationale": {"type": "string", "minLength": 1},
+        "target_state": {"type": "string", "minLength": 1},
+        "reassessment_trigger": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {"if": {"properties": {"mode": {"const": "BLUEPRINT_ONLY"}}, "required": ["mode"]}, "then": {"required": ["target_state"]}},
+        {"if": {"properties": {"mode": {"const": "BUILD_TO_PROVE"}}, "required": ["mode"]}, "then": {"required": ["target_state", "reassessment_trigger"]}},
+        {"if": {"properties": {"mode": {"const": "BUILD_TO_SCALE"}}, "required": ["mode"]}, "then": {"required": ["target_state"]}}
+      ]
+    }
   }
 }

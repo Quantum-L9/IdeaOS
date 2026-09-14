@@ -20,9 +20,14 @@ def assurance(state="SATISFIED"):
 
 def decision(extra=None):
     packet = {
-        "schema": "ideaos.idea-decision-packet/v1",
+        "schema": "ideaos.idea-decision-packet/v2",
         "idea_id": "idea-test",
         "decision": "GO",
+        "realization": {
+            "mode": "BLUEPRINT_ONLY",
+            "rationale": "test realization choice",
+            "target_state": "target reached",
+        },
         "produced_at": "2026-09-10T19:00:00Z",
     }
     packet.update(extra or {})

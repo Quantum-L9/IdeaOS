@@ -1,35 +1,18 @@
 {
-  "schema": "ideaos.decision-node-output/v3",
+  "schema": "ideaos.decision-node-output/v4",
   "idea_id": "fixture-idea",
   "decision_node_input_digest": "sha256:6841e1c7376f158190b5d4c251296ba04c73285a6357a6e93e4ab17ba9e36005",
   "perspectives": {
-    "deployability": {
-      "score": 8,
-      "findings": [
-        "bounded"
-      ]
-    },
-    "marketability": {
-      "score": 7,
-      "findings": [
-        "testable"
-      ]
-    },
-    "economics": {
-      "score": 7,
-      "findings": [
-        "requires proof"
-      ]
-    }
+    "deployability": {"score": 8, "findings": ["bounded"]},
+    "marketability": {"score": 7, "findings": ["testable"]},
+    "economics": {"score": 7, "findings": ["requires proof"]}
   },
   "red_team": {
     "findings": [
       {
         "id": "rt-1",
         "claim_challenged": "baseline volume is sufficient to clear fixed cost",
-        "evidence": [
-          "no measured baseline in the dossier"
-        ],
+        "evidence": ["no measured baseline in the dossier"],
         "severity": "critical",
         "confidence": "medium",
         "failure_mechanism": "fixed cost is carried before volume arrives",
@@ -43,26 +26,33 @@
     {
       "member": "operator",
       "vote": "CONDITIONAL_GO",
+      "realization_vote": "BUILD_TO_PROVE",
       "reason": "prove",
       "confidence": "medium"
     },
     {
       "member": "buyer",
       "vote": "CONDITIONAL_GO",
+      "realization_vote": "BUILD_TO_PROVE",
       "reason": "prove demand",
       "confidence": "medium"
     },
     {
       "member": "skeptic",
       "vote": "HOLD",
+      "realization_vote": "NO_REALIZATION",
       "reason": "unknown baseline",
       "confidence": "high",
-      "evidence_gaps": [
-        "no measured baseline volume"
-      ]
+      "evidence_gaps": ["no measured baseline volume"]
     }
   ],
   "decision": "CONDITIONAL_GO",
+  "realization": {
+    "mode": "BUILD_TO_PROVE",
+    "rationale": "a bounded proof removes the dominant uncertainty before scale",
+    "target_state": "measured baseline and pilot proof complete",
+    "reassessment_trigger": "pilot evidence package is complete"
+  },
   "conditions": [
     {
       "gate": "baseline evidence",
@@ -71,10 +61,6 @@
       "failure_consequence": "HOLD"
     }
   ],
-  "dissent": [
-    "skeptic prefers HOLD until baseline volume is measured"
-  ],
-  "evidence_acquisition": [
-    "baseline volume"
-  ]
+  "dissent": ["skeptic prefers HOLD and NO_REALIZATION until baseline volume is measured"],
+  "evidence_acquisition": ["baseline volume"]
 }

@@ -36,6 +36,12 @@ canonical_flow:
     input: IdeaExpanderDecisionNodeInput
     output: IdeaDecisionPacket
     decisions: [GO, CONDITIONAL_GO, HOLD, NO_GO]
+    realization_modes: [NO_REALIZATION, BLUEPRINT_ONLY, BUILD_TO_PROVE, BUILD_TO_SCALE]
+    invariants:
+      - decision authorization and realization depth are separate axes
+      - GO does not imply BUILD_TO_SCALE
+      - HOLD and NO_GO require NO_REALIZATION
+      - BUILD_TO_PROVE requires a measurable target state and reassessment trigger
     next_when_authorized: execution_assurance
   - stage: execution_assurance
     owner: IdeaOS runtime
@@ -54,6 +60,10 @@ canonical_flow:
     input: IdeaExecutionPacket
     downstream: skills/l9-idea-execute
     foundry: skills/l9-idea-foundry
+    invariants:
+      - realization strategy is a maximum downstream depth
+      - downstream execution may not widen realization depth without a new IdeaOS decision
+      - reaching BUILD_TO_PROVE target returns to reassessment before scale
 
 canonical_shorthand: create -> expand -> decide -> assure -> execute
 
@@ -69,4 +79,5 @@ bypass_policy:
       - valid IdeaDecisionPacket authorizes execution
       - execution assurance passes
       - promotion gates pass
+      - realization mode authorizes the requested maximum depth
     otherwise: BLOCK
