@@ -83,9 +83,10 @@ class IdeaOSEngine:
         unmet = [c["id"] for c in conditions if not c["met"]]
 
         if decision == "GO":
-            state, reasons = "execution_ready", [
-                f"decision node returned GO at realization depth {realization_mode}"
-            ]
+            state, reasons = (
+                "execution_ready",
+                [f"decision node returned GO at realization depth {realization_mode}"],
+            )
         elif decision == "CONDITIONAL_GO" and not unmet:
             state, reasons = (
                 "execution_ready",
@@ -128,9 +129,9 @@ class IdeaOSEngine:
     ) -> dict[str, Any]:
         """Turn a decision into a depth-bounded execute-stage packet.
 
-        The realization object is copied verbatim from the decision packet and is
-a maximum downstream depth. Reaching a BUILD_TO_PROVE target does not authorize
-BUILD_TO_SCALE; a new IdeaOS decision is required after the reassessment trigger.
+                The realization object is copied verbatim from the decision packet and is
+        a maximum downstream depth. Reaching a BUILD_TO_PROVE target does not authorize
+        BUILD_TO_SCALE; a new IdeaOS decision is required after the reassessment trigger.
         """
         evaluation = self.evaluate_packet(artifact)
         state = evaluation["computed_promotion"]["state"]

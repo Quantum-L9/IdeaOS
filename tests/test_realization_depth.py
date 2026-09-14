@@ -22,9 +22,7 @@ def decision_packet(decision="GO", mode="BUILD_TO_PROVE", *, met=True):
         "produced_at": "2026-09-10T17:00:00Z",
     }
     if decision == "CONDITIONAL_GO":
-        packet["conditions"] = [
-            {"id": "proof", "statement": "proof complete", "met": met}
-        ]
+        packet["conditions"] = [{"id": "proof", "statement": "proof complete", "met": met}]
     return packet
 
 
