@@ -3,6 +3,7 @@ version: 11.5.0
 canonical_flow:
   - stage: create
     owner: IdeaOS core
+    corpus: Ideas/
     output: DevelopedIdeaDossier
     next: expand
   - stage: expand
@@ -43,10 +44,11 @@ canonical_flow:
       - BUILD_TO_PROVE requires a measurable target state and reassessment trigger
     next_when_authorized: execute
   - stage: execute
-    owner: IdeaOS execution boundary
+    owner: skills/l9-idea-execute
     input: IdeaDecisionPacket
     output: IdeaExecutionPacket
-    downstream: l9-idea-execute
+    downstream: skills/l9-idea-execute
+    foundry: skills/l9-idea-foundry
     invariants:
       - realization strategy is a maximum downstream depth
       - downstream execution may not widen realization depth without a new IdeaOS decision

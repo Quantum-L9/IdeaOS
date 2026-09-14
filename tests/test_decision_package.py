@@ -89,7 +89,7 @@ class DecisionPackageTests(unittest.TestCase):
         package = self.package()
         package["realization"] = {
             "mode": "NO_REALIZATION",
-            "rationale": "invalid authorizing depth"
+            "rationale": "invalid authorizing depth",
         }
         for vote in package["board_votes"]:
             vote["realization_vote"] = "NO_REALIZATION"
@@ -130,7 +130,7 @@ class DecisionPackageTests(unittest.TestCase):
         package["realization"] = {
             "mode": "BLUEPRINT_ONLY",
             "rationale": "transfer-ready design captures the authorized value",
-            "target_state": "validated transfer-ready blueprint"
+            "target_state": "validated transfer-ready blueprint",
         }
         for vote in package["board_votes"]:
             vote["vote"] = "GO"

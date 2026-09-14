@@ -31,7 +31,7 @@ DECIDE -> modules/idea-expander-decision-node
 IdeaDecisionPacket
   |
   v
-EXECUTE -> IdeaExecutionPacket -> l9-idea-execute
+EXECUTE -> IdeaExecutionPacket -> skills/l9-idea-execute
 ```
 
 ## Critical invariant
