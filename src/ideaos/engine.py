@@ -1,17 +1,16 @@
-"""Deterministic lifecycle logic: routing, promotion, and the execution handoff.
+"""Deterministic lifecycle logic: routing, promotion, and bounded execution handoff.
 
 The engine decides nothing a human owns. It reads artifacts the lifecycle already
 defines and answers three mechanical questions:
 
-  route                 which canonical stage does the evidence place this idea in
-  evaluate_packet       what promotion state does this decision imply
-  build_execution_packet  does that promotion authorize execution
+  route                   which canonical stage does the evidence place this idea in
+  evaluate_packet         what promotion state does this decision imply
+  build_execution_packet  what execution, at what maximum realization depth, is authorized
 
 `decide` is deliberately absent. The decision authority is
 `modules/idea-expander-decision-node`, and `expansion.py` already fails closed on
-an upstream artifact that tries to carry a decision (FORBIDDEN_DECISIONS). This
-module is the same rule facing the other way: IdeaOS consumes an IdeaDecisionPacket
-and never authors one.
+an upstream artifact that tries to carry a decision. This module consumes the
+decision and its separately selected realization depth; it never widens either.
 """
 
 from __future__ import annotations
@@ -22,32 +21,21 @@ from .contracts import validate
 from .digests import semantic_digest
 from .errors import IdeaOSError
 
-# The lifecycle's own vocabulary (pipeline/IDEA_LIFECYCLE.yaml `decisions:`).
 AUTHORIZING_DECISIONS = frozenset({"GO", "CONDITIONAL_GO"})
 REFUSING_DECISIONS = frozenset({"HOLD", "NO_GO"})
+REALIZATION_MODES = frozenset(
+    {"NO_REALIZATION", "BLUEPRINT_ONLY", "BUILD_TO_PROVE", "BUILD_TO_SCALE"}
+)
 
 
 class IdeaOSEngine:
-    """Stateless. Every method is a pure function of its argument.
-
-    Statelessness is the point rather than an implementation detail: the runtime
-    digests each input and output into a receipt, and a digest only means
-    something if the same input always produces the same output.
-    """
+    """Stateless deterministic lifecycle interpreter."""
 
     def route(self, artifact: dict[str, Any]) -> dict[str, Any]:
-        """Place an idea at the earliest stage its evidence does not yet satisfy.
-
-        Routing reads held artifacts, never confidence. An idea advances because
-        the previous stage's output exists, so the walk stops at the first gap —
-        reporting the furthest stage would invite skipping the one before it,
-        which is exactly what `bypass_policy` in the lifecycle forbids.
-        """
+        """Place an idea at the earliest stage its evidence does not yet satisfy."""
         validate(artifact, "idea_classification.schema.json")
         evidence = artifact["stage_evidence"]
 
-        # Ordered: each entry is the stage to run when the evidence before it is
-        # present and its own artifact is not.
         ladder = (
             ("has_developed_idea_dossier", "create", "no DevelopedIdeaDossier yet"),
             ("has_expansion_packet", "expand", "no ExpandedIdeaDossierPacket yet"),
@@ -87,24 +75,25 @@ class IdeaOSEngine:
         return decision
 
     def evaluate_packet(self, artifact: dict[str, Any]) -> dict[str, Any]:
-        """Read a decision packet's promotion state.
-
-        CONDITIONAL_GO is the only decision whose state depends on more than the
-        decision word: it promotes only when every stated condition is met.
-        Treating it as ready while a condition is unmet would let the runtime
-        authorize execution the decision node conditioned.
-        """
+        """Read promotion readiness without widening the selected realization depth."""
         validate(artifact, "idea_decision_packet.schema.json")
         decision = artifact["decision"]
+        realization_mode = artifact["realization"]["mode"]
         conditions = artifact.get("conditions") or []
         unmet = [c["id"] for c in conditions if not c["met"]]
 
         if decision == "GO":
-            state, reasons = "execution_ready", ["decision node returned GO"]
+            state, reasons = (
+                "execution_ready",
+                [f"decision node returned GO at realization depth {realization_mode}"],
+            )
         elif decision == "CONDITIONAL_GO" and not unmet:
             state, reasons = (
                 "execution_ready",
-                ["decision node returned CONDITIONAL_GO and every condition is met"],
+                [
+                    "decision node returned CONDITIONAL_GO, every condition is met, "
+                    f"and realization depth is {realization_mode}"
+                ],
             )
         elif decision == "CONDITIONAL_GO":
             state = "conditional"
@@ -113,7 +102,7 @@ class IdeaOSEngine:
             state, reasons = "blocked", ["decision node returned HOLD"]
         elif decision == "NO_GO":
             state, reasons = "rejected", ["decision node returned NO_GO"]
-        else:  # pragma: no cover - the schema enum already forbids this
+        else:  # pragma: no cover - schema enum forbids this
             raise IdeaOSError(f"unsupported decision: {decision}")
 
         promotion: dict[str, Any] = {"state": state, "reasons": reasons}
@@ -121,9 +110,10 @@ class IdeaOSEngine:
             promotion["unmet_conditions"] = unmet
 
         evaluation: dict[str, Any] = {
-            "schema": "ideaos.idea-evaluation/v1",
+            "schema": "ideaos.idea-evaluation/v2",
             "idea_id": artifact["idea_id"],
             "decision": decision,
+            "realization_mode": realization_mode,
             "computed_promotion": promotion,
             "input_digest": semantic_digest(artifact),
         }
@@ -137,32 +127,35 @@ class IdeaOSEngine:
         decision_ref: str | None = None,
         produced_at: str | None = None,
     ) -> dict[str, Any]:
-        """Turn an authorizing decision into the execute stage's input.
+        """Turn a decision into a depth-bounded execute-stage packet.
 
-        A refusing decision is not an error. HOLD and NO_GO produce a valid packet
-        whose status is `no_execution_required` — the caller asked what execution
-        this decision implies, and "none" is a complete answer. Callers that need
-        execution say so with the `require_execution` option, and the runtime
-        turns that same status into a blocked receipt.
+                The realization object is copied verbatim from the decision packet and is
+        a maximum downstream depth. Reaching a BUILD_TO_PROVE target does not authorize
+        BUILD_TO_SCALE; a new IdeaOS decision is required after the reassessment trigger.
         """
         evaluation = self.evaluate_packet(artifact)
         state = evaluation["computed_promotion"]["state"]
         decision = artifact["decision"]
+        realization = dict(artifact["realization"])
+        realization_mode = realization["mode"]
 
         if state == "execution_ready":
             status = "execution_authorized"
-            reasons = [f"{decision} promotes to execution_ready"]
+            reasons = [
+                f"{decision} promotes to execution_ready at maximum depth {realization_mode}"
+            ]
         elif decision in REFUSING_DECISIONS:
             status = "no_execution_required"
-            reasons = [f"{decision} authorizes no execution"]
+            reasons = [f"{decision} authorizes no realization"]
         else:
             status = "blocked"
             reasons = list(evaluation["computed_promotion"]["reasons"])
 
         packet: dict[str, Any] = {
-            "schema": "ideaos.idea-execution-packet/v1",
+            "schema": "ideaos.idea-execution-packet/v2",
             "idea_id": artifact["idea_id"],
             "status": status,
+            "realization": realization,
             "reasons": reasons,
             "input_digest": semantic_digest(artifact),
         }
@@ -175,4 +168,9 @@ class IdeaOSEngine:
         return packet
 
 
-__all__ = ["AUTHORIZING_DECISIONS", "REFUSING_DECISIONS", "IdeaOSEngine"]
+__all__ = [
+    "AUTHORIZING_DECISIONS",
+    "REFUSING_DECISIONS",
+    "REALIZATION_MODES",
+    "IdeaOSEngine",
+]

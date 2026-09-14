@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — Explicit Realization Depth
+
+- added first-class realization-depth doctrine: authorization to proceed is no longer treated as authorization to build to scale
+- added `NO_REALIZATION`, `BLUEPRINT_ONLY`, `BUILD_TO_PROVE`, and `BUILD_TO_SCALE` as explicit realization modes
+- made strategic-owner leverage, installed-base scalability, proof discount, time/capital burden, and expected return on effort part of decision reasoning
+- made business-plan synthesis and red-team review challenge both overbuilding and underselling too early
+- require board members to express a decision vote and an independent realization-depth preference
+- advanced decision output to `ideaos.decision-node-output/v4` with required realization strategy and per-member realization votes
+- advanced canonical runtime decision packets to `ideaos.idea-decision-packet/v2`
+- advanced runtime evaluations to `ideaos.idea-evaluation/v2`
+- advanced execution packets to `ideaos.idea-execution-packet/v2`, carrying realization depth as a hard maximum downstream boundary
+- `BUILD_TO_PROVE` requires a target state and reassessment trigger; reaching proof does not silently authorize scale
+- HOLD and NO_GO require `NO_REALIZATION`; GO/CONDITIONAL_GO require a realizable mode
+- added hostile regressions for illegal decision/depth combinations and runtime preservation of the realization boundary
+
+Known boundary: the rich decision-node-output to canonical `IdeaDecisionPacket` projection is still not evidenced in this repository, as already noted in 11.4.1. This change makes both contracts realization-aware so that projection cannot lawfully discard the field when that seam is implemented or supplied by its owner.
+
 ## 11.4.1 — Fail-Closed Authority Chain
 
 Adversarial review of 11.4.0 reproduced four bypasses of the fail-closed promise.

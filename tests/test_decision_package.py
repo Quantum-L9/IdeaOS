@@ -1,8 +1,4 @@
-"""The decision package is the last gate before promotion, so it gets hostile input.
-
-Every case here returned PASS from the previous validator, which never loaded
-decision-output.schema.json and could not see a red-team disposition at all.
-"""
+"""The decision package is the last gate before promotion, so it gets hostile input."""
 
 import json
 import subprocess
@@ -46,7 +42,6 @@ class DecisionPackageTests(unittest.TestCase):
         self.assertEqual(self.run_validator(package, "_tmp_intvote.json").returncode, 1)
 
     def test_go_with_unresolved_critical_finding_is_rejected(self):
-        """red-team-protocol.md: unresolved critical findings force HOLD or NO_GO."""
         package = self.package()
         package["red_team"]["findings"][0]["disposition"] = "unresolved"
         package["decision"] = "GO"
@@ -61,7 +56,6 @@ class DecisionPackageTests(unittest.TestCase):
         self.assertEqual(self.run_validator(package, "_tmp_cgo_unresolved.json").returncode, 1)
 
     def test_unconditional_go_over_a_conditioned_critical_finding_is_rejected(self):
-        """polycognitive-board.md: any confirmed fatal blocker prevents unconditional GO."""
         package = self.package()
         package["decision"] = "GO"
         package["conditions"] = []
@@ -70,7 +64,6 @@ class DecisionPackageTests(unittest.TestCase):
         self.assertIn("unconditional GO is not permitted", result.stdout)
 
     def test_conditional_go_without_gates_is_rejected(self):
-        """polycognitive-board.md: CONDITIONAL_GO requires executable gates."""
         package = self.package()
         package["conditions"] = []
         self.assertEqual(self.run_validator(package, "_tmp_cgo_nogate.json").returncode, 1)
@@ -81,7 +74,6 @@ class DecisionPackageTests(unittest.TestCase):
         self.assertEqual(self.run_validator(package, "_tmp_notrigger.json").returncode, 1)
 
     def test_minority_vote_without_dissent_register_is_rejected(self):
-        """polycognitive-board.md: preserve every member's memo and minority vote."""
         package = self.package()
         package["dissent"] = []
         result = self.run_validator(package, "_tmp_nodissent.json")
@@ -92,6 +84,60 @@ class DecisionPackageTests(unittest.TestCase):
         package = self.package()
         del package["decision_node_input_digest"]
         self.assertEqual(self.run_validator(package, "_tmp_nodigest.json").returncode, 1)
+
+    def test_authorizing_decision_cannot_use_no_realization(self):
+        package = self.package()
+        package["realization"] = {
+            "mode": "NO_REALIZATION",
+            "rationale": "invalid authorizing depth",
+        }
+        for vote in package["board_votes"]:
+            vote["realization_vote"] = "NO_REALIZATION"
+        result = self.run_validator(package, "_tmp_cgo_norealization.json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("requires an explicit realizable mode", result.stdout)
+
+    def test_hold_cannot_authorize_build_to_prove(self):
+        package = self.package()
+        package["decision"] = "HOLD"
+        package["conditions"] = []
+        for vote in package["board_votes"]:
+            vote["vote"] = "HOLD"
+        result = self.run_validator(package, "_tmp_hold_build.json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("requires realization.mode == NO_REALIZATION", result.stdout)
+
+    def test_build_to_prove_requires_reassessment_trigger(self):
+        package = self.package()
+        del package["realization"]["reassessment_trigger"]
+        result = self.run_validator(package, "_tmp_prove_notrigger.json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("reassessment_trigger", result.stdout)
+
+    def test_realization_minority_requires_dissent(self):
+        package = self.package()
+        package["board_votes"][2]["vote"] = "CONDITIONAL_GO"
+        package["dissent"] = []
+        result = self.run_validator(package, "_tmp_realization_nodissent.json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("dissent register is empty", result.stdout)
+
+    def test_go_can_stop_at_blueprint_only(self):
+        package = self.package()
+        package["red_team"]["findings"][0]["disposition"] = "mitigated"
+        package["decision"] = "GO"
+        package["conditions"] = []
+        package["realization"] = {
+            "mode": "BLUEPRINT_ONLY",
+            "rationale": "transfer-ready design captures the authorized value",
+            "target_state": "validated transfer-ready blueprint",
+        }
+        for vote in package["board_votes"]:
+            vote["vote"] = "GO"
+            vote["realization_vote"] = "BLUEPRINT_ONLY"
+        package["dissent"] = []
+        result = self.run_validator(package, "_tmp_go_blueprint.json")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Three-Perspective SWOT Protocol
 
-Run three independent SWOT analyses before synthesis.
+Run three independent SWOT analyses before synthesis. Each perspective must also evaluate the minimum economically justified realization depth.
 
 ## Perspective A: Autonomous Deployability with AI Agents and L9
 
@@ -18,6 +18,8 @@ Evaluate:
 - self-improvement controls
 - cost, latency, and operational complexity
 - fit with reusable L9 constellation capabilities
+- minimum technical proof surface required to validate the core invariant
+- whether full-scale execution adds proof value or merely operational surface
 
 Required output:
 
@@ -28,6 +30,8 @@ Required output:
 - missing capabilities
 - human-in-the-loop points
 - proof gates
+- preferred realization mode
+- minimum proof state before reassessment
 
 ## Perspective B: Marketability and Saleability
 
@@ -45,6 +49,10 @@ Evaluate:
 - proof, case study, and demonstration needs
 - retention, expansion, and referral potential
 - competitive substitutes and switching costs
+- strategic partners/acquirers that already own the downstream workflow
+- installed-base leverage available to a downstream owner
+- whether the idea is a missing capability layer rather than a standalone business
+- likely proof discount at blueprint, prototype, pilot, and scale stages
 
 Required output:
 
@@ -54,6 +62,9 @@ Required output:
 - minimum credible offer
 - channel strategy
 - proof assets required
+- strategic-buyer / partner thesis with evidence state
+- preferred realization mode
+- next value-harvest point
 
 ## Perspective C: Profitability and Economic Resilience
 
@@ -73,6 +84,11 @@ Evaluate:
 - scalability constraints
 - concentration risk
 - defensibility and compounding assets
+- expected return on effort and capital by realization mode
+- organizational surface area created by each mode
+- cost/time required to reduce proof discount
+- sale/license/partnership economics versus owned-scale economics
+- whether new operations duplicate capabilities a strategic owner already has
 
 Required output:
 
@@ -81,7 +97,9 @@ Required output:
 - margin risks
 - capital requirements
 - sensitivity variables
-- path to durable profit
+- path to durable profit or strategic value capture
+- effort-adjusted comparison of `BLUEPRINT_ONLY`, `BUILD_TO_PROVE`, and `BUILD_TO_SCALE`
+- preferred realization mode
 
 ## Scoring
 
@@ -105,3 +123,13 @@ Produce:
 - coupled risks
 - highest-leverage modification
 - evidence acquisition priorities
+- strategic-owner leverage, if any
+- proof-discount curve
+- recommended realization mode
+- explicit stop/reassessment point when mode is `BUILD_TO_PROVE`
+
+## Realization-Depth Invariant
+
+Do not equate the highest theoretical enterprise value with the best next action. The next action should maximize expected value capture per unit of time, capital, organizational complexity, and execution risk while preserving strategic optionality.
+
+See `realization-depth-doctrine.md`.
