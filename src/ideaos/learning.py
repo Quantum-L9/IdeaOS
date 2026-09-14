@@ -1,4 +1,5 @@
 """Benchmark-gated learning. This gate recommends promotion; it never mutates policy."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -16,7 +17,10 @@ def gate_learning(request: dict[str, Any]) -> dict[str, Any]:
     baseline = request["baseline"]
     candidate = request["candidate"]
     reasons: list[str] = []
-    if baseline["suite_id"] != candidate["suite_id"] or baseline["suite_digest"] != candidate["suite_digest"]:
+    if (
+        baseline["suite_id"] != candidate["suite_id"]
+        or baseline["suite_digest"] != candidate["suite_digest"]
+    ):
         reasons.append("baseline and candidate must execute the identical benchmark suite")
     if request["recurrence_count"] < MIN_RECURRENCE:
         reasons.append(f"recurrence_count must be >= {MIN_RECURRENCE}")

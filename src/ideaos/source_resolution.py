@@ -1,4 +1,5 @@
 """Deterministic source authority and supersession resolution."""
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -24,6 +25,7 @@ def resolve_sources(request: dict[str, Any]) -> dict[str, Any]:
 
     visiting: set[str] = set()
     visited: set[str] = set()
+
     def visit(node: str) -> None:
         if node in visiting:
             reasons.append(f"supersession cycle includes {node}")
@@ -36,6 +38,7 @@ def resolve_sources(request: dict[str, Any]) -> dict[str, Any]:
                 visit(nxt)
         visiting.remove(node)
         visited.add(node)
+
     for sid in by_id:
         visit(sid)
 
@@ -55,12 +58,18 @@ def resolve_sources(request: dict[str, Any]) -> dict[str, Any]:
         top = [m for m in candidates if m["authority_rank"] == top_rank]
         top_digests = {m["digest"] for m in top}
         if len(top_digests) > 1:
-            reasons.append(f"authority_key {key} has conflicting unsuperseded sources at rank {top_rank}")
+            reasons.append(
+                f"authority_key {key} has conflicting unsuperseded sources at rank {top_rank}"
+            )
         else:
             active.update(m["source_id"] for m in top)
 
     for source in sources:
-        if source.get("required") and source["source_id"] not in active and source["source_id"] not in superseded:
+        if (
+            source.get("required")
+            and source["source_id"] not in active
+            and source["source_id"] not in superseded
+        ):
             reasons.append(f"required source {source['source_id']} is not active")
 
     receipt = {
