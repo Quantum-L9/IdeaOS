@@ -54,12 +54,14 @@ def test_go_with_satisfied_assurance_is_authorized():
 
 def test_protected_action_requires_scoped_approval_reference():
     a = assurance()
-    a["protected_actions"] = [{
-        "action": "publish",
-        "target": "repo:Quantum-L9/example",
-        "scope": "pull_request",
-        "approval_state": "SATISFIED",
-    }]
+    a["protected_actions"] = [
+        {
+            "action": "publish",
+            "target": "repo:Quantum-L9/example",
+            "scope": "pull_request",
+            "approval_state": "SATISFIED",
+        }
+    ]
     ok, reasons = evaluate_execution_assurance(a)
     assert ok is False
     assert any("approval_ref" in r for r in reasons)

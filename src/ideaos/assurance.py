@@ -5,6 +5,7 @@ otherwise authorizing decision has enough evidence to cross the execution
 boundary. Donor semantics are evidence, never authority: the IdeaOS lifecycle
 and decision node retain their existing ownership.
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -30,9 +31,7 @@ def evaluate_execution_assurance(assurance: dict[str, Any] | None) -> tuple[bool
                 f"protected_actions[{idx}] {action['action']} on {action['target']} scope {action['scope']} is {state}"
             )
         elif state == "SATISFIED" and not action.get("approval_ref"):
-            reasons.append(
-                f"protected_actions[{idx}] claims SATISFIED without approval_ref"
-            )
+            reasons.append(f"protected_actions[{idx}] claims SATISFIED without approval_ref")
     return not reasons, reasons
 
 

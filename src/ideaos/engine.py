@@ -3,6 +3,7 @@
 The engine never owns `decide`. It consumes the decision node's packet and
 mechanically determines whether that decision may cross the execution boundary.
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -25,7 +26,11 @@ class IdeaOSEngine:
         ladder = (
             ("has_developed_idea_dossier", "create", "no DevelopedIdeaDossier yet"),
             ("has_expansion_packet", "expand", "no ExpandedIdeaDossierPacket yet"),
-            ("has_ready_expansion_gate_receipt", "expansion_gate", "expansion dossier is not gated READY yet"),
+            (
+                "has_ready_expansion_gate_receipt",
+                "expansion_gate",
+                "expansion dossier is not gated READY yet",
+            ),
             ("has_decision_node_input", "decision_handoff", "no IdeaExpanderDecisionNodeInput yet"),
             ("has_authorizing_decision_packet", "decide", "no authorizing IdeaDecisionPacket yet"),
         )
@@ -53,7 +58,10 @@ class IdeaOSEngine:
         if decision == "GO":
             state, reasons = "execution_ready", ["decision node returned GO"]
         elif decision == "CONDITIONAL_GO" and not unmet:
-            state, reasons = "execution_ready", ["decision node returned CONDITIONAL_GO and every condition is met"]
+            state, reasons = (
+                "execution_ready",
+                ["decision node returned CONDITIONAL_GO and every condition is met"],
+            )
         elif decision == "CONDITIONAL_GO":
             state, reasons = "conditional", [f"{len(unmet)} condition(s) not met"]
         elif decision == "HOLD":
@@ -87,13 +95,20 @@ class IdeaOSEngine:
         decision = artifact["decision"]
 
         if state == "execution_ready":
-            assurance_ok, assurance_reasons = evaluate_execution_assurance(artifact.get("execution_assurance"))
+            assurance_ok, assurance_reasons = evaluate_execution_assurance(
+                artifact.get("execution_assurance")
+            )
             if assurance_ok:
                 status = "execution_authorized"
-                reasons = [f"{decision} promotes to execution_ready and execution assurance is satisfied"]
+                reasons = [
+                    f"{decision} promotes to execution_ready and execution assurance is satisfied"
+                ]
             else:
                 status = "blocked"
-                reasons = ["decision authorizes promotion but execution assurance blocks it", *assurance_reasons]
+                reasons = [
+                    "decision authorizes promotion but execution assurance blocks it",
+                    *assurance_reasons,
+                ]
         elif decision in REFUSING_DECISIONS:
             status = "no_execution_required"
             reasons = [f"{decision} authorizes no execution"]

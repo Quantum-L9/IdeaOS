@@ -33,6 +33,13 @@ The architectural assurance vocabulary is harvested, portable intelligence. It i
 
 ## Repository boundary
 
+IdeaOS lives **outside** Constellation: it decides *whether* an idea should be
+built, and hands an authorized decision downstream. It is not a Constellation
+node and not a shared dependency, so it is not born from the sibling templates
+that own those shapes — [L9-Node-Template](https://github.com/Quantum-L9/L9-Node-Template)
+for nodes, [Constellation.PackageTemplate](https://github.com/Quantum-L9/Constellation.PackageTemplate)
+for deps.
+
 IdeaOS decides whether an idea may advance and emits an authorized `IdeaExecutionPacket`. Execution topology remains owned downstream by `skills/l9-idea-execute`; new unowned product repositories are born through `skills/l9-idea-foundry`. Website-Bot and Program Execution remain downstream owners.
 
 See `pipeline/IDEA_LIFECYCLE.yaml` for the machine-readable topology and `src/ideaos/resources/schemas/execution_assurance.schema.json` for the new promotion contract.
