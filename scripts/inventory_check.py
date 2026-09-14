@@ -138,6 +138,52 @@ MENTION_CHECKS = (
     (".coderabbit.yaml", ("AGENTS.md", ".l9/architecture.yaml", ".l9/ownership.yaml")),
 )
 
+GATE_SDK_REPOSITORY = "Quantum-L9/Gate_SDK"
+GATE_SDK_REVISION = "e20f6c4ef71cd82f3a4cf6152b1090286e9970c4"
+GATE_SDK_DEPENDENCY = (
+    f"constellation-node-sdk @ git+https://github.com/{GATE_SDK_REPOSITORY}.git@{GATE_SDK_REVISION}"
+)
+
+
+def _check_gate_sdk_contract(pyproject: str, errors: list[str]) -> None:
+    """Permit only the explicit outbound-client Gate_SDK exception.
+
+    IdeaOS is still not a Constellation worker. The SDK is admitted solely as the
+    canonical client used to reach Gate for provider-backed external reads. The
+    exact dependency pin and machine-readable compatibility declaration must move
+    together; anything else fails closed.
+    """
+
+    if "constellation-node-sdk" not in pyproject:
+        return
+
+    if GATE_SDK_DEPENDENCY not in pyproject:
+        errors.append(
+            "constellation-node-sdk is allowed only as the exact immutable "
+            f"Gate_SDK dependency {GATE_SDK_DEPENDENCY!r}"
+        )
+        return
+
+    # One authoritative SDK dependency only. A second occurrence could introduce
+    # an optional/floating alternate authority even when the canonical pin exists.
+    if pyproject.count("constellation-node-sdk") != 1:
+        errors.append("pyproject.toml must declare constellation-node-sdk exactly once")
+
+    compatibility = ROOT / ".l9" / "sdk-compatibility.yaml"
+    if not compatibility.is_file():
+        errors.append("Gate_SDK dependency requires .l9/sdk-compatibility.yaml")
+        return
+    text = compatibility.read_text(encoding="utf-8")
+    required = (
+        "package: constellation-node-sdk",
+        f"repository: {GATE_SDK_REPOSITORY}",
+        f"revision: {GATE_SDK_REVISION}",
+        "usage: outbound-client-only",
+    )
+    for token in required:
+        if token not in text:
+            errors.append(f".l9/sdk-compatibility.yaml must bind Gate_SDK {token!r}")
+
 
 def main() -> int:
     errors: list[str] = []
@@ -173,8 +219,7 @@ def main() -> int:
         pyproject = ""
     else:
         pyproject = pyproject_path.read_text(encoding="utf-8")
-    if "constellation-node-sdk" in pyproject:
-        errors.append("pyproject.toml must not require constellation-node-sdk")
+    _check_gate_sdk_contract(pyproject, errors)
     for path in (ROOT / "src").rglob("*.py"):
         text = path.read_text(encoding="utf-8", errors="replace")
         if "create_node_app" in text or "register_handler" in text:
