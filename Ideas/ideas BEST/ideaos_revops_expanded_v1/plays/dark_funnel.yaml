@@ -1,0 +1,47 @@
+schema: l9.revops.play/v1
+id: dark_funnel
+version: 1.0.0
+objective: Convert high-confidence anonymous/third-party intent into deduplicated,
+  explainable account/contact opportunities.
+triggers:
+- type: external_signal
+  providers:
+  - dealfront
+  - clearbit_reveal
+  - other_authorized_intent_sources
+intelligence:
+  eie:
+  - research_company
+  - entity resolution evidence
+  - fit/intent inference
+  - source confidence
+  ceg:
+  - account/opportunity ranking
+  - graph affinity
+  - existing relationship/context
+eligibility:
+- source_confidence >= tenant_threshold
+- fit meets tenant threshold
+suppression:
+- event_duplicate
+- existing_recent_opportunity
+- do_not_contact
+- recent_contact
+- low_source_confidence
+approval:
+  default: A1
+  requires_human_for:
+  - first customer-facing outreach until trust threshold earned
+actions:
+- create_or_update_account_lead
+- create_internal_activity
+- draft_outreach
+- nurture_or_priority_route
+outcomes:
+- reply
+- meeting_booked
+- opportunity_created
+- no_response
+idempotency: tenant:provider:event_type:entity_key:payload_hash
+default_autonomy_class: A1
+decision_trace: required

@@ -1,0 +1,56 @@
+schema: l9.revops.approval-policy/v1
+classes:
+- id: A0
+  name: observe_only
+  requires_human: false
+  allowed:
+  - read
+  - score
+  - draft_without_send
+- id: A1
+  name: low_risk_auto
+  requires_human: false
+  examples:
+  - internal_activity_create
+  - internal_digest
+  - non_customer-facing metadata update
+- id: A2
+  name: bounded_customer_action
+  requires_human: policy-dependent
+  examples:
+  - approved-template followup
+  - low-risk reminder
+- id: A3
+  name: material_commercial_action
+  requires_human: true
+  examples:
+  - discount
+  - pricing
+  - contract_terms
+  - service-risk notice
+  - deal close state mutation
+- id: A4
+  name: prohibited_without_explicit_authority
+  requires_human: true
+  examples:
+  - financial record reclassification
+  - legal commitment
+  - irreversible destructive action
+approval_object:
+- approval_id
+- play_run_id
+- policy_id
+- subject_ref
+- draft_ref
+- approver
+- status
+- submitted_at
+- decided_at
+- decision_notes
+- expires_at
+states:
+- pending
+- approved
+- rejected
+- expired
+- cancelled

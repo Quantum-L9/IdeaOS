@@ -1,0 +1,26 @@
+schema_version: l9.revops.consumer-domain-acceptance/v1
+domain: scrap-management-plasticos
+pilot: IB-Odoo_19-first-live-pilot
+mode: OBSERVE_ONLY
+gates:
+- id: source-model-resolution
+  pass_if: plasticos.transaction, res.users, res.partner and installed commission/claims models resolve as configured
+- id: field-mapping
+  pass_if: all required mapped fields exist or are explicitly OPTIONAL/UNKNOWN
+- id: financial-parity
+  pass_if: gross_margin and net_margin recomputation differs from Odoo by <= 0.01 on complete records
+- id: no-shadow-truth
+  pass_if: node never overwrites Odoo computed financial or commission truth during pilot
+- id: eie-boundary
+  pass_if: EIE enriches/infer only non-authoritative evidence and returns confidence/provenance
+- id: ceg-boundary
+  pass_if: ranking is produced through CEG revops domain, not local ranking code
+- id: unknowns
+  pass_if: missing high-value evidence remains UNKNOWN or triggers EIE targeting
+- id: decision-trace
+  pass_if: every ranked recommendation records source evidence, EIE evidence state, CEG result and selected recommendation
+- id: idempotent-replay
+  pass_if: same snapshot replay is deterministic and produces zero source side effects
+- id: authority
+  pass_if: all node-to-EIE/CEG transport is through Gate SDK/Gate
+exit_to_next_autonomy: RECOMMEND only after all gates pass on a representative dataset

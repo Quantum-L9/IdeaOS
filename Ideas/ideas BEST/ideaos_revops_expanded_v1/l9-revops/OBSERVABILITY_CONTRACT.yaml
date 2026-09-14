@@ -1,0 +1,36 @@
+schema: l9.revops.observability/v2
+runtime_metrics:
+- playbook execution count by status
+- step latency p50/p95/p99
+- step failure rate
+- retry count
+- retry exhaustion count
+- compensation count and failure rate
+- approval wait time
+- human escalation count
+- tenant execution volume
+business_metrics:
+- pipeline value influenced
+- opportunities progressed
+- stale opportunities reactivated
+- reply rate
+- meetings booked
+- win rate
+- sales-cycle duration
+- collections recovered
+- renewals retained
+- expansion revenue
+- winback reactivation
+- human minutes avoided
+donor_queries_harvested:
+- top failing steps
+- slowest playbooks
+- rollback frequency
+- tenant execution volume
+- average step latency/failure rate
+- executions hitting rollback
+- deal-close success rate
+- follow-up approval batches
+- post-call processing volume
+law: observability is emitted to the current observability plane; historical Neo4j queries are reference semantics, not storage
+  authority

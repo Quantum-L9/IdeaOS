@@ -1,0 +1,13 @@
+schema: l9.revops.ideaos-expansion-receipt/v1
+idea_id: l9-revops
+stage: expand
+analysis_intent: expand
+ideaos_commit: 11cf0c88a9962752955172c55a25d310815c1647
+source_baseline: l9_revops_full_harvest_v2_2.zip
+phase_1_thesis_locked: A continuously updated probabilistic commercial world model
+  feeding a reproducible deterministic action machine.
+expansion_packet: ideaos/expansion/expansion_packet.json
+expansion_gate_status: READY
+decision_node_handoff_schema: ideaos.decision-node-input/v3
+decision_node_executed: false
+final_business_decision: null

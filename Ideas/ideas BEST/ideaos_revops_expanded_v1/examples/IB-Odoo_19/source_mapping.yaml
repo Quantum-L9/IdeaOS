@@ -1,0 +1,61 @@
+schema_version: l9.revops.source-mapping/v1
+consumer_domain: scrap-management-plasticos
+source: cryptoxdog/IB-Odoo_19@Staging
+verified_model: plasticos.transaction
+verified_modules:
+- plasticos_transaction
+- plasticos_commission
+- plasticos_claims
+- plasticos_admin_dashboard
+field_map:
+  opportunity.id: plasticos.transaction.id
+  opportunity.owner_id: plasticos.transaction.user_id.id
+  opportunity.stage: plasticos.transaction.state
+  opportunity.amount: plasticos.transaction.revenue_total
+  financial.revenue: plasticos.transaction.revenue_total
+  financial.purchase_cost: plasticos.transaction.purchase_cost_total
+  financial.freight_cost: plasticos.transaction.freight_cost_total
+  financial.other_expenses: plasticos.transaction.other_expenses
+  financial.freight_recoveries: plasticos.transaction.freight_chargebacks
+  financial.lightweight_recoveries: plasticos.transaction.lightweight_penalties
+  financial.gross_margin: plasticos.transaction.gross_margin
+  financial.commission: plasticos.transaction.commission_amount
+  financial.net_margin: plasticos.transaction.net_margin
+  risk.has_quality_claim: plasticos.transaction.has_quality_claim
+  risk.weight_discrepancy_flagged: plasticos.transaction.weight_discrepancy_flagged
+  risk.compliance_status: plasticos.transaction.compliance_status
+  workflow.supplier_followup_count: plasticos.transaction.supplier_confirmation_followup_count
+  workflow.supplier_confirmed: plasticos.transaction.is_supplier_confirmed
+  account.buyer_id: plasticos.transaction.buyer_id.id
+  account.supplier_id: plasticos.transaction.supplier_id.id
+  account.carrier_id: plasticos.transaction.carrier_id.id
+  commission.locked: plasticos.transaction.commission_locked
+  commission.locked_amount: plasticos.transaction.commission_locked_amount
+  commission.override_fraction: plasticos.transaction.commission_override_pct
+  commission.payout_state: plasticos.transaction.commission_payout_state
+  rep.default_commission_fraction: res.users.default_commission_rate
+source_actions:
+  read_transaction: plasticos.transaction.read/search
+  close_transaction: plasticos.transaction.action_close
+  commission_payout_confirm: plasticos.commission.payout.action_confirm
+  commission_payout_mark_paid: plasticos.commission.payout.action_mark_paid
+action_guards:
+  close_transaction:
+  - Plasticos manager permission
+  - customer invoice posted
+  - all vendor bills posted
+  - linked logistics closed when present
+  - required documents compliant
+  - gross_margin >= 0
+  - Odoo advisory close lock acquired
+  commission_payout_confirm:
+  - payout state == draft
+  - at least one linked transaction
+  commission_payout_mark_paid:
+  - payout state == confirmed
+  - payment_date present
+notes:
+- Current live model is plasticos.transaction, not historical sm.transaction.
+- Current financial field names are unprefixed canonical fields, not x_* aliases.
+- Commission rate configuration is richer than the donor spec and uses fractional values for override/default rates.
+- Claims module computes chargeback/penalty recoveries from resolved claim records.

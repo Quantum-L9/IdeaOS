@@ -1,0 +1,151 @@
+schema_version: l9.revops.playbook/v2
+id: follow-up-run
+version: 2.0.0-harvest
+description: Select, enrich, rank and prepare follow-ups with suppression and supervised outbound.
+triggers:
+- text: run follow-ups
+- text: identify stale leads
+- text: who needs follow-up
+autonomy:
+  initial: REQUIRE_APPROVAL
+  promotion: trust->accelerate after measured precision and low rollback/error rate
+admission:
+  requires:
+  - tenant_authorized
+  - source_credentials_ready
+  - Gate SDK healthy
+suppression:
+  applies_to_outbound_customer_contact: true
+  required_before:
+  - draft_follow_ups
+  - send_approved_follow_ups
+  policy_ref: ../orchestration/SUPPRESSION_POLICY.yaml
+steps:
+- id: select_stale_candidates
+  capability: ceg.match
+  owner: CEG
+  side_effect: false
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: enrich_candidate_context
+  capability: eie.converge
+  owner: EIE
+  side_effect: false
+  timeout_ms: 30000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: rerank_candidates
+  capability: ceg.match
+  owner: CEG
+  side_effect: false
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: draft_follow_ups
+  capability: revops.outreach.compose
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 30000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: queue_for_approval
+  capability: revops.approval.request
+  owner: l9-revops
+  side_effect: true
+  timeout_ms: 0
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+  approval:
+    required: true
+    policy: outbound_followup_initial
+- id: send_approved_follow_ups
+  capability: communications.send
+  owner: communications_capability
+  side_effect: true
+  timeout_ms: 15000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+  approval:
+    required: true
+    receipt_from: queue_for_approval
+- id: record_outcomes
+  capability: ceg.outcomes
+  owner: CEG
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+transitions:
+- from: select_stale_candidates
+  on_success: enrich_candidate_context
+  on_fail: failed
+- from: enrich_candidate_context
+  on_success: rerank_candidates
+  on_fail: failed
+- from: rerank_candidates
+  on_success: draft_follow_ups
+  on_fail: failed
+- from: draft_follow_ups
+  on_success: queue_for_approval
+  on_fail: failed
+- from: queue_for_approval
+  on_success: send_approved_follow_ups
+  on_fail: failed
+  on_gate_fail: cancelled
+- from: send_approved_follow_ups
+  on_success: record_outcomes
+  on_fail: failed
+- from: record_outcomes
+  on_success: completed
+  on_fail: failed
+terminals:
+- id: completed
+  outcome: COMPLETED
+- id: failed
+  outcome: FAILED
+- id: cancelled
+  outcome: CANCELLED
+- id: blocked
+  outcome: BLOCKED
+donor_trace:
+- identify_stale_leads
+- enrich_context_per_lead
+- draft_follow_ups
+- queue_for_approval
+- send_to_telegram

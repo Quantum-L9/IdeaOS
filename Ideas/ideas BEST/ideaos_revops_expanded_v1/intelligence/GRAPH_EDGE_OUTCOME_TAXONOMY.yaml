@@ -1,0 +1,113 @@
+schema: l9.revops.graph-taxonomy/v1
+nodes:
+- Account
+- Contact
+- Opportunity
+- Rep
+- Play
+- Signal
+- Outcome
+- Stage
+edges:
+- type: ACCOUNT_HAS_OPPORTUNITY
+  from: Account
+  to: Opportunity
+  category: context
+- type: CONTACT_AT_ACCOUNT
+  from: Contact
+  to: Account
+  category: context
+- type: OPPORTUNITY_HAS_STAKEHOLDER
+  from: Opportunity
+  to: Contact
+  category: context
+- type: CONTACT_CHAMPIONS
+  from: Contact
+  to: Opportunity
+  category: intent
+- type: CONTACT_ECONOMIC_BUYER
+  from: Contact
+  to: Opportunity
+  category: intent
+- type: REP_OWNS_ACCOUNT
+  from: Rep
+  to: Account
+  category: context
+- type: REP_CONTACTED_CONTACT
+  from: Rep
+  to: Contact
+  category: transaction
+- type: PLAY_APPLIED_TO
+  from: Play
+  to: Opportunity
+  category: context
+- type: SIGNAL_ABOUT_ACCOUNT
+  from: Signal
+  to: Account
+  category: intent
+- type: SIGNAL_ABOUT_OPPORTUNITY
+  from: Signal
+  to: Opportunity
+  category: intent
+- type: RESPONDED_TO
+  from: Contact
+  to: Play
+  category: transaction
+- type: CONVERTED_TO
+  from: Contact
+  to: Opportunity
+  category: transaction
+- type: CLOSED_WITH
+  from: Opportunity
+  to: Account
+  category: transaction
+- type: EXPANDED_WITH
+  from: Account
+  to: Opportunity
+  category: transaction
+- type: RENEWED_WITH
+  from: Account
+  to: Opportunity
+  category: transaction
+- type: CHURNED_AFTER
+  from: Account
+  to: Play
+  category: transaction
+- type: PLAY_INFLUENCED
+  from: Play
+  to: Outcome
+  category: context
+- type: RESULTED_IN
+  from: Opportunity
+  to: Outcome
+  category: transaction
+outcome_signals:
+- signal: reply
+  strength: weak_positive
+- signal: meeting_booked
+  strength: medium_positive
+- signal: opportunity_created
+  strength: medium_positive
+- signal: stage_advanced
+  strength: medium_positive
+- signal: quote_requested
+  strength: strong_positive
+- signal: deal_won
+  strength: terminal_positive
+- signal: deal_lost
+  strength: terminal_negative
+- signal: payment_collected
+  strength: terminal_positive
+- signal: renewal
+  strength: terminal_positive
+- signal: expansion
+  strength: terminal_positive
+- signal: churn
+  strength: terminal_negative
+- signal: no_response
+  strength: weak_negative
+- signal: suppressed
+  strength: not_a_model_label
+learning_rule: Downstream models weight durable commercial outcomes more heavily than
+  proximal engagement proxies. Suppression and policy blocks are never treated as
+  negative customer outcomes.

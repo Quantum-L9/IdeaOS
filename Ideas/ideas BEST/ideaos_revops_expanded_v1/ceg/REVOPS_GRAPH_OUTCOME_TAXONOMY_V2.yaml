@@ -1,0 +1,42 @@
+schema: l9.revops.graph-outcome-taxonomy/v2
+principle: business outcomes carry more learning weight than engagement proxies
+signal_ladder:
+- signal: shown_or_considered
+  evidence_weight: very_low
+- signal: contacted
+  evidence_weight: low
+- signal: reply
+  evidence_weight: medium
+- signal: meeting_booked
+  evidence_weight: medium_high
+- signal: opportunity_progressed
+  evidence_weight: high
+- signal: deal_won
+  evidence_weight: very_high
+- signal: account_renewed
+  evidence_weight: very_high
+- signal: account_expanded
+  evidence_weight: very_high
+- signal: payment_recovered
+  evidence_weight: very_high
+- signal: durable_retention_or_nrr_lift
+  evidence_weight: highest
+required_edges:
+- ACCOUNT_HAS_OPPORTUNITY
+- CONTACT_AT_ACCOUNT
+- OPPORTUNITY_HAS_STAKEHOLDER
+- CONTACT_CHAMPIONS
+- CONTACT_ECONOMIC_BUYER
+- REP_OWNS_ACCOUNT
+- REP_CONTACTED_CONTACT
+- PLAY_APPLIED_TO
+- SIGNAL_ABOUT_ACCOUNT
+- SIGNAL_ABOUT_OPPORTUNITY
+- RESPONDED_TO
+- CONVERTED_TO
+- MEETING_BOOKED_FROM
+- DEAL_WON_AFTER
+- DEAL_LOST_AFTER
+- ACCOUNT_EXPANDED_AFTER
+- ACCOUNT_RENEWED_AFTER
+- PAYMENT_RECOVERED_AFTER

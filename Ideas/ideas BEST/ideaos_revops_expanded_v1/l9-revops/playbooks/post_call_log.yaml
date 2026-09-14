@@ -1,0 +1,162 @@
+schema_version: l9.revops.playbook/v2
+id: post-call-log
+version: 2.0.0-harvest
+description: Convert call evidence into structured CRM state, graph evidence and next action.
+triggers:
+- event: amber_call_ended
+- text: log call {contact}
+autonomy:
+  initial: AUTO_EXECUTE_WITH_POLICY_GATES
+  protected_steps:
+  - update_deal_stage when material
+admission:
+  requires:
+  - tenant_authorized
+  - source_credentials_ready
+  - Gate SDK healthy
+suppression:
+  applies_to_outbound_customer_contact: false
+steps:
+- id: extract_structured_evidence
+  capability: eie.converge
+  owner: EIE
+  side_effect: false
+  timeout_ms: 30000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: write_call_log
+  capability: source.crm.call_log.write
+  owner: source_adapter
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+- id: sync_graph_evidence
+  capability: ceg.sync
+  owner: CEG
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+- id: evaluate_stage_change
+  capability: revops.policy.evaluate
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 5000
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: update_deal_stage
+  capability: source.crm.opportunity.write
+  owner: source_adapter
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+  approval:
+    required_if: material_change_or_policy_threshold
+- id: schedule_follow_up
+  capability: source.crm.activity.write
+  owner: source_adapter
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+- id: record_outcome_context
+  capability: ceg.outcomes
+  owner: CEG
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+- id: notify_operator
+  capability: communications.notify
+  owner: communications_capability
+  side_effect: true
+  timeout_ms: 8000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+transitions:
+- from: extract_structured_evidence
+  on_success: write_call_log
+  on_fail: failed
+  on_timeout: failed
+- from: write_call_log
+  on_success: sync_graph_evidence
+  on_fail: failed
+  on_timeout: failed
+- from: sync_graph_evidence
+  on_success: evaluate_stage_change
+  on_fail: failed
+- from: evaluate_stage_change
+  on_success: update_deal_stage
+  on_fail: failed
+- from: update_deal_stage
+  on_success: schedule_follow_up
+  on_fail: failed
+  on_gate_fail: cancelled
+- from: schedule_follow_up
+  on_success: record_outcome_context
+  on_fail: failed
+- from: record_outcome_context
+  on_success: notify_operator
+  on_fail: failed
+- from: notify_operator
+  on_success: completed
+  on_fail: failed
+terminals:
+- id: completed
+  outcome: COMPLETED
+- id: failed
+  outcome: FAILED
+- id: cancelled
+  outcome: CANCELLED
+- id: blocked
+  outcome: BLOCKED
+donor_trace:
+- extract_structured_data
+- log_to_odoo
+- update_graphiti
+- update_mcp_memory
+- update_deal_stage
+- schedule_follow_up
+- notify_founder

@@ -1,0 +1,47 @@
+schema: l9.revops.play/v1
+id: pipeline_hygiene
+version: 1.0.0
+objective: Keep active pipeline truthful and force high-value next actions without
+  repeated rep noise.
+triggers:
+- type: schedule
+  cron: 0 8 * * *
+- type: manual
+intelligence:
+  eie:
+  - data_hygiene
+  - deal_risk
+  - targeted enrichment for missing next-step/stakeholder evidence
+  ceg:
+  - prioritize_opportunity
+  - opportunity gates
+  - rank by fit/intent/engagement/readiness/graph affinity/momentum/risk
+eligibility:
+- is_open
+- stage-specific stale threshold
+- material value or configured watch class
+suppression:
+- duplicate_business_window
+- recent_contact
+- manual_hold
+- insufficient_confidence
+approval:
+  default: A1
+  requires_human_for:
+  - customer-facing send
+  - stage mutation not explicitly policy-authorized
+actions:
+- create_internal_followup_activity
+- flag_missing_next_step
+- flag_slipped_close
+- record_stage_regression
+- produce_rep_manager_digest
+outcomes:
+- next_step_created
+- activity_completed
+- stage_advanced
+- deal_won
+- deal_lost
+idempotency: tenant:pipeline_hygiene:opportunity_id:rule:business_date
+default_autonomy_class: A1
+decision_trace: required

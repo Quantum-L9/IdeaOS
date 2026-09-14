@@ -1,0 +1,126 @@
+schema_version: l9.revops.playbook/v2
+id: transaction-profitability-review
+version: 1.0.0-example
+description: Read-only first-pilot play that reconciles Odoo transaction profitability, enriches only decision-relevant gaps,
+  ranks attention through CEG, and produces an auditable operator review without mutating Odoo.
+triggers:
+- text: review transaction profitability
+- event: schedule.daily
+autonomy:
+  initial: OBSERVE_ONLY
+  protected_steps: []
+admission:
+  requires:
+  - tenant_authorized
+  - source_credentials_ready
+  - Gate SDK healthy
+  - consumer_domain == scrap-management-plasticos
+suppression:
+  applies_to_outbound_customer_contact: false
+steps:
+- id: read_transactions
+  capability: source.crm.transactions.read
+  owner: source_adapter
+  side_effect: false
+  timeout_ms: 15000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: verify_financial_parity
+  capability: revops.deterministic_compute_or_verify
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 5000
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: converge_relevant_gaps
+  capability: eie.converge
+  owner: EIE
+  side_effect: false
+  timeout_ms: 30000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: rank_attention
+  capability: ceg.match
+  owner: CEG
+  side_effect: false
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: render_review
+  capability: revops.presentation.render
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 5000
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: record_decision_trace
+  capability: revops.decision_trace.record
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 3000
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+transitions:
+- from: read_transactions
+  on_success: verify_financial_parity
+  on_fail: failed
+  on_timeout: failed
+- from: verify_financial_parity
+  on_success: converge_relevant_gaps
+  on_fail: failed
+- from: converge_relevant_gaps
+  on_success: rank_attention
+  on_fail: failed
+- from: rank_attention
+  on_success: render_review
+  on_fail: failed
+- from: render_review
+  on_success: record_decision_trace
+  on_fail: failed
+- from: record_decision_trace
+  on_success: completed
+  on_fail: failed
+terminals:
+- id: completed
+  outcome: COMPLETED
+- id: failed
+  outcome: FAILED
+- id: cancelled
+  outcome: CANCELLED
+- id: blocked
+  outcome: BLOCKED
+consumer_binding:
+  domain: scrap-management-plasticos
+  source_model: plasticos.transaction
+  ceg_match_direction: prioritize_opportunity
+  mode: observe_only

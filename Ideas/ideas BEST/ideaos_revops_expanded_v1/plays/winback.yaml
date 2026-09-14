@@ -1,0 +1,47 @@
+schema: l9.revops.play/v1
+id: winback
+version: 1.0.0
+objective: Re-engage dormant former opportunities/customers only when current evidence
+  suggests renewed fit or intent.
+triggers:
+- type: schedule
+- type: inactivity_threshold
+  days: 90
+- type: new_signal
+intelligence:
+  eie:
+  - current company/contact research
+  - churn/loss reason normalization
+  - intent/expansion evidence
+  ceg:
+  - historical outcome alignment
+  - relationship context
+  - rank reactivation candidates
+eligibility:
+- inactive_or_lost
+- no active opportunity
+- no recent reply
+suppression:
+- do_not_contact
+- recent_contact
+- active_opportunity_conflict
+- manual_hold
+approval:
+  default: A2
+  requires_human_for:
+  - strategic account or non-template commercial offer
+actions:
+- draft_or_send_sequence
+- create_activity
+- stop_on_reply
+- final_survey_if_configured
+outcomes:
+- reply
+- meeting_booked
+- quote_requested
+- opportunity_created
+- deal_won
+- no_response
+idempotency: tenant:winback:account_or_contact:campaign_version:window
+default_autonomy_class: A2
+decision_trace: required

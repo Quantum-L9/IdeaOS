@@ -1,0 +1,39 @@
+schema: l9.revops.playbook/v1
+id: ib-odoo-action-graph-observe-test
+version: 0.1.0
+consumer_domain: scrap-management-plasticos
+autonomy: OBSERVE_ONLY
+objective: rank the highest-value next RevOps actions from live Odoo state without mutating Odoo
+trigger:
+  type: manual_or_schedule
+steps:
+  - id: snapshot_operational_truth
+    capability: revops.read_consumer_state
+    side_effect: false
+  - id: close_material_evidence_gaps
+    capability: eie.converge
+    side_effect: false
+    condition: material_uncertainty_blocks_ranking
+  - id: sync_semantic_evidence
+    capability: ceg.sync
+    side_effect: false
+  - id: generate_action_candidates
+    capability: ceg.match
+    matchdirection: prioritize_action
+    side_effect: false
+  - id: apply_policy
+    capability: revops.evaluate_policy
+    side_effect: false
+    required_result: OBSERVE_ONLY
+  - id: emit_ranked_action_brief
+    capability: revops.render_action_brief
+    side_effect: false
+terminal:
+  success: COMPLETED
+  failure: FAILED
+acceptance:
+  - no_mutating_source_action_occurs
+  - every_action_has_reason_codes
+  - every_material_inference_has_confidence_envelope
+  - every_ranked_action_binds_to_decision_snapshot
+  - same_snapshot_replay_returns_same_rank_and_policy_result

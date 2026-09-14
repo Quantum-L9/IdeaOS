@@ -1,0 +1,37 @@
+schema: l9.revops.integration-coverage/v2
+required: &id001
+- EIE<->CEG convergence loop
+- schema discovery mechanics
+- RevOps ontology concepts
+- scoring dimensions
+- routing factors
+- graph edge/outcome taxonomy
+- play lifecycle
+- pipeline hygiene
+- collections
+- dark funnel
+- winback
+- event-trigger semantics
+- idempotency
+- suppression
+- approvals
+- decision traces
+- pilot proof structure
+- benchmark requirements
+- trust->accelerate autonomy
+- EIE four-entity field ontology
+- EIE field acquisition strategy
+- EIE rule disposition
+- current EIE domain spec candidate
+- Odoo semantic mapping candidate
+- semantic playbook DSL
+- six canonical historical plays
+- retry exhaustion repair
+- compensation separation
+- compiler admission gates
+- execution observability semantics
+- Gate SDK lineage handoff
+- donor defect ledger
+covered: *id001
+missing: []
+status: PASS

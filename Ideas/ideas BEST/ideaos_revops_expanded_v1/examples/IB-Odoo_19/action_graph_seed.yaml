@@ -1,0 +1,93 @@
+schema: l9.revops.consumer-action-graph-seed/v1
+consumer: scrap-management-plasticos
+target: cryptoxdog/IB-Odoo_19@Staging
+mode: OBSERVE_ONLY
+purpose: >
+  Seed the first real RevOps action-ranking test from existing PlasticOS/Odoo truth.
+  No source mutation is permitted in this phase.
+
+source_entities:
+  transaction_model: plasticos.transaction
+  rep_model: res.users
+  commission_payout_model: plasticos.commission.payout
+  claims_extension: plasticos_claims
+
+action_candidates:
+  - action_type: review_negative_margin
+    target: plasticos.transaction
+    trigger_evidence:
+      - gross_margin < 0
+      - state not in [closed, cancelled]
+    objective: prevent economically bad transaction progression
+    authority: OBSERVE_ONLY
+  - action_type: resolve_missing_documents
+    target: plasticos.transaction
+    trigger_evidence:
+      - compliance_status == missing
+    objective: unblock transaction close
+    authority: OBSERVE_ONLY
+  - action_type: invoice_delivered_transaction
+    target: plasticos.transaction
+    trigger_evidence:
+      - state == delivered
+      - customer_invoice_id is missing_or_not_posted
+    objective: reduce revenue leakage and close-cycle time
+    authority: OBSERVE_ONLY
+  - action_type: follow_up_supplier_confirmation
+    target: plasticos.transaction
+    trigger_evidence:
+      - state in [pending_supplier, supplier_not_ready]
+      - is_supplier_confirmed == false
+    objective: move load readiness forward
+    authority: OBSERVE_ONLY
+  - action_type: review_quality_or_recovery_claim
+    target: plasticos.transaction
+    trigger_evidence:
+      - has_quality_claim == true OR claim_count > 0
+    objective: protect margin and recover valid credits
+    authority: OBSERVE_ONLY
+  - action_type: review_unlocked_closed_commission
+    target: plasticos.transaction
+    trigger_evidence:
+      - state == closed
+      - commission_locked == false
+    objective: protect payout integrity
+    authority: OBSERVE_ONLY
+  - action_type: prepare_commission_payout
+    target: plasticos.commission.payout
+    trigger_evidence:
+      - qualifying_closed_locked_transactions_exist == true
+    objective: reduce commission administration friction
+    authority: OBSERVE_ONLY
+
+ranking_inputs:
+  deterministic:
+    - transaction_state
+    - compliance_status
+    - invoice_and_bill_state
+    - gross_margin
+    - net_margin
+    - commission_lock_state
+    - claim_state
+    - supplier_confirmation_state
+  probabilistic_optional:
+    - probability_of_close_delay
+    - probability_of_margin_erosion
+    - probability_action_advances_transaction
+  rule: probabilistic inputs require confidence envelopes and may not override hard financial/compliance gates
+
+first_test_output:
+  produce:
+    - ranked_action_candidates
+    - eligibility_and_failed_gates
+    - evidence_refs
+    - confidence_envelopes
+    - reason_codes
+    - expected_business_utility
+    - decision_snapshot
+  forbid:
+    - source_mutation
+    - email_send
+    - payout_confirmation
+    - transaction_close
+    - invoice_post

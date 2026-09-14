@@ -1,0 +1,177 @@
+schema_version: l9.revops.playbook/v2
+id: deal-close
+version: 2.0.0-harvest
+description: Approval-gated deal close with source mutation, confirmation and outcome feedback.
+triggers:
+- text: close deal {contact}
+- text: mark won {contact}
+- text: deal won {contact}
+autonomy:
+  initial: REQUIRE_APPROVAL
+  protected_steps:
+  - close_source_record
+  - send_confirmation
+admission:
+  requires:
+  - tenant_authorized
+  - source_credentials_ready
+  - Gate SDK healthy
+  - exact_deal_identity
+suppression:
+  applies_to_outbound_customer_contact: true
+  policy_ref: ../orchestration/SUPPRESSION_POLICY.yaml
+steps:
+- id: fetch_deal
+  capability: source.crm.opportunity.read
+  owner: source_adapter
+  side_effect: false
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: converge_close_evidence
+  capability: eie.converge
+  owner: EIE
+  side_effect: false
+  timeout_ms: 30000
+  retry:
+    max_attempts: 2
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: render_terms_summary
+  capability: revops.presentation.render
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 5000
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: request_approval
+  capability: revops.approval.request
+  owner: l9-revops
+  side_effect: true
+  timeout_ms: 0
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+  approval:
+    required: true
+    policy: deal_close
+- id: close_source_record
+  capability: source.crm.opportunity.write
+  owner: source_adapter
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+  approval:
+    required: true
+    receipt_from: request_approval
+  compensation:
+    capability: source.crm.opportunity.restore_previous_stage
+    when_supported: true
+- id: send_confirmation
+  capability: communications.send_email
+  owner: communications_capability
+  side_effect: true
+  timeout_ms: 15000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+  approval:
+    required: true
+    receipt_from: request_approval
+- id: record_deal_won
+  capability: ceg.outcomes
+  owner: CEG
+  side_effect: true
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+- id: notify_success
+  capability: communications.notify
+  owner: communications_capability
+  side_effect: true
+  timeout_ms: 8000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: true
+    key_contract: tenant+playbook+version+source_event+target_entity+step+semantic_input_digest
+transitions:
+- from: fetch_deal
+  on_success: converge_close_evidence
+  on_fail: failed
+  on_timeout: failed
+- from: converge_close_evidence
+  on_success: render_terms_summary
+  on_fail: failed
+- from: render_terms_summary
+  on_success: request_approval
+  on_fail: failed
+- from: request_approval
+  on_success: close_source_record
+  on_fail: cancelled
+  on_gate_fail: cancelled
+- from: close_source_record
+  on_success: send_confirmation
+  on_fail: failed
+  on_timeout: failed
+- from: send_confirmation
+  on_success: record_deal_won
+  on_fail: failed
+- from: record_deal_won
+  on_success: notify_success
+  on_fail: failed
+- from: notify_success
+  on_success: completed
+  on_fail: failed
+terminals:
+- id: completed
+  outcome: COMPLETED
+- id: failed
+  outcome: FAILED
+- id: cancelled
+  outcome: CANCELLED
+- id: blocked
+  outcome: BLOCKED
+donor_trace:
+- fetch_deal
+- generate_terms_summary
+- request_approval
+- conditional_on_approval
+- update_odoo_stage
+- send_confirmation_email
+- update_graphiti
+- notify_success

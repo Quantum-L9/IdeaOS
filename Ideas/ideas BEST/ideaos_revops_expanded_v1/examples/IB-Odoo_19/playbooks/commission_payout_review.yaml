@@ -1,0 +1,98 @@
+schema_version: l9.revops.playbook/v2
+id: commission-payout-review
+version: 1.0.0-example
+description: Read-only commission readiness and payout integrity review. No payout confirmation or payment mutation in the
+  example baseline.
+triggers:
+- text: review commission payouts
+- event: schedule.period_end
+autonomy:
+  initial: OBSERVE_ONLY
+  protected_steps:
+  - confirm_payout
+  - mark_paid
+admission:
+  requires:
+  - tenant_authorized
+  - source_credentials_ready
+  - Gate SDK healthy
+  - consumer_domain == scrap-management-plasticos
+suppression:
+  applies_to_outbound_customer_contact: false
+steps:
+- id: read_closed_transactions
+  capability: source.crm.transactions.read
+  owner: source_adapter
+  side_effect: false
+  timeout_ms: 15000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: read_payouts
+  capability: source.commission.payouts.read
+  owner: source_adapter
+  side_effect: false
+  timeout_ms: 10000
+  retry:
+    max_attempts: 3
+    backoff: exponential
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: verify_commission_integrity
+  capability: revops.deterministic_compute_or_verify
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 5000
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+- id: render_review
+  capability: revops.presentation.render
+  owner: l9-revops
+  side_effect: false
+  timeout_ms: 5000
+  retry:
+    max_attempts: 1
+    backoff: none
+    on_exhausted: failed
+  idempotency:
+    required: false
+    key_contract: transport_only
+transitions:
+- from: read_closed_transactions
+  on_success: read_payouts
+  on_fail: failed
+- from: read_payouts
+  on_success: verify_commission_integrity
+  on_fail: failed
+- from: verify_commission_integrity
+  on_success: render_review
+  on_fail: failed
+- from: render_review
+  on_success: completed
+  on_fail: failed
+terminals:
+- id: completed
+  outcome: COMPLETED
+- id: failed
+  outcome: FAILED
+- id: cancelled
+  outcome: CANCELLED
+- id: blocked
+  outcome: BLOCKED
+consumer_binding:
+  domain: scrap-management-plasticos
+  source_models:
+  - plasticos.transaction
+  - plasticos.commission.payout
+  mode: observe_only

@@ -1,0 +1,108 @@
+idea_id: l9-revops
+candidate_dispositions:
+- candidate_id: W01
+  disposition: integrate_now
+  reason: It strengthens the existing observe-first wedge and creates a safe proof
+    surface.
+- candidate_id: W02
+  disposition: integrate_now
+  reason: Replay and drift control are core to the differentiated enterprise thesis
+    and already locked as architecture.
+- candidate_id: W03
+  disposition: sequence_later
+  reason: Portability is valuable but should follow proof on one truth-bearing system.
+- candidate_id: W04
+  disposition: integrate_now
+  reason: IB-Odoo_19 already exposes concrete revenue incidents suitable for action
+    ranking without scope explosion.
+- candidate_id: W05
+  disposition: sequence_later
+  reason: Outcome pricing needs trustworthy attribution, value proof and customer
+    willingness-to-pay evidence.
+- candidate_id: W06
+  disposition: sequence_later
+  reason: Portfolio value is plausible but depends on cross-system portability and
+    repeatable deployment.
+- candidate_id: W07
+  disposition: sequence_later
+  reason: Channel leverage matters after the deployment contract is stable and demonstrably
+    valuable.
+- candidate_id: W08
+  disposition: sequence_later
+  reason: OEM embedding should follow a stable action contract and external demand
+    evidence.
+- candidate_id: W09
+  disposition: integrate_now
+  reason: A benchmark is part of proof, not a separate platform, and prevents self-congratulatory
+    evaluation.
+- candidate_id: W10
+  disposition: preserve_option
+  reason: Strategic exit optionality should influence evidence capture, not current
+    product scope.
+- candidate_id: W11
+  disposition: discard
+  reason: Replacing source systems contradicts the current thin-node thesis and destroys
+    leverage from existing systems.
+- candidate_id: W12
+  disposition: discard
+  reason: Immediate full autonomy contradicts trust-to-accelerate and enterprise fail-closed
+    policy.
+- candidate_id: D01
+  disposition: integrate_now
+  reason: This is the missing decision bridge and is now the Phase 1 core.
+- candidate_id: D02
+  disposition: integrate_now
+  reason: Confidence and evidence quality must influence every material action from
+    the first proof.
+- candidate_id: D03
+  disposition: integrate_now
+  reason: Replay is required for the reproducibility invariant and enterprise-grade
+    drift control.
+- candidate_id: D04
+  disposition: integrate_now
+  reason: Authority-distinct edge classes prevent inference from becoming fabricated
+    truth.
+- candidate_id: D05
+  disposition: sequence_later
+  reason: Tensor interactions are promising but require enough labeled outcomes to
+    justify complexity and calibration.
+- candidate_id: D06
+  disposition: integrate_now
+  reason: Shadow comparison is the safest route to evidence before side effects are
+    permitted.
+- candidate_id: D07
+  disposition: integrate_now
+  reason: Outcome binding is essential to prove that the system learns from economic
+    truth.
+- candidate_id: D08
+  disposition: integrate_now
+  reason: The EIE-CEG convergence loop is already a locked capability and directly
+    improves decision sufficiency.
+- candidate_id: D09
+  disposition: integrate_now
+  reason: Policy separation is necessary for reproducible decisions and enterprise
+    authority boundaries.
+- candidate_id: D10
+  disposition: integrate_now
+  reason: Provenance serves trust, audit and future diligence without materially expanding
+    current runtime scope.
+- candidate_id: D11
+  disposition: sequence_later
+  reason: Standardization value is real only after multiple systems and plays prove
+    a stable common contract.
+- candidate_id: D12
+  disposition: preserve_option
+  reason: Potentially powerful, but privacy, legal, data-volume and calibration constraints
+    are unresolved.
+- candidate_id: D13
+  disposition: sequence_later
+  reason: Simulation is a long-horizon consequence of a mature graph/outcome substrate,
+    not a Phase 1 requirement.
+- candidate_id: D14
+  disposition: discard
+  reason: It reintroduces a graph-native workflow runtime and violates the current
+    owner boundary.
+- candidate_id: D15
+  disposition: discard
+  reason: Probabilistic reasoning must not become final policy authority; decisions
+    must remain reproducible and deterministic.

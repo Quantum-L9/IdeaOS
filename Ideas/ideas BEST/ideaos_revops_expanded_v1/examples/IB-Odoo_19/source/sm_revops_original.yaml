@@ -1,0 +1,104 @@
+---
+title: Odoo Module Spec - Revenue Operations (sm_revops)
+version: 1.0.0
+type: module_spec
+domain: finance
+tags: [odoo, revops, profitability, commission, finance]
+status: draft
+owner: Manus AI
+---
+purpose: Defines the technical specification for a custom Odoo module (`sm_revops`) to calculate, track, and report on transaction-level profitability and sales commissions.
+
+# Odoo Module: sm_revops
+
+## 1. Module Details
+
+- **Technical Name**: `sm_revops`
+- **Display Name**: Scrap Management - Revenue Operations
+- **Version**: `19.0.1.0.0`
+- **Category**: Accounting/Sales
+- **Depends**: `sm_core`, `sm_chart_of_accounts`, `account`
+- **Author**: Scrap Management Inc. / Manus AI
+
+## 2. Overview
+
+This module extends the `sm.transaction` model to provide real-time visibility into the financial performance of each deal. It introduces computed fields for gross margin, sales commission, and net profit, ensuring that profitability is tracked accurately from sale to settlement. The commission structure is based on net profit, reflecting the true financial contribution of each transaction.
+
+## 3. Core Model Extensions: `sm.transaction`
+
+This module primarily adds new fields to the existing `sm.transaction` model defined in `sm_core`.
+
+**Key Fields Added**:
+
+| Field Name | Type | Nature | Description |
+|---|---|---|---|
+| `x_sales_amount_total` | Monetary | Stored | Total revenue from the buyer invoice(s). |
+| `x_purchase_cost_total` | Monetary | Stored | Total cost from the supplier bill(s). |
+| `x_freight_expense_total`| Monetary | Stored | Total cost from the carrier bill(s). |
+| `x_other_expenses_total` | Monetary | Stored | Manual field for any other direct costs. |
+| `x_freight_chargebacks_total` | Monetary | Stored | Total credits recovered from carriers (from `account.move` lines hitting the chargeback account). |
+| `x_lightweight_penalties_total` | Monetary | Stored | Total credits recovered from suppliers (from `account.move` lines hitting the penalty account). |
+| `x_sales_rep_id` | Many2one | Link to `res.users`. **Required**. |
+| `x_commission_rate` | Float | Stored | The commission percentage for this specific TX. Defaults from the sales rep's user record but is editable. |
+| `x_gross_margin` | Monetary | **Computed** | The gross profit of the transaction before commission. |
+| `x_commission_amount` | Monetary | **Computed** | The calculated commission amount for the sales rep. |
+| `x_company_net_profit` | Monetary | **Computed** | The final net profit for the company after all costs and commissions. |
+
+## 4. Profitability & Commission Formulas
+
+The calculations are performed as computed fields on the `sm.transaction` model, ensuring they are always up-to-date as underlying financial records change.
+
+### 4.1. Gross Margin (Pre-Commission)
+
+This formula calculates the true gross profit of a transaction by accounting for all direct revenues and costs.
+
+```
+x_gross_margin = (
+    x_sales_amount_total
+    - x_purchase_cost_total
+    - x_freight_expense_total
+    - x_other_expenses_total
+    + x_freight_chargebacks_total
+    + x_lightweight_penalties_total
+)
+```
+
+### 4.2. Commission Amount
+
+Commission is calculated as a percentage of the `x_gross_margin`, not the total sales amount.
+
+```
+x_commission_amount = x_gross_margin * (x_commission_rate / 100.0)
+```
+
+### 4.3. Company Net Profit
+
+The final profit for the company is the gross margin less the sales commission.
+
+```
+x_company_net_profit = x_gross_margin - x_commission_amount
+```
+
+## 5. Sales Representative Commission
+
+To support the commission structure, a new field is added to the `res.users` model.
+
+-   **`x_default_commission_rate` (Float)**: This field on the user's record stores their standard commission percentage.
+-   **Workflow**: When a new `sm.transaction` is created and a `x_sales_rep_id` is assigned, the `x_commission_rate` on the transaction is automatically populated from the user's default rate. This value can be overridden on a per-transaction basis if needed.
+
+## 6. Automations & Data Sync
+
+-   **Financial Data Sync**: The fields `x_sales_amount_total`, `x_purchase_cost_total`, etc., are populated and kept in sync via automations or server actions that trigger when related `account.move` records (invoices, bills) are posted or updated.
+-   **Computed Field Updates**: The computed fields (`x_gross_margin`, `x_commission_amount`, `x_company_net_profit`) automatically recalculate whenever their dependent fields change.
+
+## 7. Views & Reporting
+
+-   **Transaction Form View**: The new profitability fields are added to the `sm.transaction` form view, providing immediate visibility to authorized users.
+-   **Transaction Tree View**: Key KPIs like `x_gross_margin` and `x_company_net_profit` are added as columns to the list view for at-a-glance analysis.
+-   **Profitability Reports**: The module can include new pivot tables or graphical dashboards to analyze profitability by sales rep, buyer, supplier, or material.
+
+## 8. Dependencies
+
+-   **`sm_core`**: Provides the base `sm.transaction` model to extend.
+-   **`sm_chart_of_accounts`**: Ensures the specialized penalty and chargeback accounts exist.
+-   **`account`**: Required for linking to invoices, bills, and journal entries.

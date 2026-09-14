@@ -1,0 +1,20 @@
+version: 1
+package: PitchCampaign
+required:
+  - target_intelligence
+  - decision_graph
+  - recipient_state_program
+  - leverage_thesis
+  - exact_next_ask
+  - access_strategy
+  - bespoke_acquisition_experience
+  - disclosure_ladder
+  - principal_pitch
+  - operator_variant
+  - internal_advocacy_asset
+  - proof_plan
+  - objection_map
+  - commercial_escalation_ladder
+  - evidence_unknown_register
+  - red_team
+  - campaign_receipt

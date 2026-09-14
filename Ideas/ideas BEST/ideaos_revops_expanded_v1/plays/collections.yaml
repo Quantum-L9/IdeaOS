@@ -1,0 +1,47 @@
+schema: l9.revops.play/v1
+id: collections
+version: 1.0.0
+objective: Recover overdue cash with bounded automation while protecting strategic
+  accounts and disputed/service-risk situations.
+triggers:
+- type: schedule
+  cron: 30 8 * * *
+- type: invoice_overdue
+intelligence:
+  eie:
+  - account context
+  - contact resolution
+  - open support/dispute evidence
+  - relationship risk
+  ceg:
+  - account strategic value and relationship context when ranking outreach/escalation
+eligibility:
+- invoice_open
+- days_overdue > 0
+suppression:
+- open_dispute
+- open_support_escalation
+- active_opportunity_conflict
+- do_not_contact
+- recent_contact
+approval:
+  default: A2
+  requires_human_for:
+  - service-risk notice
+  - strategic account escalation
+  - nonstandard payment/term offer
+actions:
+- segment_overdue_bucket
+- draft_or_send_reminder_per_autonomy
+- create_internal_activity
+- escalate_high_risk
+- verify_payment_link
+outcomes:
+- payment_collected
+- promise_to_pay
+- dispute_opened
+- no_response
+- service_escalation
+idempotency: tenant:collections:invoice_id:bucket:business_date
+default_autonomy_class: A2
+decision_trace: required

@@ -1,0 +1,22 @@
+schema: l9.revops.beneficiary-patch-plan/v2
+build_order:
+- repo: Quantum-L9/Enrichment.Inference.Engine
+  change: add domains/revops/spec.yaml using eie/REVOPS_EIE_DOMAIN_SPEC.yaml as donor-normalized candidate; add safe transforms/rules
+    only after current schema validation
+- repo: Quantum-L9/Cognitive.Engine.Graphs
+  change: add domains/revops_domain_spec.yaml from ceg/CEG_REVOPS_DOMAIN_SPEC.yaml and validate with tools/validate_domain.py
+    + contract scanner
+- repo: new l9-revops
+  change: install/pin Gate_SDK; implement semantic playbook compiler/runtime and decision trace; no peer URLs
+- repo: new l9-revops
+  change: land six harvested canonical plays, then v1 frontier plays pipeline hygiene, collections, dark funnel, winback,
+    event triggers
+- scope: cross-repo
+  change: test EIE -> Gate -> CEG convergence, CEG ranking -> l9-revops action selection, protected approvals, idempotent
+    replay, retry exhaustion, compensation and outcome feedback
+- scope: proof
+  change: execute pilot and benchmark requirements already preserved in v1 baseline
+- scope: first consumer pilot
+  change: consume examples/IB-Odoo_19/spec.yaml in l9-revops; bind source adapter to cryptoxdog/IB-Odoo_19 Staging; execute
+    transaction-profitability-review in OBSERVE_ONLY; require ACCEPTANCE.yaml all green before autonomy promotion
+versioning: all cross-repo dependencies must use the organization-approved pinned version strategy at implementation time

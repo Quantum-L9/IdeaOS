@@ -1,0 +1,40 @@
+schema: l9.revops.evidence-readiness/v2
+donor_model:
+  completeness: 0.35
+  validity: 0.25
+  coverage: 0.2
+  recency: 0.1
+  source_depth: 0.1
+current_model:
+  principle: readiness is objective-relative, not a single universal completeness score
+  dimensions:
+  - name: completeness
+    meaning: required evidence present for the requested play
+  - name: validity
+    meaning: values pass type/format/domain constraints
+  - name: confidence
+    meaning: per-field evidence confidence/provenance strength
+  - name: freshness
+    meaning: evidence is recent enough for the decision
+  - name: source_diversity
+    meaning: material claims are corroborated where needed
+  - name: decision_sufficiency
+    meaning: all gate-critical and high-value fields needed by the requested CEG/l9-revops decision are available
+  weights: DO_NOT_LOCK_GLOBALLY; calibrate by play/objective
+examples:
+  daily_sales_brief:
+  - opportunity stage
+  - amount
+  - last activity
+  - risk/engagement evidence
+  - owner
+  deal_close:
+  - exact opportunity identity
+  - current terms
+  - approval authority
+  - source-of-record state
+  account_expansion:
+  - account usage/health
+  - renewal timing
+  - expansion signals
+  - stakeholder coverage

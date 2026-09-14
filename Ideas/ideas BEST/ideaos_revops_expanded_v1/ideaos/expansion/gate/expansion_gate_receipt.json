@@ -1,0 +1,9 @@
+{
+  "schema": "ideaos.expansion-gate-receipt/v1",
+  "idea_id": "l9-revops",
+  "status": "READY",
+  "blockers": [],
+  "input_digest": "sha256:2140d48676ad3549706826742ff1f7e3251b887c454c635dc24ee505d52a6819",
+  "gate_policy_digest": "sha256:d4503c6c3a021400b25b6fbecbbedd4d5a7471c6e45f19086ce63a7a56f253db",
+  "decision_node_handoff_allowed": true
+}

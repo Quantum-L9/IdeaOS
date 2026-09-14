@@ -1,0 +1,55 @@
+idea_id: l9-revops
+unknowns:
+- id: U01
+  question: What exact live Odoo dataset size, history depth and field completeness
+    are available for the first shadow test?
+  impact: Determines whether the first proof can test only deterministic action ranking
+    or also calibration and learned interaction models.
+- id: U02
+  question: What deterministic baseline should the Action Graph beat in Phase 1?
+  impact: Without a baseline, recommendation quality can look impressive without proving
+    incremental value.
+- id: U03
+  question: What action-quality metric and operator acceptance threshold counts as
+    material proof?
+  impact: Defines whether the wedge actually increases confidence rather than merely
+    producing activity.
+- id: U04
+  question: Which CEG domain DSL extensions, if any, are required to represent Action
+    candidates and Action x Entity x Context ranking natively?
+  impact: Could create a small CEG beneficiary patch or reveal that current semantics
+    are already sufficient.
+- id: U05
+  question: What Gate SDK version and exact capability identifiers will the first
+    l9-revops runtime pin?
+  impact: Required before executable integration and deterministic packet lineage
+    can be considered stable.
+- id: U06
+  question: Which node or adapter owns outbound communication actions such as email
+    and messaging in the final Constellation?
+  impact: Prevents l9-revops from accidentally becoming a generic communications platform
+    when autonomy expands.
+- id: U07
+  question: How much labeled action and outcome volume is required before tensor interaction
+    models are statistically useful and calibratable?
+  impact: Controls when D05 can move from sequence_later to integrate_now.
+- id: U08
+  question: What confidence and calibration thresholds apply to each action risk class?
+  impact: High-impact autonomy must fail closed, but thresholds need evidence rather
+    than arbitrary numbers.
+- id: U09
+  question: What enterprise requirements for SSO, tenant isolation, data residency,
+    retention, legal hold and immutable audit storage will first external buyers require?
+  impact: Determines the actual enterprise product boundary and implementation burden.
+- id: U10
+  question: Can outcome attribution distinguish the effect of a recommended action
+    from rep skill, seasonality and concurrent activity?
+  impact: Affects pricing, learning validity and claims of causal value.
+- id: U11
+  question: 'What business model produces the best combination of adoption speed,
+    margin and buyer optionality: platform fee, action volume, outcome share or hybrid?'
+  impact: Should be tested after proof rather than assumed during Phase 1.
+- id: U12
+  question: What privacy and contractual constraints would govern any future cross-tenant
+    empirical priors or federated learning?
+  impact: Could preserve or eliminate D12 as a defensibility path.

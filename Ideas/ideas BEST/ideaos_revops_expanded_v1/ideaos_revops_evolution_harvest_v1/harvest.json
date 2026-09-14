@@ -1,0 +1,4116 @@
+{
+  "concepts": [
+    {
+      "acceptance_tests": [
+        {
+          "given": "a completed IdeaOS pack and its source trajectory exist",
+          "must_not": "edit IdeaOS, auto-promote harvested nuggets, or treat donor output as new authority",
+          "then": "a read-only harvest packet with explicit dispositions, acceptance tests, provenance, and beneficiary-fit is produced for separate review",
+          "when": "a learning harvest is requested or a configured retrospective gate fires"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS lifecycle: optional post-execution/post-decision learning closure",
+      "beneficiary_fit": {
+        "comparison": "STANDALONE",
+        "compatibility_risk": "Self-improvement could become circular authority or silent self-modification if harvest output is applied automatically.",
+        "existing_owner": null,
+        "merge_decision": "Add an optional governed learning closure after execution or at explicit retrospective invocation; preserve CREATE->EXPAND->DECIDE->EXECUTE as the authorization spine."
+      },
+      "compounding": 5,
+      "description": "",
+      "disposition": "PORT_WITH_HARDENING",
+      "evidence_ids": [
+        "E-BEN-LIFECYCLE",
+        "E-DONOR-CHRONOLOGY",
+        "E-DONOR-INVARIANTS",
+        "E-HARVEST-CURRENT"
+      ],
+      "id": "IH-001",
+      "leverage": 5,
+      "name": "Learning Closure Loop",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "IdeaOS currently terminates its canonical lifecycle at execute, so reusable intelligence learned while developing and proving an idea has no first-class path back into the operating system.",
+      "rank_score": 55,
+      "risks": [
+        "self-mutation risk",
+        "recursive evidence contamination",
+        "learning noise from weak ideas"
+      ],
+      "semantic_contract": "After a materially developed or executed idea, normalize the completed pack plus trajectory/outcomes as a read-only donor, harvest portable nuggets against IdeaOS, and emit an upgrade-candidate artifact for separate governance. The learning step never mutates IdeaOS directly."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "an idea changes materially across chat, packs, or repeated expansion",
+          "must_not": "infer unsupported causality or require graph infrastructure merely to store lineage",
+          "then": "each current invariant/disposition can be traced to at least one source/lock and superseded states remain distinguishable",
+          "when": "the expander binds sources"
+        }
+      ],
+      "beneficiary_destination": "modules/idea-expander source-binding contract plus a versioned evolution-ledger artifact",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Over-modeling conversational history can add noise, privacy burden, and false precision.",
+        "existing_owner": "modules/idea-expander source binding and expansion_packet.source_refs",
+        "merge_decision": "Keep current source_refs and dossier digests as authority; add optional causal lineage instead of replacing them."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-CHAT-MOTIF-LINK",
+        "E-DONOR-CHRONOLOGY",
+        "E-DONOR-INVARIANTS",
+        "E-BEN-EXPANSION-SCHEMA"
+      ],
+      "id": "IH-002",
+      "leverage": 5,
+      "name": "Idea Evolution Ledger",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Final source_refs and final dossiers preserve artifacts but not the causal evolution from primitive motif, user locks, rejected branches, architectural pivots, and proof decisions.",
+      "rank_score": 54,
+      "risks": [
+        "privacy/retention",
+        "lineage bloat",
+        "incorrect causal attribution"
+      ],
+      "semantic_contract": "Represent idea evolution as stable nodes for source concepts, user locks, discoveries, invariants, dispositions, proof gates, and decisions with typed edges such as DERIVED_FROM, SUPERSEDES, CONSTRAINS, VALIDATES, REJECTS, and PROMOTES_TO. Preserve epistemic/source authority on every node."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a developed idea has multiple accepted cross-surface constraints",
+          "must_not": "promote assistant suggestions to HARD without user/source authority or let the register contradict the center silently",
+          "then": "a normalized invariant register exists and every hard invariant has source authority and a current/superseded state",
+          "when": "IdeaOS marks the idea as complex/autonomous/multi-owner or the user requests a deep invariant pass"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS deep-dossier optional invariant-register contract",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Too many invariants can fossilize design or convert preferences into false law.",
+        "existing_owner": "protocols/01_DREAM_INVARIANT_WEDGE_PROOF.md and expansion_packet center",
+        "merge_decision": "Extend rather than replace the single canonical center invariant; the register is a detailed projection of the center and accepted constraints."
+      },
+      "compounding": 5,
+      "description": "",
+      "disposition": "PORT_WITH_HARDENING",
+      "evidence_ids": [
+        "E-DONOR-INVARIANTS",
+        "E-DONOR-INVARIANT-GATES",
+        "E-BEN-PROOF",
+        "E-BEN-EXPANSION-SCHEMA"
+      ],
+      "id": "IH-003",
+      "leverage": 5,
+      "name": "Invariant Plane and Register",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "A mature system may have dozens of non-negotiable architectural, proof, governance, and commercial invariants that cannot be represented safely by one center.invariant string.",
+      "rank_score": 55,
+      "risks": [
+        "invariant inflation",
+        "stale locks",
+        "conflicting scopes"
+      ],
+      "semantic_contract": "Retain Dream/Invariant/Wedge/Proof as the center, but when complexity triggers it, attach a versioned invariant register with stable IDs, scope, hardness, source strength, supersession, enforcement surface, dependencies/conflicts, and machine/human enforceability."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a hard invariant register exists",
+          "must_not": "invent a deterministic check for inherently human judgment or silently drop an invariant",
+          "then": "every hard invariant has an enforcement disposition and downstream artifacts can report pass/fail/authority-required by invariant ID",
+          "when": "the pack is promoted toward decision or execution"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS decision/execution handoff: invariant enforcement projection",
+      "beneficiary_fit": {
+        "comparison": "STANDALONE",
+        "compatibility_risk": "Forcing every semantic invariant into code can create fake determinism.",
+        "existing_owner": null,
+        "merge_decision": "Introduce a projection step without moving business decision authority into the compiler."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-INVARIANT-GATES",
+        "E-DONOR-INVARIANTS",
+        "E-DONOR-REPLAY"
+      ],
+      "id": "IH-004",
+      "leverage": 5,
+      "name": "Invariant-to-Gate Compilation",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Invariants that remain prose-only are easy for downstream builders to violate while still claiming conformance.",
+      "rank_score": 54,
+      "risks": [
+        "false machine-enforceability",
+        "gate explosion"
+      ],
+      "semantic_contract": "Each HARD invariant must map to a deterministic acceptance gate, an explicit human authority check, or a declared non-machine-enforceable rationale; the projection is versioned and travels with downstream execution context."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "an IdeaOS stage uses probabilistic cognition",
+          "must_not": "claim that the creative model itself must regenerate byte-identical output",
+          "then": "the boundary binds exact artifacts/digests and replay does not require rerunning a contemporary model",
+          "when": "an artifact crosses a promotion or execution boundary"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS architecture/runtime doctrine",
+      "beneficiary_fit": {
+        "comparison": "BENEFICIARY_STRONGER",
+        "compatibility_risk": "Misreading this law could imply deterministic LLM generation or model-output reproducibility.",
+        "existing_owner": "src/ideaos/engine.py, src/ideaos/lifecycle.py, expansion gate",
+        "merge_decision": "Codify the donor wording as top-level doctrine while preserving current digest-binding and stateless runtime as the stronger implementation."
+      },
+      "compounding": 5,
+      "description": "",
+      "disposition": "MERGE_WITH_EXISTING",
+      "evidence_ids": [
+        "E-DONOR-REPLAY",
+        "E-CHAT-ACTION-GRAPH",
+        "E-BEN-ENGINE",
+        "E-BEN-HANDOFF"
+      ],
+      "id": "IH-005",
+      "leverage": 5,
+      "name": "Probabilistic Cognition, Deterministic Promotion",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "AI-generated reasoning may vary, but enterprise promotion and execution must remain reproducible and auditable.",
+      "rank_score": 55,
+      "risks": [
+        "determinism overclaim"
+      ],
+      "semantic_contract": "Probabilistic stages may propose or synthesize artifacts; once an artifact is admitted, every material promotion/decision/execution transition operates on exact versioned inputs and produces deterministic policy outcomes. Reproducibility means replaying the accepted artifacts, not regenerating historical cognition."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "existing IdeaOS receipts already bind stage inputs",
+          "must_not": "replace or reinterpret the existing canonical receipts",
+          "then": "a single non-authoritative snapshot can reconstruct the exact authoritative artifacts and versions used",
+          "when": "an enterprise-grade idea crosses a material decision boundary"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS lifecycle receipts and decision/execution provenance",
+      "beneficiary_fit": {
+        "comparison": "BENEFICIARY_STRONGER",
+        "compatibility_risk": "Snapshot bloat can duplicate receipts and create a second authority record.",
+        "existing_owner": "IdeaOS gate receipts, decision-node input digest, IdeaDecisionPacket/IdeaExecutionPacket digests",
+        "merge_decision": "Preserve existing digest authority; add a thin join/provenance snapshot only where it reduces audit ambiguity."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "MERGE_WITH_EXISTING",
+      "evidence_ids": [
+        "E-DONOR-REPLAY",
+        "E-BEN-ENGINE",
+        "E-BEN-HANDOFF"
+      ],
+      "id": "IH-006",
+      "leverage": 5,
+      "name": "Lifecycle DecisionSnapshot",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Digest binding proves exact artifacts, but enterprise audit benefits from one canonical snapshot of the versions/policies/evidence that materially governed a transition.",
+      "rank_score": 54,
+      "risks": [
+        "duplicate authority record",
+        "provenance bloat"
+      ],
+      "semantic_contract": "For material transitions, emit a DecisionSnapshot/LifecycleSnapshot referencing exact source artifacts, schema versions, gate-policy digest, model/tool provenance where relevant, decision context, and downstream packet lineage. Historical replay consumes stored artifacts rather than live sources."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "an evidence item carries a numeric confidence or probabilistic claim",
+          "must_not": "treat arbitrary model self-confidence as a calibrated posterior or allow a number to convert UNKNOWN into VERIFIED",
+          "then": "the item declares its confidence method/calibration status and remains bounded by its categorical evidence state",
+          "when": "IdeaOS validates the evidence register"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS evidence-register optional confidence metadata",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "False precision or pseudo-Bayesian labels may create more trust than evidence warrants.",
+        "existing_owner": "expansion_packet evidence/discovery semantics",
+        "merge_decision": "Add optional metadata, not a replacement evidence ontology."
+      },
+      "compounding": 5,
+      "description": "",
+      "disposition": "PORT_WITH_HARDENING",
+      "evidence_ids": [
+        "E-DONOR-BAYES",
+        "E-BEN-EXPANSION-SCHEMA"
+      ],
+      "id": "IH-007",
+      "leverage": 4,
+      "name": "Confidence Envelope and Anti-Fake-Bayes",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Categorical evidence states are valuable but do not capture calibration, source reliability, dependence, recency, or the difference between heuristic confidence and probability.",
+      "rank_score": 45,
+      "risks": [
+        "false precision",
+        "uncalibrated probability abuse"
+      ],
+      "semantic_contract": "Keep VERIFIED/SUPPORTED_INFERENCE/HYPOTHESIS/UNKNOWN as the primary epistemic class. Optionally attach a confidence envelope containing estimate, method, source reliability, calibration status, and uncertainty; numeric confidence can never upgrade evidence class or bypass a gate."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "two or more evidence items support the same material claim",
+          "must_not": "assign universal decay rates or infer independence without provenance",
+          "then": "correlated evidence is not counted as independent and stale evidence is surfaced explicitly",
+          "when": "confidence is aggregated or a gate uses freshness"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS evidence-register enrichment",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Correlation detection may itself be uncertain and recency semantics differ by domain.",
+        "existing_owner": "expansion evidence register",
+        "merge_decision": "Keep metadata optional and domain-configurable; never impose domain-specific decay constants globally."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT_WITH_HARDENING",
+      "evidence_ids": [
+        "E-DONOR-BAYES",
+        "E-DONOR-REPLAY"
+      ],
+      "id": "IH-008",
+      "leverage": 4,
+      "name": "Evidence Independence, Correlation, and Recency",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Multiple correlated sources can masquerade as independent corroboration and stale evidence can retain unjustified authority.",
+      "rank_score": 44,
+      "risks": [
+        "domain-specific decay",
+        "hidden source lineage"
+      ],
+      "semantic_contract": "Evidence bundles may declare dependency/correlation groups, observed_at/valid_until or decay semantics, and source reliability. Aggregation must avoid double-counting correlated evidence and must surface expired/stale support."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "the user explicitly locks, rejects, or replaces a material idea property",
+          "must_not": "treat tone/enthusiasm alone as a lock or delete superseded history",
+          "then": "the current lock state and every superseded lock remain traceable without assistant proposals silently gaining authority",
+          "when": "the expander normalizes source authority"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS source authority/supersession layer",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Conversation wording can be ambiguous; over-eager lock extraction can freeze accidental phrasing.",
+        "existing_owner": "modules/idea-expander source binding",
+        "merge_decision": "Merge into existing source authority rather than creating a competing preference store."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-CHRONOLOGY",
+        "E-DONOR-INVARIANTS",
+        "E-CHAT-PHASE1"
+      ],
+      "id": "IH-009",
+      "leverage": 5,
+      "name": "User Lock and Supersession Ledger",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Long-running idea development loses precision when explicit user locks, later reversals, and assistant proposals are flattened into one final narrative.",
+      "rank_score": 54,
+      "risks": [
+        "false lock extraction",
+        "supersession ambiguity"
+      ],
+      "semantic_contract": "Record explicit user locks and source-authority decisions with stable IDs, scope, effective state, source locator, and supersedes/superseded_by links. Assistant proposals remain proposals until explicitly accepted or independently supported."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "an input is a legacy/multi-pack donor corpus requiring semantic transfer",
+          "must_not": "reimplement l9-intelligence-harvest inside IdeaOS or import donor machinery as authority",
+          "then": "a validated harvest artifact is available or the route fails explicitly/falls back to ordinary source binding when safe",
+          "when": "IdeaOS classifies the source before expansion"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS pre-expansion/source-normalization seam",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Tight coupling to an external skill could block IdeaOS when the connector/skill is unavailable.",
+        "existing_owner": "modules/idea-expander source binding",
+        "merge_decision": "Compose with the existing external harvester and preserve IdeaOS expand/decision authority."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "MERGE_WITH_EXISTING",
+      "evidence_ids": [
+        "E-DONOR-CHRONOLOGY",
+        "E-DONOR-AUTHORITY",
+        "E-HARVEST-CURRENT"
+      ],
+      "id": "IH-010",
+      "leverage": 5,
+      "name": "Semantic Harvest Intake Seam",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Multi-source legacy packs often contain valuable semantics encoded in obsolete architecture; ordinary expansion should not be forced to rediscover donor-to-beneficiary portability and ownership closure ad hoc.",
+      "rank_score": 54,
+      "risks": [
+        "external capability dependency",
+        "source-routing complexity"
+      ],
+      "semantic_contract": "When source classification detects heterogeneous legacy/WIP or explicit donor-to-beneficiary transfer, optionally invoke the external l9-intelligence-harvest owner and admit only its validated harvest artifacts as source evidence to the expander. Do not add a second harvest implementation inside IdeaOS."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a developed idea requires capabilities already present in the L9 ecosystem",
+          "must_not": "create a parallel capability merely for local convenience or force reuse when the incumbent cannot satisfy the semantic contract",
+          "then": "the dossier identifies current owners and either composes them or documents a demonstrated gap justifying new ownership",
+          "when": "substrate leverage is evaluated"
+        }
+      ],
+      "beneficiary_destination": "protocols/05_SUBSTRATE_LEVERAGE.md",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Over-aggressive reuse can preserve a weak owner and suppress legitimate replacement.",
+        "existing_owner": "protocols/05_SUBSTRATE_LEVERAGE.md",
+        "merge_decision": "Extend existing reuse scoring with ownership minimization and duplicate-capability rejection."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-AUTHORITY",
+        "E-DONOR-CHRONOLOGY",
+        "E-BEN-SUBSTRATE"
+      ],
+      "id": "IH-011",
+      "leverage": 5,
+      "name": "Composition Before Duplication",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Idea development can propose new components even when authoritative ecosystem owners already provide the required capability.",
+      "rank_score": 54,
+      "risks": [
+        "incumbent lock-in",
+        "false capability equivalence"
+      ],
+      "semantic_contract": "Substrate assessment must resolve capability ownership before proposing new generic machinery: reuse authoritative owners first; a new owner requires a demonstrated semantic gap and an explicit non-overlap boundary."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "IdeaOS authorizes execution",
+          "must_not": "name executors/providers/models in IdeaOS requirements or generate a second implementation plan",
+          "then": "downstream can derive stable capability/outcome requirements without rereading free-form dossier prose",
+          "when": "the execution packet is built"
+        }
+      ],
+      "beneficiary_destination": "IdeaDecisionPacket/IdeaExecutionPacket to l9-idea-execute seam",
+      "beneficiary_fit": {
+        "comparison": "BENEFICIARY_STRONGER",
+        "compatibility_risk": "Over-specifying work items can turn IdeaOS into an implementation planner.",
+        "existing_owner": "IdeaOS execution packet plus l9-idea-execute envelope contract",
+        "merge_decision": "Preserve current execution-boundary ownership; strengthen the normalized outcome projection rather than embedding executor names in IdeaOS."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "MERGE_WITH_EXISTING",
+      "evidence_ids": [
+        "E-DONOR-EXECUTION",
+        "E-BEN-ENGINE",
+        "E-BEN-DECISION"
+      ],
+      "id": "IH-012",
+      "leverage": 4,
+      "name": "Action-Ready Outcome Handoff",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "A GO decision that contains only narrative intent can force downstream execution to reinterpret the idea and re-plan semantics.",
+      "rank_score": 44,
+      "risks": [
+        "planning-boundary creep"
+      ],
+      "semantic_contract": "Authorize execution using stable capability/outcome requirements, dependencies, authority refs, unknown refs, and protected-action classes, while keeping executor/provider selection downstream."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "the idea can observe real operational state without mutating it",
+          "must_not": "treat shadow success alone as proof that write-path autonomy is safe",
+          "then": "the first proof measures full-loop recommendation quality, replay, abstention, and operator value with zero protected side effects",
+          "when": "the wedge is chosen"
+        }
+      ],
+      "beneficiary_destination": "proof protocol for autonomous/protected-action ideas",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Shadow mode can conceal integration failures that appear only on real writes.",
+        "existing_owner": "protocols/01_DREAM_INVARIANT_WEDGE_PROOF.md",
+        "merge_decision": "Add a triggered proof rule, not a universal requirement for non-autonomous ideas."
+      },
+      "compounding": 5,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-PHASE1",
+        "E-DONOR-PROOF",
+        "E-BEN-PROOF"
+      ],
+      "id": "IH-013",
+      "leverage": 4,
+      "name": "Shadow-Mode Proof Law",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Autonomous-system ideas can expose side effects before the intelligence and governance are proven.",
+      "rank_score": 45,
+      "risks": [
+        "false safety from shadow mode",
+        "write-path untested"
+      ],
+      "semantic_contract": "For autonomous or protected-action systems, prefer the smallest proof that runs the full decision loop against real data while suppressing external side effects; promote mutation authority only after explicit acceptance gates."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "an idea includes autonomous side effects",
+          "must_not": "use one global autonomy level or hard-code donor-specific error thresholds as universal law",
+          "then": "autonomy promotion is scoped to action class and every promotion has evidence plus rollback/circuit breakers",
+          "when": "IdeaOS derives proof and governance artifacts"
+        }
+      ],
+      "beneficiary_destination": "optional autonomous-system proof/governance template",
+      "beneficiary_fit": {
+        "comparison": "STANDALONE",
+        "compatibility_risk": "Generic thresholds would be unsafe across domains.",
+        "existing_owner": null,
+        "merge_decision": "Provide as a reusable optional template triggered by autonomous execution ideas."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "CONFIGURE",
+      "evidence_ids": [
+        "E-DONOR-TRUST",
+        "E-DONOR-PHASE1"
+      ],
+      "id": "IH-014",
+      "leverage": 4,
+      "name": "Progressive Autonomy Ladder",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Autonomy is not binary and should not expand globally because one action class works well.",
+      "rank_score": 44,
+      "risks": [
+        "threshold portability",
+        "premature promotion"
+      ],
+      "semantic_contract": "Model autonomy per tenant/domain x play/workflow x action class, progressing observe -> recommend -> draft -> bounded execute -> expanded execute only on measured reliability, data quality, operator trust, and circuit-breaker health."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "authoritative downstream outcomes exist",
+          "must_not": "declare proxy lift equivalent to terminal value without evidence",
+          "then": "the dossier distinguishes terminal outcomes, leading indicators, and vanity/activity proxies and explains attribution limits",
+          "when": "a proof metric is selected"
+        }
+      ],
+      "beneficiary_destination": "protocols/01 proof semantics and decision-node economics",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Attribution may be partial and terminal outcomes can arrive slowly.",
+        "existing_owner": "Dream/Invariant/Wedge/Proof and decision-node economic perspective",
+        "merge_decision": "Add proof-quality guidance without requiring revenue as the only valid outcome in non-commercial domains."
+      },
+      "compounding": 5,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-PROOF",
+        "E-DONOR-LIQUIDITY"
+      ],
+      "id": "IH-015",
+      "leverage": 4,
+      "name": "Outcome Truth Hierarchy",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Proof can optimize proxy activity while missing whether the idea improves the terminal economic or operational outcome.",
+      "rank_score": 45,
+      "risks": [
+        "attribution error",
+        "long feedback latency"
+      ],
+      "semantic_contract": "Prefer the closest authoritative terminal outcome available over intermediate activity proxies; bind later outcomes back to the exact recommendation/decision snapshot that could have influenced them."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "the idea claims intelligence/model/graph advantage",
+          "must_not": "use an unnamed or post-hoc baseline",
+          "then": "a named baseline, evaluation metric, sample window, and failure threshold exist before advanced learning is promoted",
+          "when": "the proof plan is emitted"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS proof protocol",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "An oversimplified baseline can make improvement look artificially large or small.",
+        "existing_owner": "protocols/01 proof semantics",
+        "merge_decision": "Add as a triggered intelligent-system proof rule."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-PROOF",
+        "E-DONOR-DECISION"
+      ],
+      "id": "IH-016",
+      "leverage": 4,
+      "name": "Baseline Before Intelligence",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Sophisticated graph/model reasoning can look compelling without proving incremental value over a simple deterministic rule.",
+      "rank_score": 44,
+      "risks": [
+        "weak baseline selection"
+      ],
+      "semantic_contract": "For intelligent automation, name a deterministic or current-process baseline before adding learned complexity; promotion requires measurable lift, not aesthetic sophistication."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "an executable commercial idea reaches a material proof milestone",
+          "must_not": "assume continued growth is always superior or treat a speculative valuation as liquid evidence",
+          "then": "sell/raise/continue are compared using current proof, risk, capital, time, and option value",
+          "when": "the decision node evaluates next-stage capital allocation"
+        }
+      ],
+      "beneficiary_destination": "commercialization protocol / decision-node economic lens",
+      "beneficiary_fit": {
+        "comparison": "STANDALONE",
+        "compatibility_risk": "Short-horizon liquidity optimization can sacrifice strategic compounding when valuation evidence is weak.",
+        "existing_owner": null,
+        "merge_decision": "Add as a commercial-idea protocol triggered by commercialization intent, not as a universal goal for non-commercial ideas."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-LIQUIDITY",
+        "E-DONOR-PROOF"
+      ],
+      "id": "IH-017",
+      "leverage": 5,
+      "name": "Liquidity Optimization and Proof Before Premium",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Commercial ideas can overbuild beyond the proof state at which value could already be monetized or financed.",
+      "rank_score": 54,
+      "risks": [
+        "premature exit bias",
+        "valuation uncertainty"
+      ],
+      "semantic_contract": "At evidence-backed valuation inflections compare SELL, RAISE/RECAPITALIZE, and CONTINUE BUILDING. Continue only when expected incremental risk-adjusted owner value materially exceeds current liquidity/strategic value; prefer the minimum proof that converts speculative value into demonstrated value."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a new candidate capability/discovery is proposed",
+          "must_not": "integrate decorative sophistication merely because it is technically interesting",
+          "then": "the dossier states which decision/proof/risk/execution outcome the candidate changes",
+          "when": "return-to-center disposition occurs"
+        }
+      ],
+      "beneficiary_destination": "idea-expander discovery/materiality rules",
+      "beneficiary_fit": {
+        "comparison": "BENEFICIARY_STRONGER",
+        "compatibility_risk": "Some foundational capabilities have delayed or indirect decision effects.",
+        "existing_owner": "modules/idea-expander wide/deep return-to-center and persona rules",
+        "merge_decision": "Codify the donor no-graph-jewelry insight as a general materiality test while preserving current return-to-center rules."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "MERGE_WITH_EXISTING",
+      "evidence_ids": [
+        "E-DONOR-MUST-NOT",
+        "E-BEN-EXPANSION-SCHEMA"
+      ],
+      "id": "IH-018",
+      "leverage": 4,
+      "name": "Decision-Relevance Materiality Law",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Expansion can accumulate attractive complexity that does not change a decision, proof, risk, execution path, or measurable outcome.",
+      "rank_score": 44,
+      "risks": [
+        "underinvestment in foundations"
+      ],
+      "semantic_contract": "A discovery, lens, graph feature, substrate, or invariant must have a named decision effect or remain preserve_option/discard; complexity with no decision effect is not integrated_now."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a graph-intensive idea is being designed",
+          "must_not": "turn IdeaOS itself into a graph database or require this ontology for non-graph ideas",
+          "then": "the domain distinguishes truth from inference and outcome edges",
+          "when": "domain architecture is evaluated"
+        }
+      ],
+      "beneficiary_destination": "RevOps/graph-intensive domain architecture, not IdeaOS core",
+      "beneficiary_fit": {
+        "comparison": "STANDALONE",
+        "compatibility_risk": "Porting domain graph ontology into IdeaOS would create irrelevant platform coupling.",
+        "existing_owner": null,
+        "merge_decision": "Keep as a domain pattern; IdeaOS should not adopt graph ontology as core lifecycle machinery."
+      },
+      "compounding": 3,
+      "description": "",
+      "disposition": "KEEP_LOCAL",
+      "evidence_ids": [
+        "E-DONOR-ACTION-GRAPH",
+        "E-DONOR-BAYES"
+      ],
+      "id": "IH-019",
+      "leverage": 3,
+      "name": "Graph Edge Authority Planes",
+      "nugget": false,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Graph-intensive systems need truth, inference, behavior, action, and outcome relations to remain epistemically distinct.",
+      "rank_score": null,
+      "risks": [
+        "domain leakage"
+      ],
+      "semantic_contract": "Separate factual, inferred, behavioral, action, and outcome edges and attach confidence/time semantics to non-factual relations."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "an idea ranks entities but must autonomously choose concrete next steps",
+          "must_not": "force every idea into an Action Graph or make graph storage the workflow runtime",
+          "then": "the dossier tests whether an action-level decision surface materially improves execution traceability",
+          "when": "IdeaOS evaluates architecture options"
+        }
+      ],
+      "beneficiary_destination": "optional architecture-pattern catalog for autonomous decision systems",
+      "beneficiary_fit": {
+        "comparison": "STANDALONE",
+        "compatibility_risk": "Pattern can be over-applied to domains where actions are not graph-native.",
+        "existing_owner": null,
+        "merge_decision": "Publish as an optional architecture pattern, not a mandatory IdeaOS internal data model."
+      },
+      "compounding": 3,
+      "description": "",
+      "disposition": "CONFIGURE",
+      "evidence_ids": [
+        "E-DONOR-ACTION-GRAPH",
+        "E-CHAT-ACTION-GRAPH"
+      ],
+      "id": "IH-020",
+      "leverage": 4,
+      "name": "Action Graph Architecture Pattern",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Many autonomous systems need a bridge between ranked entities/states and the concrete action the executor should take.",
+      "rank_score": 43,
+      "risks": [
+        "pattern overreach"
+      ],
+      "semantic_contract": "When a domain requires next-best-action, represent the terminal decision surface as Action x Entity x Context with explicit evidence, eligibility, policy, and outcome linkage; keep workflow execution state outside the predictive graph unless that domain owner requires otherwise."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a graph-intensive idea proposes tensor/KGE interaction learning",
+          "must_not": "make tensor/KGE capability a Phase 1 dependency or let probability override a hard gate",
+          "then": "the model is sequence_later until data sufficiency and baseline lift are demonstrated",
+          "when": "the expansion or proof plan decides whether to integrate it"
+        }
+      ],
+      "beneficiary_destination": "optional graph-intensive AI architecture pattern",
+      "beneficiary_fit": {
+        "comparison": "STANDALONE",
+        "compatibility_risk": "Insufficient labels and poor calibration can create false sophistication.",
+        "existing_owner": null,
+        "merge_decision": "Keep as an optional pattern for graph-intensive intelligent systems."
+      },
+      "compounding": 3,
+      "description": "",
+      "disposition": "CONFIGURE",
+      "evidence_ids": [
+        "E-DONOR-ACTION-GRAPH",
+        "E-DONOR-BAYES",
+        "E-DONOR-MUST-NOT"
+      ],
+      "id": "IH-021",
+      "leverage": 3,
+      "name": "Tensor-over-Graph Bounded Prediction Pattern",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Learned interaction models can add value after enough labeled outcomes but can also become premature complexity or override hard rules.",
+      "rank_score": 33,
+      "risks": [
+        "data insufficiency",
+        "model drift"
+      ],
+      "semantic_contract": "Use learned/tensor interaction models only as predictive layers over governed evidence/graph context and only after a deterministic baseline plus sufficient labeled outcomes; they never override hard eligibility/policy gates."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a new L9 product idea overlaps existing constellation capabilities",
+          "must_not": "duplicate EIE/CEG/Gate-like primitives inside the new product for convenience",
+          "then": "each responsibility has one current owner and every new owner has a documented gap and anti-overlap boundary",
+          "when": "architecture is decomposed"
+        }
+      ],
+      "beneficiary_destination": "substrate-leverage and architecture-decomposition protocol",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Thin orchestration can become a bottleneck if domain semantics actually require new primitive capability.",
+        "existing_owner": "protocols/05_SUBSTRATE_LEVERAGE.md",
+        "merge_decision": "Extend substrate leverage from score-only assessment to explicit owner-minimizing decomposition."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-AUTHORITY",
+        "E-DONOR-CHRONOLOGY",
+        "E-BEN-SUBSTRATE"
+      ],
+      "id": "IH-022",
+      "leverage": 5,
+      "name": "Thin Product Node Over Existing Substrate",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Product ideas inside a capability-rich ecosystem often create a second intelligence stack instead of composing existing owners.",
+      "rank_score": 54,
+      "risks": [
+        "under-building genuine gaps"
+      ],
+      "semantic_contract": "When existing components own generic cognition, graph, routing, or execution primitives, the new product node should own only domain-specific orchestration/product semantics unless a proven capability gap requires a new owner."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a material architecture or approach is explicitly rejected/superseded",
+          "must_not": "delete rejected history or treat every old prohibition as permanent regardless of changed evidence",
+          "then": "the rejection remains visible with reason and resurrection condition",
+          "when": "the idea is repacked or handed downstream"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS source authority and downstream handoff artifacts",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "Stale prohibitions can block valid future architecture after circumstances change.",
+        "existing_owner": "IdeaOS source authority/supersession semantics",
+        "merge_decision": "Add negative knowledge as a companion to current authority, not a blanket blacklist."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-MUST-NOT",
+        "E-DONOR-INVARIANTS"
+      ],
+      "id": "IH-023",
+      "leverage": 4,
+      "name": "Negative Architecture Ledger",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Rejected/superseded architecture tends to return later when future agents see old artifacts without the context that killed them.",
+      "rank_score": 44,
+      "risks": [
+        "stale anti-patterns",
+        "over-broad bans"
+      ],
+      "semantic_contract": "Preserve a machine-readable negative-knowledge ledger for material anti-patterns with reason, superseding authority, scope, and resurrection condition. Downstream packs must carry applicable must-not-reintroduce entries."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "material evidence is missing or confidence is below policy threshold",
+          "must_not": "convert missing evidence into negative evidence or force a probabilistic guess into an action",
+          "then": "the system abstains or requests minimum evidence while preserving the Unknown",
+          "when": "a downstream autonomous action is considered"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS evidence/decision/proof doctrine",
+      "beneficiary_fit": {
+        "comparison": "BENEFICIARY_STRONGER",
+        "compatibility_risk": "Overuse of abstention can reduce utility and hide poor acquisition strategies.",
+        "existing_owner": "IdeaOS Unknown handling and decision-node authority",
+        "merge_decision": "Preserve current Unknown doctrine and add abstention semantics only to applicable autonomous-system output contracts."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "MERGE_WITH_EXISTING",
+      "evidence_ids": [
+        "E-DONOR-BAYES",
+        "E-DONOR-PHASE1",
+        "E-BEN-DECISION"
+      ],
+      "id": "IH-024",
+      "leverage": 4,
+      "name": "Unknown and Abstention Are Valid Outputs",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Systems become unsafe when uncertainty is coerced into a score, a decision, or an action simply to keep the pipeline moving.",
+      "rank_score": 44,
+      "risks": [
+        "excessive abstention"
+      ],
+      "semantic_contract": "UNKNOWN remains a first-class epistemic state; autonomous decision systems must also support ABSTAIN/BLOCK/REQUIRE_EVIDENCE where uncertainty exceeds policy limits. Unknown evidence never becomes confidence by rhetoric."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "multiple proof environments are available",
+          "must_not": "choose a proof environment only because integration is easy",
+          "then": "the dossier explains ground-truth quality, blast radius, replayability, baseline availability, and transferability risk",
+          "when": "the wedge is selected"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS wedge/proof environment selection",
+      "beneficiary_fit": {
+        "comparison": "DONOR_STRONGER",
+        "compatibility_risk": "The best ground-truth environment may not match the eventual buyer or deployment context.",
+        "existing_owner": "protocols/01 Dream/Invariant/Wedge/Proof",
+        "merge_decision": "Add explicit proof-environment selection criteria."
+      },
+      "compounding": 5,
+      "description": "",
+      "disposition": "PORT",
+      "evidence_ids": [
+        "E-DONOR-PHASE1",
+        "E-DONOR-PROOF",
+        "E-DONOR-DECISION"
+      ],
+      "id": "IH-025",
+      "leverage": 4,
+      "name": "Proof Environment Selection by Ground-Truth Density",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "A convenient demo environment may not provide authoritative outcomes, low blast radius, replayability, or enough observability to prove the idea.",
+      "rank_score": 45,
+      "risks": [
+        "pilot transferability"
+      ],
+      "semantic_contract": "Prefer the smallest environment that combines authoritative input/output truth, bounded blast radius, replayable history, measurable baseline, and realistic workflow coverage. Treat this as proof-environment quality, not as a requirement to use the donor system."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "a source pack contains obsolete runtime mechanics and current semantic value",
+          "must_not": "copy old code/runtime into the beneficiary merely because it once worked",
+          "then": "portable concepts are expressed independently of donor runtime and all discarded machinery has a recorded disposition",
+          "when": "source normalization occurs"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS source consolidation + optional l9-intelligence-harvest seam",
+      "beneficiary_fit": {
+        "comparison": "EQUIVALENT",
+        "compatibility_risk": "Aggressive compression can discard implementation constraints that are actually semantic.",
+        "existing_owner": "idea-expander source authority plus external l9-intelligence-harvest",
+        "merge_decision": "Use the external harvester for formal donor transfer; keep the expander responsible for idea development and return-to-center."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "MERGE_WITH_EXISTING",
+      "evidence_ids": [
+        "E-DONOR-CHRONOLOGY",
+        "E-DONOR-MUST-NOT",
+        "E-HARVEST-CURRENT"
+      ],
+      "id": "IH-026",
+      "leverage": 4,
+      "name": "Semantic Compression of Legacy Machinery",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "Historical implementation packs can contain valuable policy/state semantics while their runtime architecture is obsolete.",
+      "rank_score": 44,
+      "risks": [
+        "semantic loss"
+      ],
+      "semantic_contract": "When ingesting mature legacy packs, reconstruct behavior, separate semantic contract from machinery, preserve defects/supersession, and transfer only beneficiary-compatible meaning."
+    },
+    {
+      "acceptance_tests": [
+        {
+          "given": "the user explicitly asks IdeaOS to use a conversation as source",
+          "must_not": "claim a reconstructed summary is a verbatim transcript or silently mine unrelated conversations",
+          "then": "direct transcript evidence and reconstructed/inferred context are labeled separately and only explicit user locks gain lock authority",
+          "when": "source identity is bound"
+        }
+      ],
+      "beneficiary_destination": "IdeaOS source-acquisition/input normalization for conversational development",
+      "beneficiary_fit": {
+        "comparison": "STANDALONE",
+        "compatibility_risk": "Privacy, retention, context-window truncation, and summary drift can undermine source identity.",
+        "existing_owner": null,
+        "merge_decision": "Add a source adapter/normalization contract, not memory authority or automatic transcript scraping."
+      },
+      "compounding": 4,
+      "description": "",
+      "disposition": "PORT_WITH_HARDENING",
+      "evidence_ids": [
+        "E-CHAT-MOTIF-LINK",
+        "E-DONOR-CHRONOLOGY",
+        "E-CHAT-PHASE1"
+      ],
+      "id": "IH-027",
+      "leverage": 4,
+      "name": "Conversation Trajectory as a Normalizable Donor",
+      "nugget": true,
+      "portability": {
+        "donor_execution_authority_independent": true,
+        "donor_identity_independent": true,
+        "donor_infrastructure_independent": true,
+        "donor_runtime_required": false,
+        "external_dependency": null,
+        "incidental_implementation_independent": true
+      },
+      "problem": "High-value idea invariants and supersession decisions often live in iterative conversation rather than in one source file.",
+      "rank_score": 44,
+      "risks": [
+        "privacy",
+        "raw transcript availability",
+        "summary drift"
+      ],
+      "semantic_contract": "Allow an explicitly supplied conversation trajectory to be normalized into source events: user lock, user rejection, accepted proposal, hypothesis, Unknown, and supersession. Preserve exact available source locators and distinguish reconstructed summaries from raw exported transcript evidence."
+    }
+  ],
+  "drift": [
+    {
+      "behavior": "motifs risked duplicating DAG semantics",
+      "canonical_candidate": "semantic overlay over existing graph/DAG substrate",
+      "evidence_ids": [
+        "E-CHAT-MOTIF-ORIGIN"
+      ],
+      "resolution": "preserve meaning layer; do not create a second execution graph authority"
+    },
+    {
+      "behavior": "historical Cypher pack encoded workflow execution directly in Neo4j",
+      "canonical_candidate": "storage-independent playbook/state-machine semantics",
+      "evidence_ids": [
+        "E-DONOR-CHRONOLOGY",
+        "E-DONOR-MUST-NOT"
+      ],
+      "resolution": "harvest transitions, retries, compensation, idempotency, lineage; reject Neo4j as workflow authority"
+    },
+    {
+      "behavior": "early entity/lead scoring terminated at ranked entities",
+      "canonical_candidate": "Action x Entity x Context",
+      "evidence_ids": [
+        "E-DONOR-ACTION-GRAPH",
+        "E-CHAT-ACTION-GRAPH"
+      ],
+      "resolution": "promote Action Graph as decision bridge to concrete next-best-action"
+    },
+    {
+      "behavior": "confidence could be treated as an arbitrary model scalar",
+      "canonical_candidate": "evidence-aware confidence envelope with calibration status",
+      "evidence_ids": [
+        "E-DONOR-BAYES"
+      ],
+      "resolution": "separate heuristic confidence from calibrated/Bayesian probability"
+    },
+    {
+      "behavior": "AI determinism could be overclaimed",
+      "canonical_candidate": "probabilistic cognition, reproducible promotion/decision/execution",
+      "evidence_ids": [
+        "E-DONOR-REPLAY",
+        "E-CHAT-ACTION-GRAPH"
+      ],
+      "resolution": "freeze artifacts and replay deterministic policy over exact snapshots"
+    },
+    {
+      "behavior": "single-line invariant is insufficient for mature multi-surface systems",
+      "canonical_candidate": "versioned invariant register plus dependency/conflict graph and gates",
+      "evidence_ids": [
+        "E-DONOR-INVARIANTS",
+        "E-DONOR-INVARIANT-GATES",
+        "E-BEN-PROOF",
+        "E-BEN-EXPANSION-SCHEMA"
+      ],
+      "resolution": "retain the simple center invariant while attaching a granular invariant plane when triggered"
+    },
+    {
+      "behavior": "linear idea lifecycle ends after execute",
+      "canonical_candidate": "governed learning closure that harvests completed ideas back into IdeaOS",
+      "evidence_ids": [
+        "E-BEN-LIFECYCLE",
+        "E-HARVEST-CURRENT"
+      ],
+      "resolution": "emit upgrade candidates only; never self-mutate or bypass beneficiary decision authority"
+    },
+    {
+      "behavior": "commercial proof can drift toward activity metrics",
+      "canonical_candidate": "economic/operational ground truth and deterministic baseline",
+      "evidence_ids": [
+        "E-DONOR-PROOF",
+        "E-DONOR-LIQUIDITY"
+      ],
+      "resolution": "prefer terminal outcome truth and quantify lift before complexity or autonomy"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Local donor pack content was rehashed and inventories 151 files.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-INVENTORY",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#sha256:120f52cc62342a1450d7dc49c3573c265dcd82778ceb4e44ef596a6f0b68c6e2"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "Accepted RevOps conversation chronology records M1 initial node conception through M7 Phase 1 lock, including the Cypher execution-pack, Action Graph, Bayesian/replay, and IB-Odoo proof pivots.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-CHRONOLOGY",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#invariants/CHAT_INVARIANT_HARVEST.md"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The completed donor contains a 135-invariant register with source strength, hardness, milestone origin, and enforcement surface.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-INVARIANTS",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#invariants/INVARIANT_REGISTER.yaml"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor compiles conversational/architectural invariants into deterministic acceptance gates.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-INVARIANT-GATES",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#invariants/INVARIANT_ACCEPTANCE_GATES.yaml"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "Phase 1 is locked as a continuously updated probabilistic commercial world model feeding a reproducible deterministic action machine, with observe-only proof boundaries.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-PHASE1",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#phase_1/PHASE_1_LOCK.md"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor makes Action x Entity x Context the decision surface and separates graph context, deterministic gates, probabilistic prediction, and execution.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-ACTION-GRAPH",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#architecture/ACTION_GRAPH_CONTRACT.yaml"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor requires evidence-aware belief updates, distinguishes calibrated probability from heuristic confidence, and rejects fake Bayesian labels.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-BAYES",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#intelligence/BAYESIAN_BELIEF_UPDATE_CONTRACT.md"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor freezes decision inputs, versions, policies, graph/model artifacts, and packet lineage so material decisions are replayable without rerunning today's probabilistic cognition.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-REPLAY",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#governance/REPRODUCIBILITY_AND_DRIFT_CONTROL.md"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor applies proof-before-premium and liquidity optimization: compare sell, raise, and continue at evidence-backed valuation inflections.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-LIQUIDITY",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#proof/COMMERCIALIZATION_LIQUIDITY_GATE.md"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor proof ladder uses bounded pilots, quantitative benchmarks, tenant isolation, idempotency, decision trace coverage, and economic outcomes before autonomy expansion.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-PROOF",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#proof/PILOT_PROOF_STRUCTURE.md"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor promotes autonomy per action only after measured reliability and contains circuit breakers.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-TRUST",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#proof/TRUST_ACCELERATE_AUTONOMY.yaml"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor preserves capability ownership across Gate/Gate SDK, EIE, CEG, l9-revops, and source systems and rejects duplicate local owners.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-AUTHORITY",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#current_authority/AUTHORITY_MAP.yaml"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor preserves negative architecture knowledge so superseded direct-peer, duplicate-intelligence, tensor-first, and graph-jewelry patterns cannot silently return.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-MUST-NOT",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#MUST_NOT_REINTRODUCE.yaml"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor was expanded through IdeaOS, forcing wide/deep discoveries back to a narrower executable center with explicit dispositions and Unknowns.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-EXPANSION",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#ideaos/expansion/EXPANDED_DOSSIER.md"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The donor completed three-perspective, red-team, and polycognitive decision processing and reached GO.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-DECISION",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#ideaos/decision/decision_package.json"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "The completed idea is normalized into capability/outcome requirements with dependencies rather than executor-shaped requirements.",
+      "epistemic": "CONFIRMED",
+      "id": "E-DONOR-EXECUTION",
+      "locator": {
+        "kind": "artifact",
+        "value": "l9_revops_ideaos_complete_go_v1.zip#execution/IDEA_EXECUTION_ENVELOPE.yaml"
+      },
+      "secret_redacted": false,
+      "source": "l9_revops_ideaos_complete_go_v1.zip"
+    },
+    {
+      "claim": "Earlier motif work treated motifs as a semantic overlay/index over existing DAGs rather than duplicate DAG semantics; this is reconstructed prior-context evidence, not a raw transcript export.",
+      "epistemic": "INFERENCE",
+      "id": "E-CHAT-MOTIF-ORIGIN",
+      "locator": {
+        "kind": "artifact",
+        "value": "personal-context://semantic-digital-motifs/2026-01"
+      },
+      "secret_redacted": false,
+      "source": "RevOps idea conversation trajectory"
+    },
+    {
+      "claim": "The user explicitly identifies the current RevOps idea as an evolution from motifs and requests that evolution itself be harvested into IdeaOS.",
+      "epistemic": "CONFIRMED",
+      "id": "E-CHAT-MOTIF-LINK",
+      "locator": {
+        "kind": "artifact",
+        "value": "conversation://current/2026-09-08/user-request-motifs-to-revops"
+      },
+      "secret_redacted": false,
+      "source": "RevOps idea conversation trajectory"
+    },
+    {
+      "claim": "The user explicitly declared the Action Graph the missing link and locked the probabilistic-prediction/reproducible-decision invariant.",
+      "epistemic": "CONFIRMED",
+      "id": "E-CHAT-ACTION-GRAPH",
+      "locator": {
+        "kind": "artifact",
+        "value": "conversation://current/2026-09-08/action-graph-lock"
+      },
+      "secret_redacted": false,
+      "source": "RevOps idea conversation trajectory"
+    },
+    {
+      "claim": "The user explicitly locked the continuously updated probabilistic commercial world model feeding a reproducible deterministic action machine as Phase 1.",
+      "epistemic": "CONFIRMED",
+      "id": "E-CHAT-PHASE1",
+      "locator": {
+        "kind": "artifact",
+        "value": "conversation://current/2026-09-08/phase1-lock"
+      },
+      "secret_redacted": false,
+      "source": "RevOps idea conversation trajectory"
+    },
+    {
+      "claim": "IdeaOS 11.4 canonical flow ends at execute after create, expand, expansion gate, decision handoff, and decide; it has no post-execution learning/harvest closure stage.",
+      "epistemic": "CONFIRMED",
+      "id": "E-BEN-LIFECYCLE",
+      "locator": {
+        "kind": "url",
+        "value": "https://github.com/Quantum-L9/IdeaOS/blob/11cf0c88a9962752955172c55a25d310815c1647/pipeline/IDEA_LIFECYCLE.yaml"
+      },
+      "secret_redacted": false,
+      "source": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647"
+    },
+    {
+      "claim": "IdeaOS requires Dream, Invariant, Wedge, and Proof but represents the invariant as a single center element and leaves proof mechanics domain-adaptive.",
+      "epistemic": "CONFIRMED",
+      "id": "E-BEN-PROOF",
+      "locator": {
+        "kind": "url",
+        "value": "https://github.com/Quantum-L9/IdeaOS/blob/11cf0c88a9962752955172c55a25d310815c1647/protocols/01_DREAM_INVARIANT_WEDGE_PROOF.md"
+      },
+      "secret_redacted": false,
+      "source": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647"
+    },
+    {
+      "claim": "IdeaOS already treats substrate leverage as first-class and scores reuse, friction removal, option value, embeddedness, and downstream acceleration.",
+      "epistemic": "CONFIRMED",
+      "id": "E-BEN-SUBSTRATE",
+      "locator": {
+        "kind": "url",
+        "value": "https://github.com/Quantum-L9/IdeaOS/blob/11cf0c88a9962752955172c55a25d310815c1647/protocols/05_SUBSTRATE_LEVERAGE.md"
+      },
+      "secret_redacted": false,
+      "source": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647"
+    },
+    {
+      "claim": "IdeaOS expansion packets bind source refs, discoveries, evidence states, Unknowns, and one Dream/Invariant/Wedge/Proof center; no multi-invariant register is first-class in this schema.",
+      "epistemic": "CONFIRMED",
+      "id": "E-BEN-EXPANSION-SCHEMA",
+      "locator": {
+        "kind": "url",
+        "value": "https://github.com/Quantum-L9/IdeaOS/blob/11cf0c88a9962752955172c55a25d310815c1647/src/ideaos/resources/schemas/expansion_packet.schema.json"
+      },
+      "secret_redacted": false,
+      "source": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647"
+    },
+    {
+      "claim": "IdeaOS runtime is intentionally stateless and deterministic: it consumes validated artifacts, evaluates promotion, and builds execution packets without owning the business decision.",
+      "epistemic": "CONFIRMED",
+      "id": "E-BEN-ENGINE",
+      "locator": {
+        "kind": "url",
+        "value": "https://github.com/Quantum-L9/IdeaOS/blob/11cf0c88a9962752955172c55a25d310815c1647/src/ideaos/engine.py"
+      },
+      "secret_redacted": false,
+      "source": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647"
+    },
+    {
+      "claim": "IdeaOS decision handoff re-computes the expansion gate and binds the exact dossier/receipt before decision-node admission.",
+      "epistemic": "CONFIRMED",
+      "id": "E-BEN-HANDOFF",
+      "locator": {
+        "kind": "url",
+        "value": "https://github.com/Quantum-L9/IdeaOS/blob/11cf0c88a9962752955172c55a25d310815c1647/src/ideaos/lifecycle.py"
+      },
+      "secret_redacted": false,
+      "source": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647"
+    },
+    {
+      "claim": "IdeaOS decision node owns GO/CONDITIONAL_GO/HOLD/NO_GO and requires evidence-linked, condition-bearing adjudication.",
+      "epistemic": "CONFIRMED",
+      "id": "E-BEN-DECISION",
+      "locator": {
+        "kind": "url",
+        "value": "https://github.com/Quantum-L9/IdeaOS/blob/11cf0c88a9962752955172c55a25d310815c1647/modules/idea-expander-decision-node/SKILL.md"
+      },
+      "secret_redacted": false,
+      "source": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647"
+    },
+    {
+      "claim": "The current harvester is read-only, harvests semantic meaning rather than machinery, preserves beneficiary authority, requires portability closure, and emits harvest.json plus a receipt.",
+      "epistemic": "CONFIRMED",
+      "id": "E-HARVEST-CURRENT",
+      "locator": {
+        "kind": "url",
+        "value": "https://github.com/Quantum-L9/Cursor-Governance/blob/main/skills/l9-intelligence-harvest/SKILL.md"
+      },
+      "secret_redacted": false,
+      "source": "Quantum-L9/Cursor-Governance l9-intelligence-harvest v1.1.0"
+    }
+  ],
+  "highest_leverage_nugget": "IH-001",
+  "inventory": [
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "BENEFICIARY_PATCH_PLAN.yaml",
+      "purpose": "Donor artifact; sha256:9f4f0fafe4434fb371f22abf32ea1aa1c1117c9bcf5b6ba098193b82fa1d1fdf; bytes:1461"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "FINAL_IDEA_PACK_INCLUDE.md",
+      "purpose": "Donor artifact; sha256:5499da74763d60908a79e7d786f7dc82755895fc08e7b6e1bc8e71c65abee817; bytes:2820"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "HARVEST_MANIFEST.yaml",
+      "purpose": "Donor artifact; sha256:fa8616088f3d729048889011b7e042786cc4cffabcbc446276f6eec48be796b4; bytes:4129"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "IDEAOS_COMPLETION_RECEIPT.yaml",
+      "purpose": "Donor artifact; sha256:3fcb02f0547748fffa7b20c9a89374fbc0f97c2090a5909e4eebe7bfa52aff98; bytes:606"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "IDEAOS_DECISION_RECEIPT.yaml",
+      "purpose": "Donor artifact; sha256:3f4969a636944f0b37d7d70dc0f93567c7ed3740370bfc2b7fe6b5e27a7d66af; bytes:573"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "IDEAOS_EXECUTION_RECEIPT.yaml",
+      "purpose": "Donor artifact; sha256:29b4a5c6d20b977ca1da5cf357438cac5356c2ec86f3a18206bd6bfd29b979e8; bytes:468"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "IDEAOS_EXPANSION_RECEIPT.yaml",
+      "purpose": "Donor artifact; sha256:9b1e0037624bb3e2408466267e0fb4552865f814ed0853ec78dcd1e5e755c2c6; bytes:552"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "IDEAOS_HARVEST_RECEIPT.yaml",
+      "purpose": "Donor artifact; sha256:238752a89af2567c83d70fe962ac7d47f3b9c96c262b0b992c9ffd3be79de397; bytes:744"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "IDEAOS_INVARIANT_HARVEST_RECEIPT.yaml",
+      "purpose": "Donor artifact; sha256:57020c5ea7c8aaa14854e33e987138ef6b2e756356a26164781d88fdbab05f6a; bytes:985"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "LOCKED_INVARIANTS.md",
+      "purpose": "Donor artifact; sha256:63265b2a87f3e9ad3edfb7c16408dd897e324bc1906f505438a286ecc1591a42; bytes:24491"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "MANIFEST.json",
+      "purpose": "Donor artifact; sha256:f1816354494685ed8fa9c44427c375cb7bb6a6dc333c1519a1bd5fb2f0f08d6b; bytes:25931"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "MUST_NOT_REINTRODUCE.yaml",
+      "purpose": "Donor artifact; sha256:2b9c1dec262f38f5a1a6f574f6cb25d2666859c6a7a0d1af5d5de54c31af56e4; bytes:1532"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "README.md",
+      "purpose": "Donor artifact; sha256:3008cd565ab25d18139b151b3fd13075ec3383967d04d74c340141d9b7747b0b; bytes:5732"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "SHA256SUMS.txt",
+      "purpose": "Donor artifact; sha256:f77b51ed058a5e1e0217cea510103e1e982b887f64f6b564f0e3bd3da7365d94; bytes:15587"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "architecture/ACTION_GRAPH_CONTRACT.yaml",
+      "purpose": "Donor artifact; sha256:9bd65dc5bf29ee2a1dd83180fdd6f674c0847408a6d76eefde78c70e5a1ad0bb; bytes:4733"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "ceg/CEG_REVOPS_DOMAIN_SPEC.yaml",
+      "purpose": "Donor artifact; sha256:0dccd0c45964ac604fa666339d928a1a284348104ac5a775963dbb51f31673da; bytes:16602"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "ceg/REVOPS_ACTION_GRAPH_EXTENSION_CANDIDATE.yaml",
+      "purpose": "Donor artifact; sha256:6ab861b18ea857c596865a1b685ddc3caab517b767288c719a11cf6f2791b4ec; bytes:3475"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "ceg/REVOPS_GRAPH_ACTION_OUTCOME_TAXONOMY_V3.yaml",
+      "purpose": "Donor artifact; sha256:ff17181d999ec9fe6cfae369adc2da9d32db315b53f36d842ca912c57588d74c; bytes:1366"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "ceg/REVOPS_GRAPH_OUTCOME_TAXONOMY_V2.yaml",
+      "purpose": "Donor artifact; sha256:cbed97827b929f45e7b6f5e24b6016980b1852823af3149e6ad81b7c0fb7a827; bytes:1089"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "completion/IDEAOS_LIFECYCLE_STATUS.yaml",
+      "purpose": "Donor artifact; sha256:b07cbd163215a7f0880f729c8017897f7d5616441b3efd0ff0275746497fab76; bytes:991"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "current_authority/AUTHORITY_MAP.yaml",
+      "purpose": "Donor artifact; sha256:370ec4ae1a5caf4ce428a2309451c4a45165aa401208eb0a95763c3df97343e4; bytes:2075"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "current_authority/GATE_SDK_NODE_CONTRACT.md",
+      "purpose": "Donor artifact; sha256:a8eac4093157cc1c33c94a1a8f9c34f71ece4452508bc2f88517f823c14a7da0; bytes:1143"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "current_authority/REVOPS_NODE_RESPONSIBILITY.md",
+      "purpose": "Donor artifact; sha256:3b43ef27d2182308d3ec92f94dcc2a6aae38aaaa1f61e07942e905e85bd6cc40; bytes:1145"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "current_authority/SYSTEM_ARCHITECTURE.md",
+      "purpose": "Donor artifact; sha256:f4e4a3b5b2cda719bebca81d24ca42b884f3fcbd95805fc1d66e10fadc9ecad4; bytes:2374"
+    },
+    {
+      "action": "archive",
+      "classification": "legacy",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "donors/DONOR_DEFECTS_AND_CAVEATS.md",
+      "purpose": "Donor artifact; sha256:8892a8fd825563ecfdd4dc3cd51e081f13f01994d2511f15a60a96b979bcdd2e; bytes:4514"
+    },
+    {
+      "action": "archive",
+      "classification": "legacy",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "donors/DONOR_INVENTORY.yaml",
+      "purpose": "Donor artifact; sha256:88b577f25ee698a2e159c61f487478e45324bf58d74c930845eafa9c34d62445; bytes:11104"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "eie/INFERENCE_RULE_DISPOSITION.yaml",
+      "purpose": "Donor artifact; sha256:20b963e731484d38811fe07e46b6dd9198c4ed3cd51348aa885172595d941dc7; bytes:4869"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "eie/ODOO_SEMANTIC_MAPPING_CANDIDATE.yaml",
+      "purpose": "Donor artifact; sha256:6feb2340a9fac14cbf5a096d8d15d181a8487952c1fcb16ed6a280621f59881f; bytes:3075"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "eie/REVOPS_ACQUISITION_METADATA.yaml",
+      "purpose": "Donor artifact; sha256:918796b9a41580d5051b47dff44a18023c58d5b57a11e1ba19358d366308f134; bytes:1569"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "eie/REVOPS_EIE_DOMAIN_SPEC.yaml",
+      "purpose": "Donor artifact; sha256:12e9e98a2119d99bfdd18d422392123a6afa92833e044fbf2595b2f4851dc9e3; bytes:10886"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "eie/REVOPS_FIELD_ONTOLOGY.yaml",
+      "purpose": "Donor artifact; sha256:738a4328e731c525a534f0dc3a34a3be0214ad7e7bec8e1255b1ab6461128d91; bytes:17541"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "eie/REVOPS_QUALITY_READINESS_MODEL.yaml",
+      "purpose": "Donor artifact; sha256:901215bf507150b3d855fbcf77caf497836a92a8ae6f3f7a1ed3f2bb2e0c8e51; bytes:1217"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/ACCEPTANCE.yaml",
+      "purpose": "Donor artifact; sha256:6be8c593cbf89b2300e3d958397d42b4abf53c70e5f6742646888c91fe33a4a8; bytes:1371"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/README.md",
+      "purpose": "Donor artifact; sha256:27efdace3ff688249f47da06d2d8edceccdcfe3a89f0604ad3843b31418d4ba8; bytes:1741"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/action_graph_seed.yaml",
+      "purpose": "Donor artifact; sha256:946eac5ffd106cc3b6c38e461665e3a4e078f497b3deac3f162ea122cf927381; bytes:3026"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/playbooks/action_graph_observe_test.yaml",
+      "purpose": "Donor artifact; sha256:10b3473a05f3aa956afa8336ddea1dd8f51078daf788af8c7c0a0e362dc7c183; bytes:1245"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/playbooks/commission_payout_review.yaml",
+      "purpose": "Donor artifact; sha256:108b4f73e14038f60e60f546b46952bb3eea8e1f965de248114b49ff152a14c7; bytes:2329"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/playbooks/transaction_profitability_review.yaml",
+      "purpose": "Donor artifact; sha256:07f1860461be5be88b94a880751846a944922189da010ae4eee9523326cf1b44; bytes:3063"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/source/sm_revops_original.yaml",
+      "purpose": "Donor artifact; sha256:c58cf164176102015424914562e4b8bbbe98614eb6429847dd0735a38bde1b21; bytes:5234"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/source_mapping.yaml",
+      "purpose": "Donor artifact; sha256:f3543aedd98c83cf3858a7ef2ede14bd0da9a789a180444e270269dfa1813779; bytes:3080"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "examples/IB-Odoo_19/spec.yaml",
+      "purpose": "Donor artifact; sha256:68d155f4159b39c19e798bc9e737d7f4d82338494c30d9c96738f66b6303470f; bytes:9352"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "execution/DOWNSTREAM_HANDOFF.md",
+      "purpose": "Donor artifact; sha256:c21c26f62a42de9b87ab2fc0d4fe4111e1583d8164b66685c6d31444ce33124c; bytes:1272"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "execution/EXECUTION_GRAPH.yaml",
+      "purpose": "Donor artifact; sha256:c8e77aba404c7e9d5ff1fe4c4bf5901833af708bc0492b6342033fadd75d590b; bytes:742"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "execution/IDEA_EXECUTION_ENVELOPE.yaml",
+      "purpose": "Donor artifact; sha256:c1ce9a113ed9980412bd717525742ddcce5785b0641aca685f982d9e6546fc1f; bytes:2308"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "governance/ENTERPRISE_DECISION_REPLAY_CONTRACT.yaml",
+      "purpose": "Donor artifact; sha256:2d56f156eb276afc4d64a61e66412667acaf3ce30ed7f5436d43eb277b37bf71; bytes:1205"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "governance/REPRODUCIBILITY_AND_DRIFT_CONTROL.md",
+      "purpose": "Donor artifact; sha256:9fcc8b522ed54d5fc2fc61678006e067a1258e14af3ecd829a47b79bdc82b286; bytes:4279"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "harvest/SOURCE_HARVEST_MATRIX.yaml",
+      "purpose": "Donor artifact; sha256:15ad15d53259ec286772bf46fb15efb1eef19a6707d67b85d98860fb43722b28; bytes:15185"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/decision/BOARD_VOTES.yaml",
+      "purpose": "Donor artifact; sha256:2e1a103c91617aa170e6e14974b25fb9de42e6cc30277bb7401f31e17d036957; bytes:2782"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/decision/BUSINESS_PLAN_HANDOFF.md",
+      "purpose": "Donor artifact; sha256:20ab1f3891f8a7bb1bf862a61770c9690fbc70c6f90df49c4a77b20906a91feb; bytes:5526"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/decision/DECISION_MEMO.md",
+      "purpose": "Donor artifact; sha256:0273801945abb7f598105dffc49bb1365ce28ef8de11e2ec57187349434b0d19; bytes:1789"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/decision/RED_TEAM_FINDINGS.yaml",
+      "purpose": "Donor artifact; sha256:b2de466076c370bafade20e7dc9b9629ef907fa4612dd1ea978e189f0819a33c; bytes:6496"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/decision/THREE_PERSPECTIVE_SWOT.md",
+      "purpose": "Donor artifact; sha256:c6a5e5691921966238f6e4056286e7896734b14e4617a59492e7640f1b2a0f53; bytes:4022"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/decision/USER_GO_AUTHORIZATION.md",
+      "purpose": "Donor artifact; sha256:d3863b7286a7c089f527b5f6137a775d1ddedc398fdbda0972ad0037c63af51e; bytes:962"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/decision/decision_package.json",
+      "purpose": "Donor artifact; sha256:80dc102b5dd51455c3749e082aff21a2e44f87815b2ef457ddb2e145214e8461; bytes:14265"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/decision/idea_decision_packet.json",
+      "purpose": "Donor artifact; sha256:bae2ccd05f960e60dc7790ec9dddb961e59fa9b662dbd31aef7a9b9a5f48d234; bytes:464"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/execution/EXECUTION_AUTHORIZATION.md",
+      "purpose": "Donor artifact; sha256:a7670133fb7bd4b6d007cdcb78c38173725d6689fd302635050bb6606e1bb8f0; bytes:736"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/execution/idea_evaluation.json",
+      "purpose": "Donor artifact; sha256:9a91ad38bb17f8363c940d43684e11ddc6f84c4c35a59687eed8749f7b291b1a; bytes:303"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/execution/idea_execution_packet.json",
+      "purpose": "Donor artifact; sha256:e1b25e2e2a7d599d01ec7ac2616ba461e9df46600a341ab95a11dda777c36dab; bytes:366"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/COMPOUNDING_LOOPS.md",
+      "purpose": "Donor artifact; sha256:a4e3ed42519b1144682bf217ad711f7ebe5b3f009236e89b3f36cd8d155da50c; bytes:2469"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/EXPANDED_DOSSIER.md",
+      "purpose": "Donor artifact; sha256:25eabe4ff1a5f8931d9e72adf5b89c78a506a9cfeaa04e5dfe81a09d09a12da0; bytes:29052"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/candidate_dispositions.yaml",
+      "purpose": "Donor artifact; sha256:9ab76fc4f0780297b364fedf9be8dd77884ab85dc413dadb54ad2ab99710b7cc; bytes:4279"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/evidence_register.yaml",
+      "purpose": "Donor artifact; sha256:09f9a7025fd07276c1661b43ea541e50fe9309bc6c6092ed4027740b46a160c0; bytes:2108"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/expansion_packet.json",
+      "purpose": "Donor artifact; sha256:6ff5493d57231fc1a9a75672929692cabc4b0ae4ae95e5fa560f2064ea267777; bytes:33405"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/gate/expansion_gate_receipt.json",
+      "purpose": "Donor artifact; sha256:bd39a8ff085f86947d7ba0270a8ef8d8605bd7508433e06bb795404409334645; bytes:349"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/handoff/decision_context.json",
+      "purpose": "Donor artifact; sha256:183921cefd63ea528a088b703ba1d0b0d4f361ae44511e99911a8273208f3183; bytes:2139"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/handoff/decision_node_input_v3.json",
+      "purpose": "Donor artifact; sha256:da1315e1d298735af423219fb5f5e5180b316a1716dc83b200ea6ce1135abf81; bytes:37336"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/persona_effects.yaml",
+      "purpose": "Donor artifact; sha256:100d739343a15953d73b0bcba4869edb44558f0020d535d2826bfe965f296b0b; bytes:1523"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/substrate_assessment.yaml",
+      "purpose": "Donor artifact; sha256:f8da79b372cd5d2d5e3ba2513c44608ecc585721156eda4598f8ad309b84fdc7; bytes:910"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/unknowns.yaml",
+      "purpose": "Donor artifact; sha256:54790c9af94221cf7a921ee8f1397d092f96f33e74d11534a22344c13c0fa07b; bytes:2902"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/validation/VALIDATION_REPORT.md",
+      "purpose": "Donor artifact; sha256:610fb2f1cb9ba7d701d2b8c6cb502e76865b0bfa4af8eff2e6278db4df99a7c7; bytes:997"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "ideaos/expansion/validation/validate_expansion_package.py",
+      "purpose": "Donor artifact; sha256:c5b5c7bb1bf51eb8c0b63fd9b8735153143a773267e4fed8626113e1050b86c8; bytes:2556"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/BAYESIAN_BELIEF_UPDATE_CONTRACT.md",
+      "purpose": "Donor artifact; sha256:d30bceda8a544bf34ce3fd5ab6cd1d65d8b884cffa9dd6da8dc730ae1f94a01c; bytes:5275"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/CEG_REVOPS_DOMAIN_SPEC.yaml",
+      "purpose": "Donor artifact; sha256:0dccd0c45964ac604fa666339d928a1a284348104ac5a775963dbb51f31673da; bytes:16602"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/CONFIDENCE_ENVELOPE.schema.yaml",
+      "purpose": "Donor artifact; sha256:a1ff73f0a870cd36004a87d682862755588f1724b5ed9b3edd9205d3eb0629d5; bytes:1998"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/EIE_CEG_CONVERGENCE_LOOP.md",
+      "purpose": "Donor artifact; sha256:2e41ed1872df368cc0c4952a5101250c07c3ee5bc21c602d83c393b89e550f88; bytes:2176"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/EIE_REVOPS_INFERENCE_RULES.yaml",
+      "purpose": "Donor artifact; sha256:61c1b2b341464a3cdabfa9d7af5355535722d30721aaf48e7a61e956ae95d5ec; bytes:2604"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/GRAPH_EDGE_OUTCOME_TAXONOMY.yaml",
+      "purpose": "Donor artifact; sha256:fc7d0794f2428d09ffbd705916ee8ac95de4e3bb40ec23fe6bedc58bf9314557; bytes:2413"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/REVOPS_ONTOLOGY.md",
+      "purpose": "Donor artifact; sha256:e1364f6484696a6443c4de2e0fdd58207053a8cefe213b785835b037223b4f98; bytes:1568"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/ROUTING_FACTORS.md",
+      "purpose": "Donor artifact; sha256:03ead6c52a1dbe72676a73777bae653ded5e4fb12ba7b78603bcedb02a134230; bytes:1252"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/SCHEMA_DISCOVERY_MECHANICS.md",
+      "purpose": "Donor artifact; sha256:183e54cee2fc28ce654766111561232f29c144191259cdeb736cdc6e84940b4a; bytes:2205"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "intelligence/SCORING_DIMENSIONS.md",
+      "purpose": "Donor artifact; sha256:fadda0deb7f4086b1237810f1a508fd35c797e55c83d47e97ed3ec229424604a; bytes:1632"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "invariants/CHAT_INVARIANT_HARVEST.md",
+      "purpose": "Donor artifact; sha256:7bf43a54457687a183a9734070d23984bc9e9551ed952b964771e112ad223afb; bytes:3128"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "invariants/INVARIANT_ACCEPTANCE_GATES.yaml",
+      "purpose": "Donor artifact; sha256:ddd1ec8bf407d38eee0fb9ef5db08fd78701e2b718bd677aed770472fac26603; bytes:4987"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "invariants/INVARIANT_CONFLICT_MATRIX.yaml",
+      "purpose": "Donor artifact; sha256:5bd315b6943cc44b7babcbd4c0f995eaa3d5c3926130df5bdbd75187f9f383d2; bytes:4112"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "invariants/INVARIANT_DEPENDENCY_GRAPH.yaml",
+      "purpose": "Donor artifact; sha256:bc351eea4e81e0c87385940a883bbcdb070872302cf718fe63020701f106d687; bytes:16379"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "invariants/INVARIANT_ENFORCEMENT_MAP.yaml",
+      "purpose": "Donor artifact; sha256:6ab388ff57ab3b81103e409893ca42eedb17e79b7a2a3f12709292b0d4793071; bytes:2175"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "invariants/INVARIANT_GRAPH.cypher",
+      "purpose": "Donor artifact; sha256:ca06378fab57989a56941c47b80d9ee8424338dcfe850540ef3d470aedc06486; bytes:32365"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "invariants/INVARIANT_REGISTER.yaml",
+      "purpose": "Donor artifact; sha256:ffa0b57b3525f46d3605836b6a09157660c73c5d10e90531b9a752a885a1c3d6; bytes:50755"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/APPROVAL_CONTRACT.md",
+      "purpose": "Donor artifact; sha256:fa035ab1c1dcfcc3304257f8b843d393464f147aaf84ff3fc0f01f464bed4c3b; bytes:641"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/CAPABILITY_BINDING_MAP.yaml",
+      "purpose": "Donor artifact; sha256:767a396cd34e944ae1dcb21ff39f8ef5651e39756cac7241e0cfac5b882c32c5; bytes:3512"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/COMPILER_ADMISSION_GATES.yaml",
+      "purpose": "Donor artifact; sha256:3ba3affcb8a2ce07b28f5f9788c9f5ca81a9dbfff7dfc78390d23bf9317bd684; bytes:1498"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/DECISION_TRACE.schema.yaml",
+      "purpose": "Donor artifact; sha256:51cc7cb6c06f1fafd8295bba81179d1d8843e8e0066d14330f8562b1692bf086; bytes:952"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/DECISION_TRACE_V3.schema.yaml",
+      "purpose": "Donor artifact; sha256:a10bf4f77a38d00d9d5bfe1a6797694e3e67aaaf71fc548f4591a008ff72548e; bytes:1987"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/EXECUTION_PACK_HARVEST.md",
+      "purpose": "Donor artifact; sha256:c73e3fa26ed8d283cceb8ba08737fb62733dced1b9a5e8a4a3290fe37054d008; bytes:1480"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/EXECUTION_STATE_MACHINE.yaml",
+      "purpose": "Donor artifact; sha256:8b98aaae79f2f9056a4dfd9e293986d7fc577e0a711e942c81dcb31375c4a702; bytes:925"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/IDEMPOTENCY_CONTRACT.md",
+      "purpose": "Donor artifact; sha256:9880bb0a449d7a25ed1e88b28b5977f93a0a9b492e60b9f74d5dc3119e043d08; bytes:1062"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/OBSERVABILITY_CONTRACT.yaml",
+      "purpose": "Donor artifact; sha256:b193f3051a3149e7ea6157710ee5edd4b387059925419758c297e5e9e128c9cc; bytes:971"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/PLAYBOOK_DSL.schema.yaml",
+      "purpose": "Donor artifact; sha256:34b20e4e407b483332705febbd0597e301e6929108d9bce4988227e13b58e689; bytes:1453"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/RETRY_COMPENSATION_CONTRACT.md",
+      "purpose": "Donor artifact; sha256:919881dc5989c38d2b752a3bae8a7995a1bff2281939fe2c7d73b5b6cd608a5c; bytes:1166"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/playbooks/account_expansion.yaml",
+      "purpose": "Donor artifact; sha256:fa7608cddec7bd652c7393854d0ba65708e72874550fce08e9426c82e6031aaa; bytes:2218"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/playbooks/daily_sales_brief.yaml",
+      "purpose": "Donor artifact; sha256:ef35eb317944c92d5bf2784596f3c39d8621fffbefa745f455a06c799a5cbcaf; bytes:2956"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/playbooks/deal_close.yaml",
+      "purpose": "Donor artifact; sha256:3bcf1aaea4c8c21385a13621aad63bce08adcd66ee160e5931c3d7d07ee8e8b2; bytes:4364"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/playbooks/follow_up_run.yaml",
+      "purpose": "Donor artifact; sha256:ddde6cfab79dbe532617a10b2fc8a96be8ed13f15d27d0e9369a3e04c749b986; bytes:3685"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/playbooks/pipeline_review.yaml",
+      "purpose": "Donor artifact; sha256:8ffaf29000929176d5524317450bedd3178743ba40ff35cafce5f37f7e7b5f84; bytes:2478"
+    },
+    {
+      "action": "keep",
+      "classification": "candidate",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "l9-revops/playbooks/post_call_log.yaml",
+      "purpose": "Donor artifact; sha256:f85690f86223d86a245b2a4d166465238192b2068a46be58f96eadef23031457; bytes:4080"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "orchestration/APPROVAL_POLICY.yaml",
+      "purpose": "Donor artifact; sha256:d0d08a0a18a5986f097c890146cd8f95e1e60949831a39f4111fc664d39848f4; bytes:1035"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "orchestration/DECISION_TRACE_CONTRACT.yaml",
+      "purpose": "Donor artifact; sha256:5613130d8511650e40b7a1fc342d9a956c054348395f749b8ea9b812d13a0075; bytes:686"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "orchestration/EXECUTION_CONTRACT.yaml",
+      "purpose": "Donor artifact; sha256:983b879a442734890eef728c568191858182dc5a573a443d95f2b711b4781f24; bytes:790"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "orchestration/IDEMPOTENCY.md",
+      "purpose": "Donor artifact; sha256:e17d28e6354c918fe631939921db416897f4fdcd0c91e69c0438055436f5f094; bytes:866"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "orchestration/PLAYBOOK_COMPILER_CONTRACT.md",
+      "purpose": "Donor artifact; sha256:1f5120cd190eb8f193a0807348cb67a343d329b42585a04779ad46efdfb37437; bytes:1571"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "orchestration/PLAY_LIFECYCLE.md",
+      "purpose": "Donor artifact; sha256:c3cca1f0393e514059bf33781e31e5d8cb913542e4a94c190ed665b8732a9d38; bytes:1267"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "orchestration/SUPPRESSION_POLICY.yaml",
+      "purpose": "Donor artifact; sha256:bc549776145ef9dd45d3de9ed7af5d6d0809dd087a0ec9189cbfea69136e5a49; bytes:525"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "phase_1/PHASE_1_INVARIANT_GATE.yaml",
+      "purpose": "Donor artifact; sha256:2c51e521caa0af7863857a6185e8401c055def7f31c7838548274b3a42034b13; bytes:517"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "phase_1/PHASE_1_LOCK.md",
+      "purpose": "Donor artifact; sha256:d53c9bc0d1f60a823248346ab73ff177f1591b9085cb0ef1fb9b3ff0acbb8198; bytes:3607"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "phase_1/PHASE_1_WEDGE_PROOF.yaml",
+      "purpose": "Donor artifact; sha256:f5bac09313115faa8fd81e3e793da83187aa7a4c35a24ff71fbcc81def47de12; bytes:1097"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "plays/EXISTING_SPEC_PLAYBOOK_HARVEST.md",
+      "purpose": "Donor artifact; sha256:da784d25ef59b7b62a283e46c64de33c8629f0f91266336ea4eba8f8aeeffce7; bytes:1197"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "plays/collections.yaml",
+      "purpose": "Donor artifact; sha256:b184bf944e4c7d996433ef86d4a68b2dde61d0b0d86c4cc498c0d208497836a9; bytes:1132"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "plays/dark_funnel.yaml",
+      "purpose": "Donor artifact; sha256:a49b16521564c05c0309575030d56d93d21a607ab324b97f0c23d03c3c2ba66e; bytes:1125"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "plays/event_triggers.yaml",
+      "purpose": "Donor artifact; sha256:9828d40b25dffde003298ae5d80b1ee1952dabfd7371f2dafe97086983d05350; bytes:1156"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "plays/pipeline_hygiene.yaml",
+      "purpose": "Donor artifact; sha256:64daa2fc169da459a4179e0e2db9236c642ab8e2ba036555023d3c58a84c0ef3; bytes:1155"
+    },
+    {
+      "action": "keep",
+      "classification": "active",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 4,
+      "owner": "l9-revops donor pack",
+      "path": "plays/winback.yaml",
+      "purpose": "Donor artifact; sha256:c1f5d57eb028c8b63c100aad7c5ba002f2909b4a3d6d3a12942c7896c0b2974b; bytes:1068"
+    },
+    {
+      "action": "archive",
+      "classification": "archive",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "prior_baseline/l9_revops_full_harvest_v2_2.zip",
+      "purpose": "Donor artifact; sha256:49b17897a547bbe9442a859eb41133c78dcb57097343317140083778a9c84896; bytes:205402"
+    },
+    {
+      "action": "archive",
+      "classification": "archive",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "prior_baseline/l9_revops_harvest_current_architecture_v1.zip",
+      "purpose": "Donor artifact; sha256:0b5cf6964b9fc326194f991dc8d9ddafb6e461c19748541962829a7d7efa97ff; bytes:50296"
+    },
+    {
+      "action": "archive",
+      "classification": "archive",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "prior_baseline/l9_revops_ideaos_expanded_v1_1_invariant_enriched.zip",
+      "purpose": "Donor artifact; sha256:3916da447ec50191045932c4e32f0cb5e29cea9981ade8f20c11397d7fd800a2; bytes:464509"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "proof/BENCHMARK_REQUIREMENTS.yaml",
+      "purpose": "Donor artifact; sha256:a65f51d7c109999e7d53b12c8058acae925c9782816419b8cafc95574f934f6d; bytes:1423"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "proof/BUYER_READY_EVIDENCE_PACKAGE.md",
+      "purpose": "Donor artifact; sha256:571097e5e0faf45150e8b1df049e1c4c858d1a428b7fd7c1daa7e03f0f31e497; bytes:735"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "proof/COMMERCIALIZATION_LIQUIDITY_GATE.md",
+      "purpose": "Donor artifact; sha256:531d41bba9c007a1fb64f8852f11036764da17e4e1d926bb6419595d10ae9f86; bytes:1326"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "proof/PILOT_PROOF_STRUCTURE.md",
+      "purpose": "Donor artifact; sha256:9bd5374ac25d89e1612e9abf328783417948c37a596cf2691cccdd549dca2e3f; bytes:1727"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 5,
+      "owner": "l9-revops donor pack",
+      "path": "proof/TRUST_ACCELERATE_AUTONOMY.yaml",
+      "purpose": "Donor artifact; sha256:9cbacdd404d378e87431730fbd424bb5a6d4b4b4df5bb24a495eb80a614e76d1; bytes:1666"
+    },
+    {
+      "action": "archive",
+      "classification": "archive",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "research/RESEARCH_CORPUS_NOT_AUTHORITY.md",
+      "purpose": "Donor artifact; sha256:a2b10bb327567e2ab06fe14fac92e811361ae72bdf0f41f79cbeb2284160886e; bytes:1288"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "transforms/ARCHITECTURE_REWRITE_MAP.md",
+      "purpose": "Donor artifact; sha256:16a59024203e7ecbb3b42e0b6f13f8802d583ab903f7d3e39d81715d1471e3d3; bytes:1367"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "transforms/BUILD_ORDER.md",
+      "purpose": "Donor artifact; sha256:af7c2a07857319d5993d7ba2e53e5fc65274455f44eae1a0d40e1fadb4e015d0; bytes:1281"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "transforms/OLD_SERVICE_TO_CURRENT_OWNER.yaml",
+      "purpose": "Donor artifact; sha256:2114a92a8bca025b9dc6f2849fdda2ffa70f2e9abf09539a84b22f7c0267911f; bytes:1376"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 3,
+      "owner": "l9-revops donor pack",
+      "path": "transforms/REVOPS_REPO_BLUEPRINT.md",
+      "purpose": "Donor artifact; sha256:23f289ffafc535ebd004f30bcb6fd7f2f4918d5a4725d52cb1bf79b309e3b8a0; bytes:2036"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/FINAL_IDEAOS_COMPLETION_VALIDATION_REPORT.md",
+      "purpose": "Donor artifact; sha256:90bf030dcbc375d3b9b3e49b8498cd181f5763046157a001e283acd7452f952a; bytes:893"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/HARVEST_V2_1_VALIDATION_REPORT.md",
+      "purpose": "Donor artifact; sha256:00f0fe365081516ad1105743c950c1a155d4d8f874c8228028dd0ca61a46036c; bytes:828"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/HARVEST_V2_2_VALIDATION_REPORT.md",
+      "purpose": "Donor artifact; sha256:98e589801c58ee6343c0c98cbbca209c16af575ca5c6eb842dbc3556badaacc4; bytes:1557"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/HARVEST_V2_VALIDATION_REPORT.md",
+      "purpose": "Donor artifact; sha256:c30a2427be059de96545486678221dae81a3074e064eceacfb20144ad275e711; bytes:1368"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/INTEGRATION_COVERAGE.yaml",
+      "purpose": "Donor artifact; sha256:039a51354477d603265ff11e8f7b8aa67c43dd75ec7bed8eeef094e2ec8ac369; bytes:870"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/INVARIANT_HARVEST_VALIDATION_REPORT.md",
+      "purpose": "Donor artifact; sha256:3d7829769d5a250cf06d14d3db85b606d1a4d110dc63d0183488cd82a875abfa; bytes:624"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/MANIFEST.json",
+      "purpose": "Donor artifact; sha256:3aebdf6b4abb5adccfe2785a93a2dd3d96bd750b477397f3d337a45ad6b9ce7c; bytes:6994"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/MANIFEST_V1_1.json",
+      "purpose": "Donor artifact; sha256:59c15fb238287c0f86a1dfadf46e4b9563d547dcd5654c4524d5373c3f65fce7; bytes:21972"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/MANIFEST_V2.json",
+      "purpose": "Donor artifact; sha256:3b79b01cd83f04289cb0fe5e51d5901d814d6c8ad2c9c6f2ece67374b4262497; bytes:12714"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/MANIFEST_V2_1.json",
+      "purpose": "Donor artifact; sha256:e6ef6ee8672b849e1bed9656b77e253dbbd2f90221aafa95bc488f0ace0ee786; bytes:14587"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/MANIFEST_V2_2.json",
+      "purpose": "Donor artifact; sha256:eccbe21e918b2d9047e7225deba74df035f64be92e22d428548b62907cb76ee6; bytes:16765"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/SHA256SUMS_V1_1.txt",
+      "purpose": "Donor artifact; sha256:1edcf40dfe38a3e89aa7807d8e97e66bbb29b7f4a7e8b0d9a796702c2c500991; bytes:13202"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/SHA256SUMS_V2.txt",
+      "purpose": "Donor artifact; sha256:ee7d19fc85d10785c410059f5e4846b84ff100bd989652e4f3c5655110819f73; bytes:7703"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/SHA256SUMS_V2_1.txt",
+      "purpose": "Donor artifact; sha256:425254dba14b18f294159bb452c08a46034cdfab551cbf46ce66dc41df5fdf85; bytes:8686"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/SHA256SUMS_V2_2.txt",
+      "purpose": "Donor artifact; sha256:ad8b6f1aaad2969755e5e59ebdc1951798292d4073fa27cd896ad1b7e7ec4aa6; bytes:10014"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/VALIDATION_REPORT.md",
+      "purpose": "Donor artifact; sha256:532454c1bf3cf8da33bf23d6773e8e2cd5a61de86eb813c19abb13646ce10535; bytes:3293"
+    },
+    {
+      "action": "keep",
+      "classification": "generated",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-DONOR-INVENTORY"
+      ],
+      "importance": 2,
+      "owner": "l9-revops donor pack",
+      "path": "validation/sha256sums.txt",
+      "purpose": "Donor artifact; sha256:06f78269ff99e98b1339a5d89127fc620bed694b8f44edc431805c9890f4f638; bytes:4129"
+    },
+    {
+      "action": "keep",
+      "classification": "canonical",
+      "consumers": [
+        "semantic harvest"
+      ],
+      "evidence_ids": [
+        "E-CHAT-MOTIF-LINK",
+        "E-CHAT-ACTION-GRAPH",
+        "E-CHAT-PHASE1",
+        "E-DONOR-CHRONOLOGY"
+      ],
+      "importance": 5,
+      "owner": "user intent / conversation source",
+      "path": "conversation://revops-evolution/motifs-to-go",
+      "purpose": "Conversation trajectory and explicit user locks that transformed motifs/substrate reasoning into the RevOps Phase 1 thesis and GO decision."
+    }
+  ],
+  "request": {
+    "access_mode": "read-only",
+    "beneficiary": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647",
+    "brief": true,
+    "depth": "exhaustive",
+    "donor": "l9_revops_ideaos_complete_go_v1.zip + current RevOps idea conversation trajectory from Semantic Digital Motifs through GO",
+    "harvest_target": "reusable IdeaOS cognition, invariant, proof, lifecycle-learning, and execution-handoff semantics",
+    "language": "as-donor",
+    "request_id": "revops-evolution-to-ideaos-2026-09-08",
+    "secrets_policy": "redact"
+  },
+  "safety": [
+    {
+      "claim": "Beneficiary mutation is forbidden in this harvest; outputs are semantic transfer artifacts only.",
+      "epistemic": "CONFIRMED",
+      "evidence_ids": [
+        "E-HARVEST-CURRENT"
+      ]
+    },
+    {
+      "claim": "The donor pack is a product-specific system and its graph/tensor/Cypher machinery must not become IdeaOS core simply because it is sophisticated.",
+      "epistemic": "CONFIRMED",
+      "evidence_ids": [
+        "E-DONOR-MUST-NOT",
+        "E-DONOR-ACTION-GRAPH"
+      ]
+    },
+    {
+      "claim": "A governed post-execution learning closure would let IdeaOS compound from completed ideas without weakening its current authorization spine.",
+      "epistemic": "INFERENCE",
+      "evidence_ids": [
+        "E-BEN-LIFECYCLE",
+        "E-HARVEST-CURRENT",
+        "E-DONOR-CHRONOLOGY"
+      ]
+    },
+    {
+      "claim": "Conversation-derived locks require source-strength distinction; reconstructed prior motif context is weaker than direct current-chat locks.",
+      "epistemic": "CONFIRMED",
+      "evidence_ids": [
+        "E-CHAT-MOTIF-ORIGIN",
+        "E-CHAT-MOTIF-LINK",
+        "E-DONOR-CHRONOLOGY"
+      ]
+    }
+  ],
+  "schema_version": "1.1.0",
+  "source_identity": {
+    "beneficiary": {
+      "immutable_ref": "11cf0c88a9962752955172c55a25d310815c1647",
+      "kind": "repository",
+      "repository": "Quantum-L9/IdeaOS",
+      "transport": "GitHub connector",
+      "tree_sha": "3325d7ad344b1522eb2f568098fc509d6a6d2814",
+      "verification": "IMMUTABLE_REVISION_PLUS_GITHUB_TREE_BLOB_HASHES"
+    },
+    "donor": {
+      "conversation": {
+        "raw_export_available": false,
+        "scope": "current RevOps idea thread plus retrieved prior motif origin context",
+        "verification": "DIRECT_CURRENT_CHAT_PLUS_RECONSTRUCTED_PRIOR_CONTEXT"
+      },
+      "kind": "composite",
+      "primary_pack": {
+        "file_count": 151,
+        "path": "/mnt/data/l9_revops_ideaos_complete_go_v1.zip",
+        "sha256": "120f52cc62342a1450d7dc49c3573c265dcd82778ceb4e44ef596a6f0b68c6e2",
+        "verification": "CONTENT_REHASHED"
+      }
+    },
+    "harvester": {
+      "name": "l9-intelligence-harvest",
+      "skill_blob_sha": "aa4ce8c5757c7dc8118d1468ee2062c31c36a2a6",
+      "version": "1.1.0"
+    }
+  },
+  "status": "PASS",
+  "surfaces": [
+    {
+      "dependencies": [
+        "existing DAG/graph substrate"
+      ],
+      "evidence_ids": [
+        "E-CHAT-MOTIF-ORIGIN",
+        "E-CHAT-MOTIF-LINK"
+      ],
+      "is_wrapper": false,
+      "item": "motif semantic overlay",
+      "mutations": [],
+      "resolved_target": null,
+      "source": "prior motif concept",
+      "visibility": "conceptual precursor"
+    },
+    {
+      "dependencies": [
+        "EIE",
+        "CEG",
+        "Gate/Gate SDK"
+      ],
+      "evidence_ids": [
+        "E-DONOR-AUTHORITY",
+        "E-DONOR-CHRONOLOGY"
+      ],
+      "is_wrapper": false,
+      "item": "thin l9-revops node",
+      "mutations": [
+        "play orchestration",
+        "policy-bound execution"
+      ],
+      "resolved_target": null,
+      "source": "current-authority harvest",
+      "visibility": "product orchestration surface"
+    },
+    {
+      "dependencies": [
+        "play DSL",
+        "state machine"
+      ],
+      "evidence_ids": [
+        "E-DONOR-CHRONOLOGY",
+        "E-DONOR-MUST-NOT"
+      ],
+      "is_wrapper": false,
+      "item": "Cypher execution semantics",
+      "mutations": [],
+      "resolved_target": null,
+      "source": "historical execution pack harvest",
+      "visibility": "semantic donor surface"
+    },
+    {
+      "dependencies": [
+        "graph context",
+        "eligibility",
+        "prediction",
+        "policy"
+      ],
+      "evidence_ids": [
+        "E-DONOR-ACTION-GRAPH",
+        "E-CHAT-ACTION-GRAPH"
+      ],
+      "is_wrapper": false,
+      "item": "Action Graph",
+      "mutations": [],
+      "resolved_target": null,
+      "source": "architecture/ACTION_GRAPH_CONTRACT.yaml",
+      "visibility": "decision bridge"
+    },
+    {
+      "dependencies": [
+        "evidence provenance",
+        "calibration"
+      ],
+      "evidence_ids": [
+        "E-DONOR-BAYES"
+      ],
+      "is_wrapper": false,
+      "item": "Bayesian/confidence plane",
+      "mutations": [],
+      "resolved_target": null,
+      "source": "intelligence/BAYESIAN_BELIEF_UPDATE_CONTRACT.md",
+      "visibility": "uncertainty plane"
+    },
+    {
+      "dependencies": [
+        "versioned artifacts",
+        "packet lineage"
+      ],
+      "evidence_ids": [
+        "E-DONOR-REPLAY"
+      ],
+      "is_wrapper": false,
+      "item": "DecisionSnapshot replay plane",
+      "mutations": [],
+      "resolved_target": null,
+      "source": "governance/REPRODUCIBILITY_AND_DRIFT_CONTROL.md",
+      "visibility": "enterprise governance plane"
+    },
+    {
+      "dependencies": [
+        "IB-Odoo_19",
+        "observe-only action ranking"
+      ],
+      "evidence_ids": [
+        "E-DONOR-PHASE1",
+        "E-DONOR-PROOF"
+      ],
+      "is_wrapper": false,
+      "item": "Phase 1 shadow proof",
+      "mutations": [],
+      "resolved_target": null,
+      "source": "phase_1/PHASE_1_LOCK.md",
+      "visibility": "proof wedge"
+    },
+    {
+      "dependencies": [
+        "expansion gate",
+        "decision node",
+        "execution boundary"
+      ],
+      "evidence_ids": [
+        "E-DONOR-EXPANSION",
+        "E-DONOR-DECISION",
+        "E-DONOR-EXECUTION"
+      ],
+      "is_wrapper": false,
+      "item": "IdeaOS expansion/decision/execution lifecycle",
+      "mutations": [],
+      "resolved_target": null,
+      "source": "completed donor IdeaOS artifacts",
+      "visibility": "lifecycle surface"
+    },
+    {
+      "dependencies": [
+        "create",
+        "expand",
+        "decide",
+        "execute"
+      ],
+      "evidence_ids": [
+        "E-BEN-LIFECYCLE",
+        "E-BEN-ENGINE",
+        "E-BEN-HANDOFF"
+      ],
+      "is_wrapper": false,
+      "item": "IdeaOS current lifecycle",
+      "mutations": [],
+      "resolved_target": null,
+      "source": "Quantum-L9/IdeaOS@11cf0c88a9962752955172c55a25d310815c1647",
+      "visibility": "beneficiary authority"
+    }
+  ],
+  "system": {
+    "control_flow": [
+      {
+        "from": "motif discovery",
+        "rule": "meaning layer must not duplicate existing execution semantics",
+        "to": "substrate composition"
+      },
+      {
+        "from": "legacy WIP",
+        "rule": "semantic portability + beneficiary authority",
+        "to": "current architecture"
+      },
+      {
+        "from": "probabilistic evidence",
+        "rule": "hard eligibility and policy bound prediction",
+        "to": "action decision"
+      },
+      {
+        "from": "decision",
+        "rule": "reproducible snapshot, idempotency, protected-action policy",
+        "to": "execution"
+      },
+      {
+        "from": "outcome",
+        "rule": "bind outcome to original action/snapshot before updating confidence",
+        "to": "learning"
+      },
+      {
+        "from": "completed idea",
+        "rule": "read-only harvest; no self-mutation",
+        "to": "IdeaOS learning candidate"
+      }
+    ],
+    "dependencies": [
+      {
+        "name": "current IdeaOS main",
+        "revision": "11cf0c88a9962752955172c55a25d310815c1647",
+        "role": "beneficiary authority"
+      },
+      {
+        "name": "l9-intelligence-harvest v1.1.0",
+        "role": "harvest method owner"
+      },
+      {
+        "name": "completed l9-revops IdeaOS GO pack",
+        "role": "primary donor",
+        "sha256": "120f52cc62342a1450d7dc49c3573c265dcd82778ceb4e44ef596a6f0b68c6e2"
+      },
+      {
+        "name": "RevOps conversation trajectory",
+        "raw_export": "not available in this run",
+        "role": "user-intent and evolution evidence"
+      }
+    ],
+    "identity": {
+      "donor_pack_sha256": "120f52cc62342a1450d7dc49c3573c265dcd82778ceb4e44ef596a6f0b68c6e2",
+      "name": "RevOps idea evolution donor",
+      "phase_1_thesis": "A continuously updated probabilistic commercial world model feeding a reproducible deterministic action machine.",
+      "trajectory": "semantic motif overlay -> constellation capability composition -> RevOps donor harvest -> Cypher execution semantics -> Action Graph -> Bayesian/confidence plane -> reproducible deterministic action machine -> IB-Odoo shadow proof -> IdeaOS GO"
+    },
+    "must_not_own": [
+      "IdeaOS must not become the RevOps graph/tensor/runtime implementation.",
+      "IdeaOS must not duplicate l9-intelligence-harvest donor-mining logic if it composes the external owner.",
+      "A post-execution learning loop must not auto-edit or auto-authorize IdeaOS changes.",
+      "Conversation summaries must not be promoted to verbatim transcript evidence.",
+      "Numeric confidence must not replace categorical evidence authority."
+    ],
+    "ownership_boundaries": [
+      {
+        "must_preserve": [
+          "current lifecycle authority",
+          "digest binding"
+        ],
+        "owner": "IdeaOS",
+        "owns": [
+          "idea lifecycle",
+          "expansion",
+          "gates",
+          "decision authorization",
+          "execution packet"
+        ]
+      },
+      {
+        "must_preserve": [
+          "read-only behavior",
+          "beneficiary authority"
+        ],
+        "owner": "l9-intelligence-harvest",
+        "owns": [
+          "donor-to-beneficiary semantic transfer",
+          "qualification",
+          "disposition",
+          "acceptance-test derivation"
+        ]
+      },
+      {
+        "must_preserve": [
+          "no leakage into IdeaOS core unless semantically portable"
+        ],
+        "owner": "downstream product architecture",
+        "owns": [
+          "domain-specific graph/action/belief/runtime patterns"
+        ]
+      }
+    ],
+    "workflows": [
+      {
+        "id": "W1",
+        "name": "semantic motif overlay",
+        "steps": [
+          "identify recurring semantic pattern",
+          "index/overlay existing graph/DAG",
+          "avoid duplicate execution authority"
+        ]
+      },
+      {
+        "id": "W2",
+        "name": "capability composition",
+        "steps": [
+          "bind current owners",
+          "reuse EIE/CEG/Gate",
+          "assign only missing RevOps orchestration to new node"
+        ]
+      },
+      {
+        "id": "W3",
+        "name": "historical donor harvest",
+        "steps": [
+          "inventory legacy packs",
+          "reconstruct semantics",
+          "reject superseded machinery",
+          "rebind meaning to current owners"
+        ]
+      },
+      {
+        "id": "W4",
+        "name": "decision evolution",
+        "steps": [
+          "rank entities",
+          "discover Action Graph gap",
+          "rank Action x Entity x Context",
+          "attach evidence/confidence",
+          "apply deterministic policy"
+        ]
+      },
+      {
+        "id": "W5",
+        "name": "enterprise replay",
+        "steps": [
+          "freeze evidence/artifact versions",
+          "produce DecisionSnapshot",
+          "execute idempotently",
+          "bind outcomes",
+          "replay without live cognition"
+        ]
+      },
+      {
+        "id": "W6",
+        "name": "proof and commercialization",
+        "steps": [
+          "shadow-mode pilot",
+          "baseline comparison",
+          "outcome truth",
+          "autonomy promotion",
+          "sell/raise/continue liquidity gate"
+        ]
+      },
+      {
+        "id": "W7",
+        "name": "IdeaOS closure",
+        "steps": [
+          "expand",
+          "gate",
+          "decide GO",
+          "build execution envelope",
+          "harvest donor back into IdeaOS"
+        ]
+      }
+    ]
+  },
+  "unknowns": [
+    "Whether learning closure should be a new canonical lifecycle stage, an optional post-execution operation, or an external retrospective workflow; the harvest proves the semantic need, not the final topology.",
+    "Whether the invariant register belongs in the core expansion packet schema or as an optional referenced artifact for complex ideas.",
+    "Whether IdeaOS should natively accept conversation exports or require callers to normalize conversation evidence before intake; privacy and source identity require a separate design decision.",
+    "How much confidence metadata belongs in core schemas before complexity outweighs value; categorical evidence states must remain authoritative.",
+    "Whether liquidity optimization should be a core commercial-idea protocol or a decision-node extension triggered only by explicit commercialization intent."
+  ]
+}

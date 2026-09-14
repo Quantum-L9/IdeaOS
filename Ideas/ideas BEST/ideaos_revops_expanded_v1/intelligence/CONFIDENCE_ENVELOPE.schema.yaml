@@ -1,0 +1,87 @@
+schema: l9.confidence-envelope/v1
+status: LOCKED_ARCHITECTURE
+required:
+  - value
+  - semantics
+  - method
+  - calibration_status
+  - evidence_refs
+  - produced_at
+  - producer_version
+fields:
+  value:
+    type: number
+    range: [0.0, 1.0]
+  semantics:
+    type: string
+    examples:
+      - posterior_probability
+      - calibrated_probability
+      - empirical_rate
+      - evidence_confidence
+      - deterministic_truth_confidence
+  method:
+    allowed:
+      - deterministic
+      - empirical_bayes
+      - calibrated_model
+      - heuristic
+      - human_asserted
+  calibration_status:
+    allowed:
+      - calibrated
+      - calibration_pending
+      - uncalibrated
+      - not_applicable
+  evidence_refs:
+    type: list[string]
+  source_reliability_classes:
+    type: list[string]
+  prior_ref:
+    type: string|null
+  likelihood_or_model_ref:
+    type: string|null
+  calibration_ref:
+    type: string|null
+  producer_version:
+    type: string
+  produced_at:
+    type: datetime
+  evidence_cutoff:
+    type: datetime|null
+  valid_until:
+    type: datetime|null
+  epistemic_uncertainty:
+    type: number|null
+  aleatoric_uncertainty:
+    type: number|null
+  correlation_groups:
+    type: list[string]
+  contradiction_state:
+    allowed: [none, unresolved, resolved]
+  correction_status:
+    allowed: [original, user_corrected, operator_corrected, rejected]
+  truth_plane:
+    allowed:
+      - SOURCE_FACT
+      - DETERMINISTIC_DERIVATION
+      - OBSERVED
+      - INFERRED
+      - REVEALED
+      - OUTCOME_DERIVED
+      - HUMAN_ASSERTED
+      - UNKNOWN
+material_use_policy:
+  autonomous_high_impact:
+    calibrated_required: true
+    expired_allowed: false
+    unresolved_contradiction_allowed: false
+  human_review:
+    calibrated_required: false
+  enrichment_targeting:
+    calibrated_required: false
+prohibitions:
+  - llm_self_confidence_as_probability
+  - arbitrary_confidence_multiplication
+  - independent_counting_of_correlated_sources
+  - missing_equals_negative_without_model_support

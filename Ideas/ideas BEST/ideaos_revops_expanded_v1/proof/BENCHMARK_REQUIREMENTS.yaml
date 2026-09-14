@@ -1,0 +1,61 @@
+schema: l9.revops.benchmark-requirements/v1
+performance:
+  gate_routed_match:
+  - p50_ms
+  - p95_ms
+  - p99_ms
+  - throughput_rps
+  eie_convergence:
+  - passes
+  - latency_ms
+  - cost_per_entity
+  - confidence_gain
+  play_execution:
+  - end_to_end_latency_ms
+  - side_effect_verification_latency_ms
+  regression_gate:
+    p99_max_regression_pct: 10
+correctness:
+  tenant_isolation: 100% PASS
+  idempotent_replay: 0 duplicate side effects
+  decision_trace_coverage: 100% of material executions
+  suppression_trace_coverage: 100%
+  approval_bypass: 0 unauthorized bypasses
+  outcome_feedback_attempted: 100% for terminal material actions
+intelligence:
+  enrichment:
+  - field_completeness_lift
+  - confidence_lift
+  - high_value_gap_resolution_rate
+  ranking:
+  - precision_at_k
+  - ndcg_at_k
+  - calibration
+  - rank_stability_under_missing_data
+  learning:
+  - outcome_weight_lift
+  - drift_detection
+  - counterfactual_quality_review
+business:
+  pipeline_hygiene:
+  - stale_opportunities_resolved
+  - next_steps_created
+  - stage_slip_reduction
+  collections:
+  - dollars_recovered
+  - days_to_payment
+  - suppression_safety_rate
+  dark_funnel:
+  - qualified_opportunities_created
+  - meetings_booked
+  winback:
+  - reactivation_rate
+  - opportunities_reopened
+  event_triggers:
+  - time_to_action
+  - opportunity_lift
+cost:
+- cost_per_enriched_entity
+- cost_per_rank
+- cost_per_completed_play
+- cost_per_positive_outcome

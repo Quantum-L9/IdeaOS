@@ -1,0 +1,174 @@
+schema: l9.revops.action-graph/v1
+status: LOCKED_ARCHITECTURE
+purpose: >
+  Make next-best-action a first-class graph object so CEG ranks actions in context,
+  not merely entities. l9-revops remains the deterministic execution owner.
+
+principles:
+  - graph_is_commercial_world_model
+  - cypher_owns_deterministic_eligibility_and_relational_reasoning
+  - tensors_or_calibrated_models_may_estimate_probabilistic_interactions
+  - l9_revops_owns_workflow_and_side_effects
+  - predictions_may_be_probabilistic_decisions_and_execution_must_be_reproducible
+  - no_action_without_traceable_evidence
+  - abstention_is_a_valid_decision
+
+nodes:
+  Action:
+    required:
+      - action_id
+      - action_type
+      - objective
+      - actor_type
+      - target_type
+      - target_id
+      - proposed_at
+      - action_catalog_version
+    optional:
+      - actor_id
+      - channel
+      - valid_until
+      - expected_outcome
+      - expected_outcome_probability
+      - expected_utility
+      - execution_cost
+      - risk_score
+      - uncertainty
+      - confidence_envelope_ref
+      - policy_class
+      - approval_class
+      - suppression_reason
+      - status
+  DecisionSnapshot:
+    required:
+      - snapshot_id
+      - evidence_cutoff
+      - graph_version
+      - ontology_version
+      - query_bundle_version
+      - feature_pipeline_version
+      - model_version
+      - policy_version
+  Prediction:
+    required:
+      - prediction_id
+      - target_metric
+      - value
+      - model_version
+      - confidence_envelope_ref
+  EvidenceClaim:
+    required:
+      - claim_id
+      - semantic_key
+      - truth_plane
+      - value
+      - confidence_envelope_ref
+      - evidence_refs
+  Outcome:
+    required:
+      - outcome_id
+      - outcome_type
+      - observed_at
+      - authority_class
+
+edge_classes:
+  truth:
+    examples:
+      - WORKS_AT
+      - OWNS
+      - ASSIGNED_TO
+      - PURCHASED
+      - INVOICED
+      - PAID
+    rule: source-backed operational facts only
+  inferred:
+    examples:
+      - LIKELY_CHAMPION
+      - LIKELY_ECONOMIC_BUYER
+      - LIKELY_COMPETITOR
+      - LIKELY_EXPANSION_PATH
+    rule: must carry confidence envelope, provenance, model/rule version, and expiry policy
+  behavioral:
+    examples:
+      - OPENED
+      - REPLIED_TO
+      - MET_WITH
+      - IGNORED
+      - ACCEPTED
+      - REJECTED
+    rule: observed events with timestamp and source authority
+  outcome:
+    examples:
+      - CONVERTED_TO
+      - CLOSED_WON
+      - CLOSED_LOST
+      - PAID
+      - RENEWED
+      - EXPANDED
+      - CHURNED
+      - PAYMENT_RECOVERED
+    rule: highest learning authority; never overwritten by prediction
+  action:
+    examples:
+      - CAN_PERFORM
+      - TARGETS
+      - ADVANCES
+      - USES_EVIDENCE
+      - DERIVED_FROM
+      - CONFLICTS_WITH
+      - SUPPRESSED_BY
+      - REQUIRES_APPROVAL
+      - RESULTED_IN
+    rule: actions are candidates until policy-admitted and executed
+
+action_pipeline:
+  - stage: hard_gate
+    owner: CEG
+    method: Cypher/domain gates
+    output: eligible_action_candidates
+  - stage: contextual_traversal
+    owner: CEG
+    method: graph traversal
+    output: relational_context
+  - stage: prediction
+    owner: CEG
+    method: calibrated model/tensor interaction where justified
+    output: probabilistic outcome estimates
+  - stage: utility
+    owner: CEG
+    method: expected utility and risk-aware ranking
+    output: ranked_action_candidates
+  - stage: policy_admission
+    owner: l9-revops
+    method: deterministic policy
+    output: AUTO_EXECUTE|REQUIRE_APPROVAL|ESCALATE|OBSERVE_ONLY|BLOCK
+  - stage: execution
+    owner: l9-revops
+    method: versioned playbook with idempotent side effects
+    output: execution_result
+  - stage: outcome_binding
+    owner: l9-revops+CEG
+    method: bind measured outcome to original snapshot/action/model versions
+    output: learning_evidence
+
+ranking_semantics:
+  target: Action x Entity x Context
+  conceptual_objective: >
+    maximize expected business utility of the action under hard constraints,
+    calibrated uncertainty, execution cost, safety/compliance risk, and source authority
+  prohibit:
+    - rank_entities_only_as_terminal_decision
+    - popularity_as_value
+    - engagement_only_optimization
+    - hidden_sensitive_proxy_features
+    - arbitrary_confidence_multiplication
+
+production_admission:
+  requires:
+    - every_action_type_registered_in_versioned_action_catalog
+    - every_mutating_action_has_idempotency_contract
+    - every_protected_action_has_approval_class
+    - every_ranked_action_has_evidence_and_feature_contributions
+    - every_prediction_has_model_and_calibration_version
+    - every_decision_has_frozen_decision_snapshot
+    - every_executed_action_can_bind_to_measured_outcome
