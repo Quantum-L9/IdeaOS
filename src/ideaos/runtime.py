@@ -10,7 +10,9 @@ from .digests import semantic_digest
 from .engine import IdeaOSEngine
 from .errors import IdeaOSError
 from .expansion import gate_expansion
+from .learning import gate_learning
 from .lifecycle import build_decision_node_input
+from .source_resolution import resolve_sources
 from .version import __version__
 
 
@@ -26,6 +28,11 @@ class OperationSpec:
 
 
 _OPERATIONS = (
+    OperationSpec(
+        "resolve_sources",
+        "source_resolution_request.schema.json",
+        "source_resolution_receipt.schema.json",
+    ),
     OperationSpec("route", "idea_classification.schema.json", "route_decision.schema.json"),
     OperationSpec(
         "evaluate",
@@ -55,6 +62,9 @@ _OPERATIONS = (
         "decision_handoff_request.schema.json",
         "decision_node_input.schema.json",
     ),
+    OperationSpec(
+        "learning_gate", "learning_gate_request.schema.json", "learning_gate_receipt.schema.json"
+    ),
 )
 _OPERATION_BY_MODE = {x.mode: x for x in _OPERATIONS}
 
@@ -76,17 +86,17 @@ def _assert_operation_registry() -> None:
     if declared_options != registered_options:
         raise IdeaOSError("IdeaOS runtime registry options do not match request schema")
     for op in _OPERATIONS:
-        for s in (op.input_schema, op.output_schema):
-            if s not in schemas:
-                raise IdeaOSError(f"runtime operation {op.mode} references unknown schema {s}")
+        for schema in (op.input_schema, op.output_schema):
+            if schema not in schemas:
+                raise IdeaOSError(f"runtime operation {op.mode} references unknown schema {schema}")
 
 
 def runtime_capabilities() -> dict[str, Any]:
     _assert_operation_registry()
     schemas = schema_documents()
 
-    def dg(n: str) -> str:
-        return semantic_digest(schemas[n])
+    def dg(name: str) -> str:
+        return semantic_digest(schemas[name])
 
     doc = {
         "schema": "ideaos.runtime-capabilities/v1",
@@ -116,6 +126,12 @@ def runtime_capabilities() -> dict[str, Any]:
         "utilities": ["ideaos render-business-plan", "ideaos validate"],
         "handoffs": [
             {
+                "artifact": "SourceResolutionReceipt",
+                "schema_name": "source_resolution_receipt.schema.json",
+                "schema_digest": dg("source_resolution_receipt.schema.json"),
+                "consumer_role": "IdeaOS create/expand ingress",
+            },
+            {
                 "artifact": "ExpandedIdeaDossierPacket",
                 "schema_name": "expansion_packet.schema.json",
                 "schema_digest": dg("expansion_packet.schema.json"),
@@ -144,6 +160,12 @@ def runtime_capabilities() -> dict[str, Any]:
                 "schema_name": "commercial_evidence_packet.schema.json",
                 "schema_digest": dg("commercial_evidence_packet.schema.json"),
                 "consumer_role": "IdeaOS semantic evaluation and human projections",
+            },
+            {
+                "artifact": "LearningGateReceipt",
+                "schema_name": "learning_gate_receipt.schema.json",
+                "schema_digest": dg("learning_gate_receipt.schema.json"),
+                "consumer_role": "human/policy-owner learning promotion",
             },
         ],
     }
@@ -183,25 +205,25 @@ class IdeaOSRuntime:
         validate(artifact, spec.input_schema)
         output = self._execute_operation(spec, artifact, options)
         validate(output, spec.output_schema)
-        status = "succeeded"
-        stop = None
+        status, stop = "succeeded", None
         if (
             mode == "evaluate"
             and options.get("require_ready")
             and output["computed_promotion"]["state"] != "execution_ready"
         ):
-            status = "blocked"
-            stop = "PROMOTION_NOT_READY"
+            status, stop = "blocked", "PROMOTION_NOT_READY"
         if (
             mode == "execution_packet"
             and options.get("require_execution")
             and output["status"] == "no_execution_required"
         ):
-            status = "blocked"
-            stop = "NO_EXECUTION_REQUIRED"
+            status, stop = "blocked", "NO_EXECUTION_REQUIRED"
         if mode == "expansion_gate" and output["status"] != "READY":
-            status = "blocked"
-            stop = "EXPANSION_NOT_READY"
+            status, stop = "blocked", "EXPANSION_NOT_READY"
+        if mode == "resolve_sources" and output["status"] != "RESOLVED":
+            status, stop = "blocked", "SOURCE_AUTHORITY_UNRESOLVED"
+        if mode == "learning_gate" and output["decision"] != "PROMOTE":
+            status, stop = "blocked", "LEARNING_GATE_BLOCKED"
         receipt = {
             "schema": "ideaos.run-receipt/v1",
             "request_id": request["request_id"],
@@ -234,6 +256,8 @@ class IdeaOSRuntime:
     def _execute_operation(
         self, spec: OperationSpec, artifact: dict[str, Any], options: dict[str, Any]
     ) -> dict[str, Any]:
+        if spec.mode == "resolve_sources":
+            return resolve_sources(artifact)
         if spec.mode == "route":
             return self.engine.route(artifact)
         if spec.mode == "evaluate":
@@ -256,4 +280,6 @@ class IdeaOSRuntime:
                 artifact["expansion_gate_receipt"],
                 artifact["decision_context"],
             )
+        if spec.mode == "learning_gate":
+            return gate_learning(artifact)
         raise IdeaOSError(f"unsupported IdeaOS runtime mode: {spec.mode}")

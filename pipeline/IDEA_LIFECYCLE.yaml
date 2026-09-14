@@ -1,6 +1,20 @@
 schema: ideaos.lifecycle/v1
 version: 12.0.0
 canonical_flow:
+  - stage: source_resolution
+    owner: IdeaOS runtime
+    operation: resolve_sources
+    input_schema: source_resolution_request.schema.json
+    output: SourceResolutionReceipt
+    output_schema: source_resolution_receipt.schema.json
+    required_for: [uploaded_pack, multi_source_input]
+    invariants:
+      - source presence does not imply authority
+      - equal-rank conflicting unsuperseded sources block
+      - supersession cycles block
+      - duplicate content remains provenance-visible
+    fail_closed: true
+    next_when_resolved: create
   - stage: create
     owner: IdeaOS core
     corpus: Ideas/
@@ -64,10 +78,24 @@ canonical_flow:
       - realization strategy is a maximum downstream depth
       - downstream execution may not widen realization depth without a new IdeaOS decision
       - reaching BUILD_TO_PROVE target returns to reassessment before scale
+  - stage: learning_gate
+    owner: IdeaOS runtime
+    operation: learning_gate
+    input_schema: learning_gate_request.schema.json
+    output: LearningGateReceipt
+    output_schema: learning_gate_receipt.schema.json
+    optional_after: outcome_evidence
+    invariants:
+      - baseline and candidate execute the identical benchmark suite
+      - candidate must improve measured score
+      - candidate may not increase critical failures
+      - learning gate recommends promotion but never mutates policy
 
-canonical_shorthand: create -> expand -> decide -> assure -> execute
+canonical_shorthand: resolve when needed -> create -> expand -> decide -> assure -> execute -> learn from evidence
 
 bypass_policy:
+  unresolved_multi_source_input:
+    otherwise: BLOCK
   direct_decide:
     allowed_only_when:
       - exact ExpandedIdeaDossierPacket is present

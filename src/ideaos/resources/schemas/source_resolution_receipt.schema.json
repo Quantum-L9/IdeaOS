@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/source_resolution_receipt.schema.json",
+  "title": "SourceResolutionReceipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "idea_id", "status", "active_source_ids", "reference_source_ids", "duplicate_groups", "reasons", "input_digest"],
+  "properties": {
+    "schema": {"const": "ideaos.source-resolution-receipt/v1"},
+    "idea_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["RESOLVED", "BLOCKED"]},
+    "active_source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "reference_source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "duplicate_groups": {"type": "array", "items": {"type": "array", "minItems": 2, "items": {"type": "string"}, "uniqueItems": true}},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "input_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

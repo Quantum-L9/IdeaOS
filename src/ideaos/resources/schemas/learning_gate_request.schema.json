@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantum-l9.local/ideaos/schemas/learning_gate_request.schema.json",
+  "title": "LearningGateRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "patch_id", "recurrence_count", "confidence", "baseline", "candidate"],
+  "properties": {
+    "schema": {"const": "ideaos.learning-gate-request/v1"},
+    "patch_id": {"type": "string", "minLength": 1},
+    "recurrence_count": {"type": "integer", "minimum": 0},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "baseline": {"$ref": "#/$defs/run"},
+    "candidate": {"$ref": "#/$defs/run"}
+  },
+  "$defs": {
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suite_id", "suite_digest", "executed", "score", "critical_failures", "evidence_ref"],
+      "properties": {
+        "suite_id": {"type": "string", "minLength": 1},
+        "suite_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "executed": {"const": true},
+        "score": {"type": "number"},
+        "critical_failures": {"type": "integer", "minimum": 0},
+        "evidence_ref": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
