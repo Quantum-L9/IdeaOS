@@ -8,7 +8,9 @@ identity:
   description: >
     IdeaOS decides whether an idea should be built and hands an authorized
     decision downstream. It is not a Constellation node and not a shared
-    constellation_* dependency.
+    constellation_* dependency. It may consume Gate_SDK
+    (constellation-node-sdk) solely as an outbound client, pinned in
+    .l9/sdk-compatibility.yaml with usage outbound-client-only.
 sibling_templates:
   nodes: Quantum-L9/L9-Node-Template
   constellation_deps: Quantum-L9/Constellation.PackageTemplate
@@ -21,7 +23,7 @@ boundaries:
     - skills/l9-idea-execute
     - skills/l9-idea-foundry
   does_not_own:
-    - Constellation node birth / Gate routing / TransportPacket handlers
+    - Constellation node birth / Gate worker ingress / TransportPacket handlers
     - constellation_* dependency package factory
     - Cursor-Governance control plane implementation
     - organization CI distribution, targeting, versioning, or enforcement

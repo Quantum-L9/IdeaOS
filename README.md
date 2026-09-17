@@ -40,6 +40,12 @@ that own those shapes — [L9-Node-Template](https://github.com/Quantum-L9/L9-No
 for nodes, [Constellation.PackageTemplate](https://github.com/Quantum-L9/Constellation.PackageTemplate)
 for deps.
 
+The executable exception is the exact immutable `constellation-node-sdk`
+(Gate_SDK) pin in `.l9/sdk-compatibility.yaml` with
+`usage: outbound-client-only`. IdeaOS may call Gate as an outbound client for
+provider-backed external reads. It still must not register worker handlers or
+expose a Gate worker ingress.
+
 IdeaOS decides whether an idea may advance and emits an authorized `IdeaExecutionPacket`. Execution topology remains owned downstream by `skills/l9-idea-execute`; new unowned product repositories are born through `skills/l9-idea-foundry`. Website-Bot and Program Execution remain downstream owners.
 
 See `pipeline/IDEA_LIFECYCLE.yaml` for the machine-readable topology and `src/ideaos/resources/schemas/execution_assurance.schema.json` for the new promotion contract.
