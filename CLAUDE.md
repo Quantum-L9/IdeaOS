@@ -36,7 +36,11 @@ This is a thin Claude-specific overlay. It does not replace or duplicate
 - Preserve the declared non-Constellation product boundary. This repository is
   not the Constellation node scaffold and is not the `constellation_*`
   dependency scaffold. Those responsibilities remain with the sibling
-  templates named in `.l9/architecture.yaml`.
+  templates named in `.l9/architecture.yaml`. The one admitted exception is
+  the exact immutable `constellation-node-sdk` pin declared in
+  `.l9/sdk-compatibility.yaml` with `usage: outbound-client-only` (Gate_SDK
+  as an outbound client). That pin is not node birth and not a
+  `constellation_*` package factory.
 - Extend existing surfaces. Do not create parallel runners, duplicate configs,
   duplicate agent law, or repository-local copies of centrally owned CI logic.
 - A repository-shaped birth payload owns its product surfaces; do not restore
